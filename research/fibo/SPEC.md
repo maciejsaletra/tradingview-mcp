@@ -108,5 +108,14 @@ expectancy (5000 resamples, seed 12345). Verdict rule: "edge supported" only if 
 the primary variant (a) excludes zero with N >= 50; "no edge" if its CI lies wholly below
 zero, or N >= 50 and expectancy <= 0; otherwise "inconclusive".
 
+## Amendments made before any data was loaded into the engine
+- Minimum stop distance 3.0 points (signal skipped below it), so that a near-zero stop
+  cannot turn the fixed 1.2-point cost into an arbitrarily large R figure.
+- Zone touches are counted only from the bar after the zone becomes known (the close of
+  the 15m bar that confirms its last pivot). "2 calendar days" = 48 hours from then.
+- The MSS swing high must be confirmed before the trigger candle opens.
+
 ## Changes made after the signal-count check
-(none yet)
+None. The count check (no outcomes computed) showed 59 zones, 7 returns and 2 qualified
+returns in the whole 5m history, and no MSS trigger. The definitions were left exactly
+as declared; nothing was loosened to produce more trades.
