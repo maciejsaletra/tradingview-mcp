@@ -98,7 +98,7 @@ def session_extreme(ctx: E.Ctx, i: int, lo_m: int, hi_m: int) -> tuple[float, fl
     return (float(hi), float(lo)) if np.isfinite(hi) else None
 
 
-def find_returns(ctx: E.Ctx, liq: str = "L1") -> list[dict[str, Any]]:
+def find_returns(ctx: E.Ctx, liq: str = "L1", end_min: int = 17 * 60) -> list[dict[str, Any]]:
     """One pass over the 5m bars; emits every return into a confluence zone."""
     m15 = E.resample(ctx.df, "15min")
     t15 = m15["timestamp"].dt.as_unit("ns").astype("int64").to_numpy()
@@ -117,7 +117,7 @@ def find_returns(ctx: E.Ctx, liq: str = "L1") -> list[dict[str, Any]]:
     for i in range(len(ctx.c)):
         m = _minute(ctx, i)
         # 1) a return into the zone that was known at the previous close
-        if pending is not None and 7 * 60 <= m <= 17 * 60:
+        if pending is not None and 7 * 60 <= m <= end_min:
             z, d = pending, pending["direction"]
             touch = ctx.l[i] <= z["zone_hi"] if d == 1 else ctx.h[i] >= z["zone_lo"]
             a = max(0, i - Q["impulse_bars"])
@@ -165,12 +165,14 @@ def find_returns(ctx: E.Ctx, liq: str = "L1") -> list[dict[str, Any]]:
                     ex = session_extreme(ctx, i, 0, 8 * 60)
                 elif 13 * 60 + 20 < m <= 17 * 60:
                     ex = session_extreme(ctx, i, 8 * 60, 13 * 60 + 20)
+                elif 17 * 60 < m <= end_min:
+                    ex = session_extreme(ctx, i, 13 * 60 + 20, 17 * 60)
                 if ex:
                     level = ex[1] if d == 1 else ex[0]
             sweeps[d].set_level(level)
             sweeps[d].update(i, d, ctx.h[i], ctx.l[i], ctx.c[i])
         # 3) zone for the next bar
-        if not (7 * 60 - 5 <= m < 17 * 60):
+        if not (7 * 60 - 5 <= m < end_min):
             continue
         d = E.bias_at(ctx, int(ctx.t_close[i]))
         if d == 0:
@@ -318,4 +320,110 @@ def plan(ctx: E.Ctx, ret: dict[str, Any], k: int) -> dict[str, Any]:
         nxt = sorted((x - entry) * d for x in liq if (x - entry) * d > ahead[0] + 1e-9)
         if nxt:
             out["tp2"] = entry + d * nxt[0]
+    return out
+
+
+# ---------------------------------------------------------------- run 2b
+SUBWINDOWS = (("08:00-11:30", 480, 690), ("11:30-13:20", 690, 800), ("13:20-17:00", 800, 1020), ("17:00-20:30", 1020, 1230))
+END_2B = 20 * 60 + 30
+LARGE_HVN = 2.0
+
+
+def subwindow(ctx: E.Ctx, k: int) -> str:
+    """Sub-window of the entry candle's close; the first window includes 08:00 itself."""
+    m = _minute(ctx, k)
+    if m == 480:
+        return SUBWINDOWS[0][0]
+    for name, lo, hi in SUBWINDOWS:
+        if lo < m <= hi:
+            return name
+    return ""
+
+
+def large_hvns(ctx: E.Ctx, day: int) -> list[float]:
+    """Bin centres of a completed CME day that are local maxima with >= LARGE_HVN x mean volume."""
+    key = ("large", day)
+    if key not in ctx._prof:
+        s = ctx.day_start[day]
+        k = ctx.day_order.index(day)
+        e = ctx.day_start[ctx.day_order[k + 1]] if k + 1 < len(ctx.day_order) else len(ctx.c)
+        b = E.P["bin"]
+        h, l, v = ctx.h[s:e], ctx.l[s:e], ctx.v[s:e]
+        i0 = int(np.floor(l.min() / b))
+        hist = np.zeros(int(np.floor(h.max() / b)) - i0 + 1)
+        for hh, ll, vv in zip(h, l, v):
+            a, z = int(np.floor(ll / b)), int(np.floor(hh / b))
+            if hh <= ll or a == z:
+                hist[a - i0] += vv
+                continue
+            for q in range(a, z + 1):
+                ov = min(hh, (q + 1) * b) - max(ll, q * b)
+                if ov > 0:
+                    hist[q - i0] += vv * ov / (hh - ll)
+        mean = hist[hist > 0].mean() if (hist > 0).any() else 0.0
+        ctx._prof[key] = [(i0 + q + 0.5) * b for q in range(1, len(hist) - 1)
+                          if hist[q] > hist[q - 1] and hist[q] > hist[q + 1] and hist[q] >= LARGE_HVN * mean > 0]
+    return ctx._prof[key]
+
+
+def target_levels(ctx: E.Ctx, k: int) -> dict[str, Any]:
+    """Levels known at the close of bar k with broken day / Asia extremes removed."""
+    lv = E.levels_at(ctx, k)
+    s = ctx.day_start[int(ctx.day[k])]
+    if lv["pdh"] is not None and ctx.h[s:k + 1].max() > lv["pdh"]:
+        lv["pdh"] = None
+    if lv["pdl"] is not None and ctx.l[s:k + 1].min() < lv["pdl"]:
+        lv["pdl"] = None
+    if lv["asia_h"] is not None:
+        j, hi, lo = k, -np.inf, np.inf
+        while j >= 0 and ctx.uk_close[j].date() == ctx.uk_close[k].date() and _minute(ctx, j) > 7 * 60:
+            hi, lo = max(hi, ctx.h[j]), min(lo, ctx.l[j])
+            j -= 1
+        if hi > lv["asia_h"]:
+            lv["asia_h"] = None
+        if lo < lv["asia_l"]:
+            lv["asia_l"] = None
+    return lv
+
+
+def plan_b(ctx: E.Ctx, ret: dict[str, Any], k: int) -> dict[str, Any]:
+    """Run 2b plan: TP1 is the nearest level at or beyond 1R; continuous 08:00-20:30 window."""
+    d = ret["direction"]
+    entry = float(ctx.c[k])
+    stop = ret["zone_lo"] - Q["stop_buf"] if d == 1 else ret["zone_hi"] + Q["stop_buf"]
+    dist = (entry - stop) * d
+    out: dict[str, Any] = dict(k=k, entry=entry, stop=stop, dist=dist, tp1=np.nan, tp2=np.nan, near_level=np.nan,
+                               tp1_type="", tp2_type="", session=subwindow(ctx, k), skip="")
+    if not out["session"]:
+        out["skip"] = "outside session"
+    elif E.near_news(ctx, k):
+        out["skip"] = "news"
+    elif dist > Q["stop_max"]:
+        out["skip"] = "stop too wide"
+    elif dist < Q["stop_min"]:
+        out["skip"] = "stop too tight"
+    if out["skip"]:
+        return out
+    lv = target_levels(ctx, k)
+    named = [(lv[x], x) for x in ("pdh", "pdl", "ppoc", "pvah", "pval", "cpoc", "cvah", "cval", "asia_h", "asia_l")
+             if lv[x] is not None] + [(x, "phvn") for x in lv["phvn"]]
+    ahead = sorted(((x - entry) * d, name) for x, name in named if (x - entry) * d >= Q["tp_min_gap"])
+    near = [a for a in ahead if a[0] < dist]
+    far = [a for a in ahead if a[0] >= dist]
+    if near:
+        out["near_level"] = entry + d * near[0][0]
+    if not far:
+        out["skip"] = "no level at 1R or beyond"
+        return out
+    g1, out["tp1_type"] = far[0]
+    day = int(ctx.day[k])
+    q = ctx.day_order.index(day)
+    big = large_hvns(ctx, ctx.day_order[q - 1]) if q > 0 else []
+    if any(Q["tp_min_gap"] <= (x - entry) * d < g1 - 1e-9 for x in big):
+        out["skip"] = "large HVN before TP1"
+        return out
+    out["tp1"] = entry + d * g1
+    nxt = [a for a in far if a[0] > g1 + 1e-9 and a[1] in ("pdh", "pdl", "pvah", "pval", "cvah", "cval", "asia_h", "asia_l")]
+    if nxt:
+        out["tp2"], out["tp2_type"] = entry + d * nxt[0][0], nxt[0][1]
     return out
