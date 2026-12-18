@@ -109,3 +109,19 @@ the funnel for information and not traded.
 
 ## Changes after the count check
 (none yet)
+
+## Run 2b amendments (declared before any outcome; run 2 step-1 counts stay as they are)
+Everything above is unchanged except:
+1. **TP1** = the nearest unbroken target level that is at least 1R from entry. Levels
+   closer than 1R are recorded (`near_level`) but no order is placed at them: the 50%
+   exit and the move to breakeven both happen at TP1 only. The signal is skipped if no
+   level lies at or beyond 1R, or if a **large HVN** lies between entry (+0.5 point) and
+   TP1. Large HVN = a previous-day profile bin that is a local maximum with at least 2.0x
+   the mean bin volume (the ordinary HVN threshold stays 1.5x). TP2 = next level beyond
+   TP1, as before. Stop min 3 / max 15 points unchanged.
+2. **Entry window** = continuous 08:00-20:30 UK (entry candle closes in that range), flat
+   at 21:50. Returns are evaluated for bars closing 07:00-20:30. For S = L2 the previous
+   session for bars after 17:00 is the afternoon session (13:20-17:00 UK). Results are
+   shown by sub-window 08:00-11:30, 11:30-13:20, 13:20-17:00, 17:00-20:30, descriptively
+   only; no sub-window is filtered out on the basis of results.
+3. Step 2 is labelled DESCRIPTIVE for any variant with N < 30 and cannot confirm an edge.
