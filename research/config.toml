@@ -1,0 +1,111 @@
+# XAU breakout study - all parameters live here.
+# TUNABLE parameters (the only ones varied in sensitivity/walk-forward) are marked [tunable].
+# Everything else is a structural constant fixed before looking at results.
+
+[data]
+timezone = "UTC"            # timezone of naive CSV timestamps (tz-aware stamps are converted)
+base_timeframe = "15min"    # expected CSV bar size (coarser CSVs work for coarser studies)
+holdout_fraction = 0.20     # final part of the sample, untouched until --holdout
+
+[instrument]
+name = "MGC"
+tick_size = 0.10            # USD per oz
+contract_multiplier = 10.0  # oz per contract (MGC = 10, GC = 100)
+
+[costs]                     # per side, in ticks / USD per contract
+spread_ticks = 1.0
+slippage_ticks = 1.0
+commission_per_contract = 1.00
+
+[costs_stress]
+spread_ticks = 1.0
+slippage_ticks = 3.0
+commission_per_contract = 1.00
+
+[pivots]
+left = 5                    # [tunable]
+right = 5                   # [tunable]
+flag_left = 3
+flag_right = 3
+
+[pattern]
+max_pivots_per_line = 3
+min_bars = 15               # minimum pattern length (also the volume-decline minimum)
+max_bars = 150
+min_height_atr = 1.5        # pattern height at its start, in ATR
+flat_tol = 0.15             # |line drift| / height below this = flat line
+max_convergence = 0.85      # width at last pivot / width at start must be below this
+fit_tol_atr = 0.30          # max pivot residual from a 3-pivot line, in ATR
+max_outside_frac = 0.10     # share of closes allowed outside the lines while forming
+max_wait_bars = 50          # pattern expires this many bars after its confirming pivot
+skip_roll_patterns = true   # drop breakouts whose pattern window contains a marked roll bar
+
+[flag]
+enabled = true
+pole_max_bars = 20
+pole_min_atr = 4.0
+min_bars = 6
+max_bars = 40
+max_retrace = 0.5           # consolidation may retrace at most this share of the pole
+parallel_lo = 0.7           # width ratio band that counts as a parallel channel (flag)
+parallel_hi = 1.4
+
+[entry]
+atr_len = 14
+buffer_atr = 0.15           # [tunable] close beyond the line by this many ATR
+min_body_frac = 0.50        # candle body / range
+
+[filters]
+vol_sma_len = 20
+vol_mult = 1.5              # [tunable]
+vol_decline_min_bars = 15   # negative volume slope AND at least this many pattern bars
+chop_len = 14
+chop_min = 55.0
+cvd_lookback = 10           # cvd_proxy change over this many bars must match the side
+htf_ema_len = 200
+news_window_min = 30
+vp_lookback = 200
+vp_bin_atr = 0.25
+vp_zone_atr = 1.0           # zone beyond the entry checked for POC / dense nodes
+vp_hvn_mult = 1.5           # bin volume above this x mean bin volume = dense node
+
+[filters.htf_map]           # signal timeframe -> trend-filter timeframe
+"15min" = "1h"
+"1h" = "4h"
+"4h" = "1D"
+
+[sessions]                  # local wall-clock windows, DST aware
+london = ["Europe/London", "08:00", "16:30"]
+new_york = ["America/New_York", "08:00", "17:00"]
+
+[exits]
+sl_atr_mult = 1.5           # [tunable] SL = closer of opposite line or this many ATR
+min_sl_atr = 0.30           # skip: stop so tight that costs dominate
+max_sl_atr = 1.5            # skip: stop wider than this (binds only if sl_atr_mult is raised)
+tp1_r = 1.0
+tp1_fraction = 0.5
+time_stop_bars = 20         # [tunable]
+
+[risk]
+risk_per_trade = 0.01       # fraction of equity risked per trade, for drawdown / Sharpe
+
+[walkforward]
+in_sample_months = 24
+out_sample_months = 6
+min_is_trades = 30          # a filter set needs this many in-sample trades to be selectable
+
+[thresholds]
+min_trades = 300
+min_profit_factor = 1.4
+min_expectancy_r = 0.15
+max_drawdown = 0.20
+min_oos_is_ratio = 0.5      # OOS expectancy must be at least this share of IS expectancy
+min_deflated_sharpe = 0.95
+min_neighbourhood = 0.75    # share of neighbouring parameter cells with positive expectancy
+
+[sensitivity]
+buffer_atr = [0.05, 0.10, 0.15, 0.20, 0.25]
+vol_mult = [1.0, 1.25, 1.5, 1.75, 2.0]
+sl_atr_mult = [1.0, 1.25, 1.5, 1.75, 2.0]
+time_stop_bars = [10, 15, 20, 30, 40]
+pivot_lr = [3, 4, 5, 6, 7]

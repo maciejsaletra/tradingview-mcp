@@ -1,0 +1,29 @@
+# Non-secret relay settings. Secrets (bot token, chat id, thread id, webhook
+# secret) come from environment variables only - see .env.example.
+
+[relay]
+display_symbol = "XAU"      # label shown in messages instead of the raw ticker
+paper_trade = true          # default for the "[PAPER] " prefix; env PAPER_TRADE overrides
+log_level = "INFO"
+max_body_bytes = 8192       # larger webhook bodies are rejected with 413
+queue_max_size = 200        # pending Telegram deliveries; 503 when full
+shutdown_drain_s = 10.0     # on shutdown, wait this long for queued deliveries
+client_ip_header = ""       # e.g. "Fly-Client-IP" behind a trusted proxy; empty = socket peer
+
+[rate_limit]
+window_s = 60.0
+per_ip_max = 30             # requests per client IP per window
+global_max = 120            # requests in total per window
+
+[telegram]
+api_base = "https://api.telegram.org"
+timeout_s = 10.0
+max_attempts = 4            # total tries per message (1 = no retry)
+backoff_base_s = 1.0        # delay before retry n is min(cap, base * 2^(n-1)), with jitter
+backoff_cap_s = 30.0
+max_retry_after_s = 60.0    # upper bound applied to Telegram's 429 retry_after
+open_message_cache = 1000   # how many open-message ids to remember for replies
+
+[dedupe]
+ttl_s = 604800.0            # 7 days
+sqlite_path = ""            # empty = in-memory only; set a path to survive restarts
