@@ -1,4 +1,9 @@
-"""Study orchestration: setups, filter study, walk-forward, sensitivity, PASS/FAIL."""
+"""Strategy refinement study: fixed, predefined rule variants compared one factor at a time.
+
+Nothing here is optimised. Every variant below is listed explicitly and evaluated once on
+all available data. With one sample and many comparisons, differences are descriptive
+evidence, not proof - the bootstrap intervals show how wide the uncertainty is.
+"""
 from __future__ import annotations
 
 from typing import Any
@@ -8,141 +13,192 @@ import pandas as pd
 
 from .backtest import build_candidates, simulate, take_trades
 from .config import with_overrides
-from .filters import COMBOS, combo_mask, filter_masks
-from .metrics import deflated_sharpe, summarize, trade_sharpe
-from .walkforward import walk_forward
+from .filters import filter_masks, role
+from .metrics import bootstrap_diff_ci, summarize
 
-# name -> (patterns, side). Pooled rows combine the canonical single-direction setups.
-SETUPS: dict[str, tuple[tuple[str, ...], int]] = {
-    "falling_wedge_long": (("falling_wedge",), 1),
-    "ascending_triangle_long": (("ascending_triangle",), 1),
-    "descending_triangle_short": (("descending_triangle",), -1),
-    "rising_wedge_short": (("rising_wedge",), -1),
-    "bull_flag_long": (("bull_flag",), 1),
-    "bull_pennant_long": (("bull_pennant",), 1),
-    "bear_flag_short": (("bear_flag",), -1),
-    "bear_pennant_short": (("bear_pennant",), -1),
-    "symmetrical_triangle_long": (("symmetrical_triangle",), 1),
-    "symmetrical_triangle_short": (("symmetrical_triangle",), -1),
-    "pooled_long": (("falling_wedge", "ascending_triangle", "bull_flag", "bull_pennant"), 1),
-    "pooled_short": (("rising_wedge", "descending_triangle", "bear_flag", "bear_pennant"), -1),
+# ---- the complete list of variants -------------------------------------------------
+STRICT = {"pattern.min_pivots": 5, "pattern.max_apex_frac": 0.85, "pattern.max_slope_atr": 0.25, "pattern.max_outside_frac": 0.05}
+DETECTION: dict[str, dict[str, Any]] = {
+    "D0_base (pivots 5/5, >=4 touches)": {},
+    "D1_fast (pivots 3/3)": {"pivots.left": 3, "pivots.right": 3},
+    "D2_strict (5/5, >=5 touches, apex<=85%, slope cap, clean)": dict(STRICT),
+    "D3_fast_strict (3/3 + strict gates)": {"pivots.left": 3, "pivots.right": 3, **STRICT},
 }
-MIN_CELL_TRADES = 20  # a sensitivity cell with fewer trades counts as "not positive"
+BUFFERS: dict[str, dict[str, Any]] = {
+    "buffer 0.00 ATR": {"entry.buffer_atr": 0.0},
+    "buffer 0.15 ATR (base)": {},
+    "buffer 0.30 ATR": {"entry.buffer_atr": 0.30},
+}
+# filter name -> masks that must all pass (on top of the base body rule)
+FILTERS: dict[str, tuple[str, ...]] = {
+    "vol_spike (vol > 1.5x SMA20)": ("vol_spike",),
+    "vol_decline (slope<0, min bars)": ("vol_decline",),
+    "volume (spike + decline)": ("volume",),
+    "chop_high (CI mean > 55 in pattern)": ("chop_high",),
+    "chop_falling (CI falling at breakout)": ("chop_falling",),
+    "chop (high + falling)": ("chop",),
+    "cvd_proxy aligned": ("cvd_proxy",),
+    "htf trend (EMA200, closed HTF bars)": ("htf",),
+    "body >= 0.7 of range": ("body_strong",),
+    "COMBINED volume + chop + htf": ("volume", "chop", "htf"),
+    "COMBINED volume + chop + htf + cvd_proxy": ("volume", "chop", "htf", "cvd_proxy"),
+    "COMBINED vol_spike + htf": ("vol_spike", "htf"),
+    "COMBINED vol_spike + chop_falling + htf": ("vol_spike", "chop_falling", "htf"),
+}
+ENTRIES: dict[str, dict[str, Any]] = {
+    "E1_immediate (close of breakout bar)": {},
+    "E2_retest (touch of broken line within 6 bars, close beyond)": {"entry.mode": "retest"},
+}
+EXITS: dict[str, dict[str, Any]] = {
+    "X1_base (SL closer of line/1.5ATR, TP1 1.0R 50% -> BE, TP2 move, 12 bars)": {},
+    "X2 (TP1 0.8R)": {"exits.tp1_r": 0.8},
+    "X3 (TP1 0.8R, time stop 8 bars)": {"exits.tp1_r": 0.8, "exits.time_stop_bars": 8},
+    "X4 (SL opposite side of pattern only, cap 3 ATR)": {"exits.sl_mode": "opposite", "exits.max_sl_atr": 3.0},
+    "X5 (SL 1.5 ATR only)": {"exits.sl_mode": "atr"},
+    "X6 (single target: all out at 1.0R)": {"exits.tp1_fraction": 1.0},
+    "X7 (no move to breakeven after TP1)": {"exits.be_after_tp1": False},
+}
+MAIN_GROUPS = ("all", "pooled_long", "pooled_short")
+COLS = ["trades", "win_rate", "breakeven_wr", "avg_r_gross", "expectancy", "ci_lo", "ci_hi", "expectancy_stress", "profit_factor", "max_dd"]
 
 
-def setup_rows(cands: pd.DataFrame, setup: str) -> pd.DataFrame:
-    patterns, side = SETUPS[setup]
-    if cands.empty:
-        return cands
-    return cands[cands["pattern"].isin(patterns) & (cands["side"] == side)]
+def prepare(c: pd.DataFrame, cfg: dict[str, Any]) -> pd.DataFrame:
+    """Add role and the pattern_side label; keep canonical-direction breakouts only."""
+    if c.empty:
+        return c
+    c = c[c["canonical"]].reset_index(drop=True)
+    c["role"] = role(c)
+    c["setup"] = c["pattern"] + np.where(c["side"] > 0, "_long", "_short")
+    return c
 
 
-def taken_by_combo(cands: pd.DataFrame, setup: str, cfg: dict[str, Any]) -> dict[str, pd.DataFrame]:
-    sub = setup_rows(cands, setup)
-    if sub.empty:
-        return {combo: sub for combo in COMBOS}
-    masks = filter_masks(sub, cfg)
-    return {combo: take_trades(sub, combo_mask(masks, combo)) for combo in COMBOS}
+def group_masks(c: pd.DataFrame) -> dict[str, np.ndarray]:
+    g: dict[str, np.ndarray] = {
+        "all": np.ones(len(c), dtype=bool),
+        "pooled_long": (c["side"] > 0).to_numpy(),
+        "pooled_short": (c["side"] < 0).to_numpy(),
+    }
+    for r in ("continuation", "reversal", "neutral"):
+        g[f"role:{r}"] = (c["role"] == r).to_numpy()
+    for s in sorted(c["setup"].unique()):
+        g[s] = (c["setup"] == s).to_numpy()
+    return g
 
 
-def evaluate_tf(cands: pd.DataFrame, cfg: dict[str, Any], start: pd.Timestamp, end: pd.Timestamp) -> dict[str, Any]:
-    """Filter study + walk-forward for every setup on one timeframe."""
-    risk = cfg["risk"]["risk_per_trade"]
-    combo_rows: list[dict[str, Any]] = []
-    setups: dict[str, dict[str, Any]] = {}
-    trial_sharpes: list[float] = []
-    for setup in SETUPS:
-        taken = taken_by_combo(cands, setup, cfg)
-        for combo, t in taken.items():
-            combo_rows.append({"setup": setup, "combo": combo, **summarize(t, risk),
-                               "expectancy_stress": float(t["net_r_stress"].mean()) if len(t) else np.nan})
-            if len(t) >= 10:
-                trial_sharpes.append(trade_sharpe(t["net_r"].to_numpy()))
-        wf = walk_forward(taken, start, end, cfg["walkforward"]) if not cands.empty else {
-            "oos": cands, "is_expectancy": np.nan, "folds": 0, "folds_traded": 0, "chosen": [], "modal_combo": "core"}
-        setups[setup] = {"taken": taken, "wf": wf}
-    return {"combo_rows": combo_rows, "setups": setups, "trial_sharpes": trial_sharpes}
+def all_masks(c: pd.DataFrame, cfg: dict[str, Any]) -> dict[str, np.ndarray]:
+    m = filter_masks(c, cfg)
+    m["body_ok"] = c["body_ok"].to_numpy(dtype=bool)
+    m["body_strong"] = (c["body_frac"] >= 0.7).to_numpy()
+    return m
 
 
-def _cell(cands: pd.DataFrame, setup: str, combo: str, cfg: dict[str, Any]) -> tuple[float, int]:
-    sub = setup_rows(cands, setup)
-    if sub.empty:
-        return np.nan, 0
-    t = take_trades(sub, combo_mask(filter_masks(sub, cfg), combo))
-    return (float(t["net_r"].mean()) if len(t) else np.nan), len(t)
+def stats(c: pd.DataFrame, mask: np.ndarray, cfg: dict[str, Any]) -> dict[str, Any]:
+    """Metrics of the trades taken under `mask` (one position at a time)."""
+    t = take_trades(c, mask) if len(c) else c
+    return {k: v for k, v in summarize(t, cfg["risk"]["risk_per_trade"], boot=cfg["bootstrap"]).items() if k in COLS}
 
 
-def sensitivity(df: pd.DataFrame, tf: str, cfg: dict[str, Any], events: np.ndarray, base: pd.DataFrame,
-                combos: dict[str, str]) -> dict[str, dict[str, Any]]:
-    """Net expectancy on parameter grids around the defaults, per setup.
+def group_table(c: pd.DataFrame, base: np.ndarray, cfg: dict[str, Any], groups: tuple[str, ...] | None = None) -> pd.DataFrame:
+    gm = group_masks(c)
+    return pd.DataFrame([{"group": g, **stats(c, base & gm[g], cfg)} for g in (groups or gm)])
 
-    A: entry buffer x volume multiple (detection re-run per buffer)
-    B: stop ATR multiple x time stop (re-simulation only)
-    C: pivot left=right (detection re-run)
+
+def detection_tables(df: pd.DataFrame, tf: str, cfg: dict[str, Any], events: np.ndarray) -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
+    """Pattern counts by fate, and performance, for every detection variant."""
+    counts, perf, keep = [], [], {}
+    for name, ov in DETECTION.items():
+        v = with_overrides(cfg, **ov)
+        log: list[dict[str, Any]] = []
+        c = prepare(build_candidates(df, tf, v, events, log), v)
+        keep[name] = (c, log, v)
+        pl = pd.DataFrame(log)
+        for pat, sub in (pl.groupby("pattern") if len(pl) else []):
+            f = sub["fate"].value_counts()
+            brk = int(f.get("breakout_long", 0) + f.get("breakout_short", 0))
+            counts.append({"variant": name, "pattern": pat, "detected": len(sub), "valid_breakout": brk,
+                           "breakout_rate": brk / len(sub), "weak_body": int(f.get("weak_body", 0)),
+                           "wrong_side": int(f.get("wrong_side", 0)), "replaced": int(f.get("replaced", 0)),
+                           "expired_or_apex": int(f.get("expired", 0) + f.get("apex", 0) + f.get("open", 0))})
+        if len(pl):
+            f = pl["fate"].value_counts()
+            brk = int(f.get("breakout_long", 0) + f.get("breakout_short", 0))
+            counts.append({"variant": name, "pattern": "TOTAL", "detected": len(pl), "valid_breakout": brk, "breakout_rate": brk / len(pl),
+                           "weak_body": int(f.get("weak_body", 0)), "wrong_side": int(f.get("wrong_side", 0)), "replaced": int(f.get("replaced", 0)),
+                           "expired_or_apex": int(f.get("expired", 0) + f.get("apex", 0) + f.get("open", 0))})
+        if len(c):
+            gm, base = group_masks(c), c["body_ok"].to_numpy(dtype=bool)
+            perf += [{"variant": name, "group": g, **stats(c, base & gm[g], v)} for g in MAIN_GROUPS]
+    return pd.DataFrame(counts), pd.DataFrame(perf), keep
+
+
+def filter_table(c: pd.DataFrame, cfg: dict[str, Any]) -> pd.DataFrame:
+    """Ablation: each filter alone and the combined sets, against the unfiltered baseline.
+
+    'kept_minus_removed' is the difference in mean net R between breakouts the filter keeps
+    and those it removes, with a bootstrap 95% CI; the verdict is 'helps' / 'hurts' only when
+    that interval excludes zero.
     """
-    s = cfg["sensitivity"]
-    grids: dict[str, dict[str, Any]] = {k: {
-        "A": np.full((len(s["buffer_atr"]), len(s["vol_mult"])), np.nan),
-        "B": np.full((len(s["sl_atr_mult"]), len(s["time_stop_bars"])), np.nan),
-        "C": np.full(len(s["pivot_lr"]), np.nan),
-        "nA": np.zeros((len(s["buffer_atr"]), len(s["vol_mult"])), int),
-        "nB": np.zeros((len(s["sl_atr_mult"]), len(s["time_stop_bars"])), int),
-        "nC": np.zeros(len(s["pivot_lr"]), int)} for k in SETUPS}
-    for i, buf in enumerate(s["buffer_atr"]):
-        cb = base if buf == cfg["entry"]["buffer_atr"] else build_candidates(df, tf, with_overrides(cfg, **{"entry.buffer_atr": buf}), events)
-        for j, vm in enumerate(s["vol_mult"]):
-            cv = with_overrides(cfg, **{"filters.vol_mult": vm})
-            for k in SETUPS:
-                grids[k]["A"][i, j], grids[k]["nA"][i, j] = _cell(cb, k, combos[k], cv)
-    for i, sl in enumerate(s["sl_atr_mult"]):
-        for j, ts in enumerate(s["time_stop_bars"]):
-            cx = with_overrides(cfg, **{"exits.sl_atr_mult": sl, "exits.max_sl_atr": max(sl, cfg["exits"]["max_sl_atr"]), "exits.time_stop_bars": ts})
-            sim = simulate(base, df, cx) if not base.empty else base
-            for k in SETUPS:
-                grids[k]["B"][i, j], grids[k]["nB"][i, j] = _cell(sim, k, combos[k], cx)
-    for i, lr in enumerate(s["pivot_lr"]):
-        cp = base if lr == cfg["pivots"]["left"] == cfg["pivots"]["right"] else build_candidates(
-            df, tf, with_overrides(cfg, **{"pivots.left": lr, "pivots.right": lr}), events)
-        for k in SETUPS:
-            grids[k]["C"][i], grids[k]["nC"][i] = _cell(cp, k, combos[k], cfg)
-    for k, g in grids.items():
-        exp = np.concatenate([g["A"].ravel(), g["B"].ravel(), g["C"].ravel()])
-        n = np.concatenate([g["nA"].ravel(), g["nB"].ravel(), g["nC"].ravel()])
-        g["neighbourhood"] = float(((exp > 0) & (n >= MIN_CELL_TRADES)).mean())
-    return grids
+    m, gm = all_masks(c, cfg), group_masks(c)
+    rows = []
+    for g in MAIN_GROUPS:
+        base = m["body_ok"] & gm[g]
+        b = stats(c, base, cfg)
+        rows.append({"group": g, "filter": "(none: baseline)", "removed": 0.0, **b, "d_win_rate": 0.0, "d_expectancy": 0.0,
+                     "kept_minus_removed": np.nan, "diff_lo": np.nan, "diff_hi": np.nan, "verdict": "-"})
+        for name, parts in FILTERS.items():
+            f = np.logical_and.reduce([m[p] for p in parts])
+            s = stats(c, base & f, cfg)
+            kept, gone = c.loc[base & f, "net_r"].to_numpy(), c.loc[base & ~f, "net_r"].to_numpy()
+            lo, hi = bootstrap_diff_ci(kept, gone, **cfg["bootstrap"])
+            verdict = "too few trades" if min(len(kept), len(gone)) < 20 else ("helps" if lo > 0 else "hurts" if hi < 0 else "no clear effect")
+            rows.append({"group": g, "filter": name, "removed": 1.0 - (base & f).sum() / max(base.sum(), 1), **s,
+                         "d_win_rate": s["win_rate"] - b["win_rate"], "d_expectancy": s["expectancy"] - b["expectancy"],
+                         "kept_minus_removed": (kept.mean() - gone.mean()) if len(kept) and len(gone) else np.nan,
+                         "diff_lo": lo, "diff_hi": hi, "verdict": verdict})
+        # the base body rule itself: compare with weak-body breakouts allowed
+        weak = gm[g] & ~m["body_ok"]
+        s = stats(c, gm[g], cfg)
+        kept, gone = c.loc[base, "net_r"].to_numpy(), c.loc[weak, "net_r"].to_numpy()
+        lo, hi = bootstrap_diff_ci(kept, gone, **cfg["bootstrap"])
+        rows.append({"group": g, "filter": "body rule OFF (weak-body breakouts allowed)", "removed": -weak.sum() / max(base.sum(), 1), **s,
+                     "d_win_rate": s["win_rate"] - b["win_rate"], "d_expectancy": s["expectancy"] - b["expectancy"],
+                     "kept_minus_removed": (kept.mean() - gone.mean()) if len(kept) and len(gone) else np.nan, "diff_lo": lo, "diff_hi": hi,
+                     "verdict": "too few trades" if min(len(kept), len(gone)) < 20 else ("body>=0.5 helps" if lo > 0 else "body>=0.5 hurts" if hi < 0 else "no clear effect")})
+    return pd.DataFrame(rows)
 
 
-def pass_fail_row(tf: str, setup: str, res: dict[str, Any], trial_sharpes: np.ndarray, neighbourhood: float,
-                  cfg: dict[str, Any]) -> dict[str, Any]:
-    """One PASS/FAIL row. Thresholds are applied to the stitched walk-forward OOS trades."""
-    th, risk = cfg["thresholds"], cfg["risk"]["risk_per_trade"]
-    wf, taken = res["wf"], res["taken"]
-    oos = wf["oos"]
-    m = summarize(oos, risk)
-    is_exp = wf["is_expectancy"]
-    ratio = m["expectancy"] / is_exp if m["trades"] and np.isfinite(is_exp) and is_exp > 0 else np.nan
-    dsr = deflated_sharpe(oos["net_r"].to_numpy(), trial_sharpes) if m["trades"] else np.nan
-    checks = {
-        f"trades<{th['min_trades']}": m["trades"] >= th["min_trades"],
-        f"PF<={th['min_profit_factor']}": bool(m["profit_factor"] > th["min_profit_factor"]),
-        f"exp<={th['min_expectancy_r']}R": bool(m["expectancy"] > th["min_expectancy_r"]),
-        f"DD>={th['max_drawdown']:.0%}": bool(m["max_dd"] < th["max_drawdown"]),
-        "OOS<<IS": bool(ratio >= th["min_oos_is_ratio"]),
-        f"DSR<{th['min_deflated_sharpe']}": bool(dsr >= th["min_deflated_sharpe"]),
-        f"neighbourhood<{th['min_neighbourhood']}": bool(neighbourhood >= th["min_neighbourhood"]),
-    }
-    failed = [k for k, ok in checks.items() if not ok]
-    if m["trades"] == 0:
-        failed = [f"trades<{th['min_trades']}", "no setup qualified in-sample in any walk-forward fold"]
-    return {
-        "tf": tf, "setup": setup,
-        "dev_trades_unfiltered": len(taken["none"]), "dev_trades_core": len(taken["core"]),
-        "wf_combo": wf["modal_combo"] if wf["folds_traded"] else "-",
-        "wf_folds": f"{wf['folds_traded']}/{wf['folds']}",
-        "oos_trades": m["trades"], "win_rate": m["win_rate"], "avg_r_gross": m["avg_r_gross"],
-        "expectancy_net": m["expectancy"],
-        "expectancy_stress": float(oos["net_r_stress"].mean()) if m["trades"] else np.nan,
-        "profit_factor": m["profit_factor"], "max_dd": m["max_dd"], "sharpe": m["sharpe"],
-        "is_expectancy": is_exp, "oos_is_ratio": ratio, "deflated_sharpe": dsr, "neighbourhood": neighbourhood,
-        "result": "PASS" if not failed else "FAIL", "failed_checks": "; ".join(failed),
-    }
+def variant_table(variants: dict[str, dict[str, Any]], df: pd.DataFrame, tf: str, cfg: dict[str, Any], events: np.ndarray,
+                  base_cands: pd.DataFrame | None) -> pd.DataFrame:
+    """Performance of entry / exit / buffer variants. Re-simulates when `base_cands` is given
+    (entry and exit rules), re-detects otherwise (buffer changes which bar breaks out)."""
+    rows = []
+    for name, ov in variants.items():
+        v = with_overrides(cfg, **ov)
+        c = prepare(simulate(base_cands, df, v), v) if base_cands is not None else prepare(build_candidates(df, tf, v, events), v)
+        if c.empty:
+            continue
+        gm, base = group_masks(c), c["body_ok"].to_numpy(dtype=bool)
+        rows += [{"variant": name, "group": g, **stats(c, base & gm[g], v)} for g in MAIN_GROUPS]
+    return pd.DataFrame(rows)
+
+
+def recommended(spec: dict[str, str], df: pd.DataFrame, tf: str, cfg: dict[str, Any], events: np.ndarray) -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
+    """Evaluate one combined rule set, e.g. {"det": "D2", "entry": "E1", "exit": "X2", "filters": "htf,vol_spike", "groups": "..."}."""
+    def pick(variants: dict[str, dict[str, Any]], key: str) -> dict[str, Any]:
+        return next(ov for name, ov in variants.items() if name.startswith(spec[key])) if spec.get(key) else {}
+    ov = {**pick(DETECTION, "det"), **pick(ENTRIES, "entry"), **pick(EXITS, "exit")}
+    if spec.get("buffer"):
+        ov["entry.buffer_atr"] = float(spec["buffer"])
+    v = with_overrides(cfg, **ov)
+    c = prepare(build_candidates(df, tf, v, events), v)
+    m = all_masks(c, v)
+    mask = m["body_ok"].copy()
+    for part in filter(None, spec.get("filters", "").split(",")):
+        mask &= m[part]
+    if spec.get("roles"):
+        mask &= c["role"].isin(spec["roles"].split(",")).to_numpy()
+    if spec.get("setups"):
+        mask &= c["setup"].isin(spec["setups"].split(",")).to_numpy()
+    if spec.get("side"):
+        mask &= (c["side"] == (1 if spec["side"] == "long" else -1)).to_numpy()
+    return group_table(c, mask, v), take_trades(c, mask), v

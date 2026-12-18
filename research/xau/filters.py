@@ -16,7 +16,7 @@ from .data import htf_trend, normalize_tf
 from .patterns import FLAG_KINDS
 
 FILTERS = ("volume", "chop", "cvd_proxy", "htf", "session", "news", "vp")
-CORE = ("volume", "chop", "htf", "session", "news")
+CORE = ("volume", "chop", "htf")  # session and news exist as toggles but are OFF in this round
 # filter sets that are evaluated (kept small on purpose: every set is a statistical trial)
 COMBOS: dict[str, tuple[str, ...]] = {
     "none": (),
@@ -68,6 +68,7 @@ def add_features(cands: pd.DataFrame, df: pd.DataFrame, tf: str, cfg: dict[str, 
     tf = normalize_tf(tf)
     bar = pd.Timedelta(tf)
     vol = df["volume"].to_numpy()
+    close = df["close"].to_numpy()
     high, low = df["high"].to_numpy(), df["low"].to_numpy()
     vol_sma = ind.sma(df["volume"], f["vol_sma_len"]).to_numpy()
     chop = ind.choppiness(df, f["chop_len"]).to_numpy()
@@ -98,6 +99,8 @@ def add_features(cands: pd.DataFrame, df: pd.DataFrame, tf: str, cfg: dict[str, 
                 high, low, vol, max(t - f["vp_lookback"], 0), t, r.entry, r.side, r.atr,
                 f["vp_bin_atr"], f["vp_zone_atr"], f["vp_hvn_mult"]),
             "roll_in_pattern": bool(roll[s:t + 1].any()),
+            # move INTO the pattern, in ATR: sign vs trade side says continuation or reversal
+            "prior_move_atr": float((close[s] - close[max(s - f.get("prior_lookback", 30), 0)]) / r.atr),
         })
     return pd.concat([cands.reset_index(drop=True), pd.DataFrame(rows)], axis=1)
 
@@ -108,15 +111,29 @@ def filter_masks(c: pd.DataFrame, cfg: dict[str, Any]) -> dict[str, np.ndarray]:
     is_flag = c["pattern"].isin(FLAG_KINDS).to_numpy()
     min_bars = np.where(is_flag, cfg["flag"]["min_bars"], f["vol_decline_min_bars"])
     side = c["side"].to_numpy()
+    spike = (c["vol_ratio"] > f["vol_mult"]).to_numpy()
+    decline = ((c["vol_slope"] < 0) & (c["pat_bars"] >= min_bars)).to_numpy()
+    chop_high = (c["chop_mean"] > f["chop_min"]).to_numpy()
+    chop_falling = c["chop_falling"].to_numpy(dtype=bool)
     return {
-        "volume": ((c["vol_ratio"] > f["vol_mult"]) & (c["vol_slope"] < 0) & (c["pat_bars"] >= min_bars)).to_numpy(),
-        "chop": ((c["chop_mean"] > f["chop_min"]) & c["chop_falling"]).to_numpy(),
+        "vol_spike": spike, "vol_decline": decline, "volume": spike & decline,
+        "chop_high": chop_high, "chop_falling": chop_falling, "chop": chop_high & chop_falling,
         "cvd_proxy": (np.sign(c["cvd_proxy_delta"].to_numpy()) == side),
         "htf": (c["htf_trend"].to_numpy() == side),
         "session": c["in_session"].to_numpy(),
         "news": ~c["news_block"].to_numpy(),
         "vp": ~c["vp_block"].to_numpy(),
     }
+
+
+def role(c: pd.DataFrame, min_move_atr: float = 1.0) -> np.ndarray:
+    """continuation / reversal / neutral: trade side vs the move that led into the pattern.
+
+    Flags and pennants are continuation by construction (they require a pole).
+    """
+    signed = c["prior_move_atr"].to_numpy() * c["side"].to_numpy()
+    out = np.where(signed >= min_move_atr, "continuation", np.where(signed <= -min_move_atr, "reversal", "neutral"))
+    return np.where(c["pattern"].isin(FLAG_KINDS).to_numpy(), "continuation", out)
 
 
 def combo_mask(masks: dict[str, np.ndarray], combo: str) -> np.ndarray:

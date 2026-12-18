@@ -13,10 +13,13 @@ import pandas as pd  # noqa: E402
 
 from .metrics import equity_curve  # noqa: E402
 
-PCT = {"win_rate", "max_dd"}
+PCT = {"win_rate", "max_dd", "breakeven_wr", "removed", "breakout_rate", "d_win_rate", "fill_rate"}
+INT = {"trades", "detected", "valid_breakout", "weak_body", "wrong_side", "replaced", "expired_or_apex"}
 
 
 def _fmt(col: str, v: Any) -> str:
+    if col in INT and v == v:
+        return str(int(v))
     if isinstance(v, (float, np.floating)):
         if not np.isfinite(v):
             return "inf" if v == np.inf else "-"

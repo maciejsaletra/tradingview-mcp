@@ -2,14 +2,11 @@
 from __future__ import annotations
 
 import math
-from statistics import NormalDist
 from typing import Any
 
 import numpy as np
 import pandas as pd
 
-_N = NormalDist()
-EULER = 0.5772156649015329
 
 
 def equity_curve(r: np.ndarray, risk: float) -> np.ndarray:
@@ -42,42 +39,59 @@ def annual_sharpe(r: np.ndarray, exit_time: pd.Series, risk: float) -> float:
     return float(daily.mean() / sd * math.sqrt(252)) if sd > 0 else 0.0
 
 
-def summarize(t: pd.DataFrame, risk: float, col: str = "net_r") -> dict[str, Any]:
-    """Metrics for a set of taken trades. Net of costs unless col='gross_r'."""
+def summarize(t: pd.DataFrame, risk: float, col: str = "net_r", boot: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Metrics for a set of taken trades. Win rate, expectancy, PF and drawdown are NET of
+    costs; avg_r_gross is before costs; ci_lo/ci_hi is the 95% bootstrap CI of net expectancy."""
     n = len(t)
     if n == 0:
-        return {"trades": 0, "win_rate": np.nan, "avg_r_gross": np.nan, "expectancy": np.nan,
-                "profit_factor": np.nan, "max_dd": np.nan, "sharpe": np.nan}
+        return {"trades": 0, "win_rate": np.nan, "breakeven_wr": np.nan, "avg_r_gross": np.nan, "expectancy": np.nan,
+                "ci_lo": np.nan, "ci_hi": np.nan, "expectancy_stress": np.nan, "profit_factor": np.nan,
+                "max_dd": np.nan, "sharpe": np.nan}
     r = t[col].to_numpy()
     gains, losses = r[r > 0].sum(), -r[r < 0].sum()
+    lo, hi = bootstrap_ci(r, **(boot or {}))
     return {
         "trades": n,
         "win_rate": float((r > 0).mean()),
+        "breakeven_wr": breakeven_win_rate(r),
         "avg_r_gross": float(t["gross_r"].mean()),
         "expectancy": float(r.mean()),
+        "ci_lo": lo, "ci_hi": hi,
+        "expectancy_stress": float(t["net_r_stress"].mean()) if "net_r_stress" in t.columns else np.nan,
         "profit_factor": float(gains / losses) if losses > 0 else np.inf,
         "max_dd": max_drawdown(r, risk),
         "sharpe": annual_sharpe(r, t["exit_time"], risk),
     }
 
 
-def deflated_sharpe(r: np.ndarray, trial_sharpes: np.ndarray) -> float:
-    """Deflated Sharpe Ratio (Bailey & Lopez de Prado, 2014) on per-trade returns.
-
-    Probability that the true Sharpe is > 0 after allowing for the best-of-N selection
-    among `trial_sharpes` (per-trade Sharpe of every configuration that was evaluated).
-    """
+def breakeven_win_rate(r: np.ndarray) -> float:
+    """Win rate at which this average win / average loss profile breaks even."""
     r = np.asarray(r, dtype=float)
-    n_obs, trials = len(r), np.asarray(trial_sharpes, dtype=float)
-    trials = trials[np.isfinite(trials)]
-    if n_obs < 3 or r.std(ddof=1) == 0 or len(trials) < 2:
-        return float("nan")
-    sr = trade_sharpe(r)
-    n = len(trials)
-    sr0 = trials.std(ddof=1) * ((1 - EULER) * _N.inv_cdf(1 - 1.0 / n) + EULER * _N.inv_cdf(1 - 1.0 / (n * math.e)))
-    z = (r - r.mean()) / r.std(ddof=0)
-    skew, kurt = float((z ** 3).mean()), float((z ** 4).mean())
-    denom = 1.0 - skew * sr + (kurt - 1.0) / 4.0 * sr * sr
-    if denom <= 0:
-        return float("nan")
-    return float(_N.cdf((sr - sr0) * math.sqrt(n_obs - 1) / math.sqrt(denom)))
+    wins, losses = r[r > 0], -r[r < 0]
+    if len(losses) == 0:
+        return 0.0
+    if len(wins) == 0:
+        return 1.0
+    return float(losses.mean() / (wins.mean() + losses.mean()))
+
+
+def bootstrap_ci(r: np.ndarray, resamples: int = 5000, seed: int = 12345, alpha: float = 0.05) -> tuple[float, float]:
+    """Percentile bootstrap confidence interval of the mean R (trades resampled with replacement)."""
+    r = np.asarray(r, dtype=float)
+    if len(r) < 2:
+        return float("nan"), float("nan")
+    rng = np.random.default_rng(seed)
+    means = r[rng.integers(0, len(r), (resamples, len(r)))].mean(axis=1)
+    lo, hi = np.quantile(means, [alpha / 2, 1 - alpha / 2])
+    return float(lo), float(hi)
+
+
+def bootstrap_diff_ci(a: np.ndarray, b: np.ndarray, resamples: int = 5000, seed: int = 12345, alpha: float = 0.05) -> tuple[float, float]:
+    """Bootstrap CI of mean(a) - mean(b) for two independent groups of trades."""
+    a, b = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
+    if len(a) < 2 or len(b) < 2:
+        return float("nan"), float("nan")
+    rng = np.random.default_rng(seed)
+    d = a[rng.integers(0, len(a), (resamples, len(a)))].mean(axis=1) - b[rng.integers(0, len(b), (resamples, len(b)))].mean(axis=1)
+    lo, hi = np.quantile(d, [alpha / 2, 1 - alpha / 2])
+    return float(lo), float(hi)

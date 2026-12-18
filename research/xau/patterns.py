@@ -46,6 +46,7 @@ class Pattern:
     resid_atr: float  # worst pivot distance from its line, in ATR
     conv: float       # width at last pivot / width at start
     sides: tuple[int, ...]
+    apex: float = float("inf")  # bar index where the two lines meet (inf for parallel lines)
 
 
 def fit_line(idx: list[int], price: np.ndarray, tol: float) -> tuple[Line, list[int], float]:
@@ -133,6 +134,15 @@ def _build(
     if kind is None:
         return None
 
+    # quality gates (all default to "off"; the refinement study switches them on per variant)
+    n_piv = len(hs) + len(ls)
+    slope_cap = p.get("max_slope_atr", float("inf")) * a_t
+    apex = (lower.a - upper.a) / (upper.b - lower.b) if upper.b < lower.b else float("inf")
+    if n_piv < p.get("min_pivots", 4) or max(abs(upper.b), abs(lower.b)) > slope_cap:
+        return None
+    if (t - start) / (apex - start) > p.get("max_apex_frac", 1.0):
+        return None
+
     # containment: closes must respect the lines while the pattern forms
     x = np.arange(start, t + 1)
     buf = cfg["entry"]["buffer_atr"] * a_t
@@ -140,23 +150,39 @@ def _build(
     outside = (closes > upper.a + upper.b * x + buf) | (closes < lower.a + lower.b * x - buf)
     if outside[last - start:].any() or outside.mean() > p["max_outside_frac"]:
         return None
-    return Pattern(kind, start, last, t, upper, lower, float(move), len(hs) + len(ls), max(r1, r2) / a_t, float(conv), sides)
+    return Pattern(kind, start, last, t, upper, lower, float(move), n_piv, max(r1, r2) / a_t, float(conv), sides, float(apex))
 
 
 def detect_breakouts(
     o: np.ndarray, h: np.ndarray, l: np.ndarray, c: np.ndarray, atr: np.ndarray, cfg: dict[str, Any], mode: str = "triangle",
+    patterns_out: list[dict[str, Any]] | None = None, record_weak: bool = False,
 ) -> list[dict[str, Any]]:
-    """Return one record per breakout candle (close beyond line + buffer, body check passed)."""
+    """Return one record per breakout candle (close beyond line + buffer).
+
+    By default only candles that pass the body check are returned. With record_weak=True
+    weak-body breakouts are returned too (body_ok=False) so the body rule can be studied.
+    If `patterns_out` is given, every formed pattern is appended to it with its fate:
+    breakout_long / breakout_short / weak_body / wrong_side / expired / apex / replaced / open.
+    """
     pv = cfg["pivots"]
     left, right = (pv["flag_left"], pv["flag_right"]) if mode == "flag" else (pv["left"], pv["right"])
     is_high, is_low = find_pivots(h, l, left, right)
     buffer_atr, min_body = cfg["entry"]["buffer_atr"], cfg["entry"]["min_body_frac"]
     max_wait = cfg["pattern"]["max_wait_bars"]
+    max_apex = cfg["pattern"].get("max_apex_frac", 1.0)
     highs: list[int] = []
     lows: list[int] = []
     active: Pattern | None = None
     consumed_at = -1
     out: list[dict[str, Any]] = []
+
+    def close_pattern(pat: Pattern, fate: str, bar: int) -> None:
+        if patterns_out is not None:
+            patterns_out.append({
+                "pattern": pat.kind, "start": pat.start, "formed": pat.formed, "last_pivot": pat.last_pivot,
+                "end": bar, "fate": fate, "n_pivots": pat.n_pivots, "conv": pat.conv,
+                "up_a": pat.upper.a, "up_b": pat.upper.b, "lo_a": pat.lower.a, "lo_b": pat.lower.b})
+
     for t in range(len(c)):
         piv = t - right  # the only pivot bar that becomes known at bar t
         if piv >= 0 and (is_high[piv] or is_low[piv]):
@@ -164,12 +190,19 @@ def detect_breakouts(
                 highs.append(piv)
             if is_low[piv]:
                 lows.append(piv)
+            if active is not None:
+                close_pattern(active, "replaced", t)
             active = _build(t, highs, lows, o, h, l, c, atr, cfg, mode) if piv > consumed_at else None
             continue  # formation bar itself is never a breakout bar
         if active is None:
             continue
         up, lo = active.upper.at(t), active.lower.at(t)
         if t - active.formed > max_wait or up <= lo:
+            close_pattern(active, "expired", t)
+            active = None
+            continue
+        if (t - active.start) / (active.apex - active.start) > max_apex:
+            close_pattern(active, "apex", t)  # too close to the apex: breakouts there are unreliable
             active = None
             continue
         buf = buffer_atr * atr[t]
@@ -178,13 +211,25 @@ def detect_breakouts(
             continue
         rng = h[t] - l[t]
         body = (c[t] - o[t]) * side
-        if side in active.sides and rng > 0 and body >= min_body * rng:
+        body_ok = bool(rng > 0 and body >= min_body * rng)
+        if side not in active.sides:
+            fate = "wrong_side"
+        elif not body_ok:
+            fate = "weak_body"
+        else:
+            fate = "breakout_long" if side > 0 else "breakout_short"
+        if side in active.sides and (body_ok or record_weak):
             out.append({
                 "bar": t, "side": side, "pattern": active.kind, "entry": float(c[t]), "atr": float(atr[t]),
                 "line": float(up if side > 0 else lo), "opp_line": float(lo if side > 0 else up),
                 "move": active.move, "start": active.start, "formed": active.formed, "last_pivot": active.last_pivot,
                 "n_pivots": active.n_pivots, "resid_atr": active.resid_atr, "conv": active.conv,
-                "body_frac": float(body / rng),
+                "body_frac": float(body / rng) if rng > 0 else 0.0, "body_ok": body_ok,
+                "apex_frac": float((t - active.start) / (active.apex - active.start)),
+                "up_a": active.upper.a, "up_b": active.upper.b, "lo_a": active.lower.a, "lo_b": active.lower.b,
             })
+        close_pattern(active, fate, t)
         consumed_at, active = t, None  # first close beyond the line consumes the pattern
+    if active is not None:
+        close_pattern(active, "open", len(c) - 1)
     return out

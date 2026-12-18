@@ -6,11 +6,11 @@ import pytest
 from research_testutils import CFG
 from synth import bars_from_closes, random_walk
 from xau import indicators as ind
-from xau.backtest import SIM_COLS, build_candidates
+from xau.backtest import OUTCOME_COLS, build_candidates
 from xau.data import htf_trend, resample
 
 NO_NEWS = np.array([], dtype="datetime64[ns]")
-OUTCOME_COLS = SIM_COLS + ["net_r", "net_r_stress", "exit_time"]  # these legitimately depend on later bars
+# OUTCOME_COLS (exits, R, costs) legitimately depend on later bars and are excluded below
 
 
 @pytest.fixture(scope="module")

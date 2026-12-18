@@ -6,7 +6,7 @@ from research_testutils import CFG
 from synth import random_walk
 from xau.data import load_csv, resample, split_holdout
 from xau.filters import COMBOS, filter_masks, news_mask, session_mask
-from xau.metrics import deflated_sharpe, max_drawdown, summarize
+from xau.metrics import bootstrap_ci, bootstrap_diff_ci, breakeven_win_rate, max_drawdown, summarize
 from xau.walkforward import folds, walk_forward
 
 
@@ -37,20 +37,29 @@ def test_volume_filter_needs_spike_negative_slope_and_minimum_bars():
     m = filter_masks(pd.DataFrame(rows), CFG)
     assert list(m["volume"]) == [True, False, False, False]
     assert m["cvd_proxy"].all() and m["htf"].all() and m["news"].all() and m["vp"].all()
+    assert list(m["vol_spike"]) == [True, False, True, True] and list(m["vol_decline"]) == [True, True, False, False]
     assert "cvd_proxy" not in COMBOS["core"] and "cvd_proxy" in COMBOS["core+cvd_proxy"]
+    assert "session" not in COMBOS["core"] and "news" not in COMBOS["core"]  # toggles, OFF this round
 
 
-def test_metrics_and_deflated_sharpe():
+def test_metrics_breakeven_and_bootstrap():
     assert max_drawdown(np.array([1, -1, -1, 2.0]), 0.01) == pytest.approx(1 - 0.99 * 0.99)
     t = pd.DataFrame({"net_r": [1.0, -1.0, 2.0, -0.5], "gross_r": [1.2, -0.9, 2.2, -0.4],
                       "exit_time": pd.date_range("2024-01-01", periods=4, freq="D", tz="UTC")})
     s = summarize(t, 0.01)
     assert s["trades"] == 4 and s["win_rate"] == 0.5 and s["profit_factor"] == pytest.approx(2.0)
     assert s["expectancy"] == pytest.approx(0.375) and s["avg_r_gross"] == pytest.approx(0.525)
+    # avg win 1.5, avg loss 0.75 -> break-even win rate 0.75 / 2.25
+    assert s["breakeven_wr"] == pytest.approx(1 / 3) == breakeven_win_rate(t["net_r"].to_numpy())
+    assert s["ci_lo"] < s["expectancy"] < s["ci_hi"]
     rng = np.random.default_rng(0)
-    r = rng.normal(0.15, 1.0, 400)
-    few, many = rng.normal(0, 0.05, 5), rng.normal(0, 0.05, 500)
-    assert 0 <= deflated_sharpe(r, many) < deflated_sharpe(r, few) <= 1  # more trials -> harsher
+    r = rng.normal(0.2, 1.0, 400)
+    lo, hi = bootstrap_ci(r)
+    assert lo < r.mean() < hi and hi - lo == pytest.approx(4 * 1.0 / 20, rel=0.25)  # about +-2 standard errors
+    assert bootstrap_ci(r) == bootstrap_ci(r)  # seeded: reproducible
+    dlo, dhi = bootstrap_diff_ci(r + 1.0, r)
+    assert dlo > 0 and dlo < 1.0 < dhi
+    assert np.isnan(bootstrap_ci(np.array([1.0]))[0])
 
 
 def test_walk_forward_trades_only_out_of_sample_and_only_after_a_good_in_sample():

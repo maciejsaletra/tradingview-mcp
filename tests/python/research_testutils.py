@@ -11,4 +11,7 @@ for p in (ROOT / "research", Path(__file__).resolve().parent):
 
 from xau.config import load_config  # noqa: E402
 
+# Mechanics tests use fixed settings that do not move when study defaults change.
 CFG = load_config()
+CFG["exits"].update(time_stop_bars=20, flat_end_of_day=False)
+CFG["costs"].pop("max_cost_frac_r", None)

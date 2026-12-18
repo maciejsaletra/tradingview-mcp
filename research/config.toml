@@ -5,7 +5,7 @@
 [data]
 timezone = "UTC"            # timezone of naive CSV timestamps (tz-aware stamps are converted)
 base_timeframe = "15min"    # expected CSV bar size (coarser CSVs work for coarser studies)
-holdout_fraction = 0.20     # final part of the sample, untouched until --holdout
+holdout_fraction = 0.0      # no holdout in the refinement round: all available data is used
 
 [instrument]
 name = "MGC"
@@ -16,6 +16,7 @@ contract_multiplier = 10.0  # oz per contract (MGC = 10, GC = 100)
 spread_ticks = 1.0
 slippage_ticks = 1.0
 commission_per_contract = 1.00
+max_cost_frac_r = 0.12      # skip trades whose market round-trip cost exceeds this share of 1R
 
 [costs_stress]
 spread_ticks = 1.0
@@ -39,6 +40,9 @@ fit_tol_atr = 0.30          # max pivot residual from a 3-pivot line, in ATR
 max_outside_frac = 0.10     # share of closes allowed outside the lines while forming
 max_wait_bars = 50          # pattern expires this many bars after its confirming pivot
 skip_roll_patterns = true   # drop breakouts whose pattern window contains a marked roll bar
+min_pivots = 4              # quality gates; the refinement study tightens these per variant
+max_slope_atr = 1e9         # max |line slope| in ATR per bar
+max_apex_frac = 1.0         # breakout must come before this share of the way to the apex
 
 [flag]
 enabled = true
@@ -54,6 +58,10 @@ parallel_hi = 1.4
 atr_len = 14
 buffer_atr = 0.15           # [tunable] close beyond the line by this many ATR
 min_body_frac = 0.50        # candle body / range
+mode = "immediate"          # "immediate" (close of breakout bar) or "retest"
+retest_max_bars = 6         # retest must come within this many bars
+retest_tol_atr = 0.10       # how close to the broken line counts as a retest
+record_weak_body = false    # keep weak-body breakouts as rows (body_ok = false) for the body study
 
 [filters]
 vol_sma_len = 20
@@ -78,13 +86,20 @@ vp_hvn_mult = 1.5           # bin volume above this x mean bin volume = dense no
 london = ["Europe/London", "08:00", "16:30"]
 new_york = ["America/New_York", "08:00", "17:00"]
 
+[toggles]                   # filters kept in code but OFF in this round
+session = false
+news = false
+
 [exits]
-sl_atr_mult = 1.5           # [tunable] SL = closer of opposite line or this many ATR
+sl_mode = "closer"          # "closer" of opposite line / ATR stop, or "opposite", or "atr"
+sl_atr_mult = 1.5           # [tunable] ATR stop distance
 min_sl_atr = 0.30           # skip: stop so tight that costs dominate
 max_sl_atr = 1.5            # skip: stop wider than this (binds only if sl_atr_mult is raised)
 tp1_r = 1.0
 tp1_fraction = 0.5
-time_stop_bars = 20         # [tunable]
+be_after_tp1 = true         # move the stop to breakeven once TP1 fills
+time_stop_bars = 12         # [tunable] day trading: 8-12 bars on 15m
+flat_end_of_day = true      # close everything at the CME daily close (17:00 New York)
 
 [risk]
 risk_per_trade = 0.01       # fraction of equity risked per trade, for drawdown / Sharpe
@@ -94,14 +109,9 @@ in_sample_months = 24
 out_sample_months = 6
 min_is_trades = 30          # a filter set needs this many in-sample trades to be selectable
 
-[thresholds]
-min_trades = 300
-min_profit_factor = 1.4
-min_expectancy_r = 0.15
-max_drawdown = 0.20
-min_oos_is_ratio = 0.5      # OOS expectancy must be at least this share of IS expectancy
-min_deflated_sharpe = 0.95
-min_neighbourhood = 0.75    # share of neighbouring parameter cells with positive expectancy
+[bootstrap]
+resamples = 5000
+seed = 12345
 
 [sensitivity]
 buffer_atr = [0.05, 0.10, 0.15, 0.20, 0.25]

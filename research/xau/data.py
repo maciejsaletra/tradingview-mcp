@@ -81,6 +81,21 @@ def describe(df: pd.DataFrame) -> dict[str, object]:
     }
 
 
+def mark_gaps(df: pd.DataFrame, atr: pd.Series, max_gap_atr: float = 2.5) -> pd.DataFrame:
+    """Flag session-reopen bars whose open jumps more than `max_gap_atr` ATR from the prior close.
+
+    Unadjusted continuous futures jump at contract rolls (and on weekend news). Those bars
+    are OR-ed into the `roll` column so patterns drawn across them can be dropped. Uses only
+    the previous bar's ATR, so the flag is known at the bar itself.
+    """
+    step = df.index.to_series().diff()
+    reopen = step > step.mode().iloc[0]
+    jump = (df["open"] - df["close"].shift(1)).abs() > max_gap_atr * atr.shift(1)
+    out = df.copy()
+    out["roll"] = out["roll"] | (reopen & jump).to_numpy()
+    return out
+
+
 def resample(df: pd.DataFrame, tf: str) -> pd.DataFrame:
     """Aggregate to a coarser timeframe. Bars are labelled by their open time."""
     tf = normalize_tf(tf)
