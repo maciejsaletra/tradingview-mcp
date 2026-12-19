@@ -1,0 +1,7 @@
+set,n,win_rate,avg_r_gross,exp_net,ci95,profit_factor,max_dd_r,lose_streak,total_r,signals,label,verdict
+Z2-L1,30,20%,-0.47,-0.65,-1.03 .. -0.20,0.32,19.48,9,-19.48,30,,no edge
+Z3-L1,9,22%,-0.51,-0.67,-1.19 .. +0.03,0.27,6.4,5,-6.0,9,DESCRIPTIVE,inconclusive
+Z2F-L1,24,46%,0.33,0.1,-0.51 .. +0.79,1.15,5.49,4,2.38,25,DESCRIPTIVE,inconclusive
+Z2-L2,29,21%,-0.45,-0.63,-1.02 .. -0.17,0.33,18.26,9,-18.26,29,DESCRIPTIVE,no edge
+Z3-L2,9,22%,-0.51,-0.67,-1.19 .. +0.03,0.27,6.4,5,-6.0,9,DESCRIPTIVE,inconclusive
+Z2F-L2,23,48%,0.3,0.07,-0.54 .. +0.72,1.11,4.37,3,1.61,24,DESCRIPTIVE,inconclusive

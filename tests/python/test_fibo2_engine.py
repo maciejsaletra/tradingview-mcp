@@ -70,3 +70,42 @@ def test_triggers_do_not_use_bars_after_the_trigger():
     short = E.make_ctx(df.iloc[:k + 1].reset_index(drop=True))
     assert E2.price_trigger(short, r) == (k, kind)
     assert E2.plan(short, r, k) == pytest.approx(E2.plan(ctx, r, k), nan_ok=True)
+
+
+def test_plan_b_tp1_is_first_level_at_or_beyond_1r_and_no_lookahead():
+    df = _random_walk(6000, 5)
+    ctx = E.make_ctx(df)
+    seen = 0
+    for r in E2.find_returns(ctx, "L1", end_min=E2.END_2B):
+        k = r["r"]
+        pl = E2.plan_b(ctx, r, k)
+        short = E.make_ctx(df.iloc[:k + 1].reset_index(drop=True))
+        assert E2.plan_b(short, r, k) == pytest.approx(pl, nan_ok=True)
+        if not pl["skip"]:
+            seen += 1
+            assert abs(pl["tp1"] - pl["entry"]) >= pl["dist"] - 1e-9
+            assert 3.0 <= pl["dist"] <= 15.0
+            if pl["near_level"] == pl["near_level"]:
+                assert abs(pl["near_level"] - pl["entry"]) < pl["dist"]
+    assert seen > 0
+
+
+def test_subwindows_cover_0800_to_2030():
+    ts = pd.date_range("2026-10-05 06:50", periods=170, freq="5min", tz="UTC")   # UK = UTC+1
+    df = pd.DataFrame(dict(timestamp=ts, open=100.0, high=100.5, low=99.5, close=100.0, volume=1.0))
+    ctx = E.make_ctx(df)
+    lab = {ctx.uk_close[i].strftime("%H:%M"): E2.subwindow(ctx, i) for i in range(len(df))}
+    assert lab["07:55"] == "" and lab["08:00"] == "08:00-11:30" and lab["11:30"] == "08:00-11:30"
+    assert lab["11:35"] == "11:30-13:20" and lab["13:25"] == "13:20-17:00" and lab["17:05"] == "17:00-20:30"
+    assert lab["20:30"] == "17:00-20:30" and lab["20:35"] == ""
+
+
+def test_control_zones_match_width_and_use_no_future():
+    from research.run_fibo2_step2 import control_returns
+    df = _random_walk(6000, 5)
+    ctx = E.make_ctx(df)
+    real = E2.find_returns(ctx, "L1", end_min=E2.END_2B)[:10]
+    ctrl = control_returns(ctx, real, np.random.default_rng(1), need_fp=False)
+    widths = {round(r["zone_hi"] - r["zone_lo"], 6) for r in real}
+    assert ctrl and all(round(c["zone_hi"] - c["zone_lo"], 6) in widths for c in ctrl)
+    assert all(c["sources"] == "control" for c in ctrl)
