@@ -1,0 +1,7 @@
+set,n,win_rate,avg_r_gross,exp_net,ci95,profit_factor,max_dd_r,lose_streak,total_r
+A: MSS only,0,,,,,,,,
+B: MSS + footprint,0,,,,,,,,
+C: footprint only,1,100%,2.2995554192854724,2.1845776483211967,+nan .. +nan,inf,0.0,0.0,2.1845776483211967
+ref: no confirmation (same window),1,100%,2.2995554192854724,2.1845776483211967,+nan .. +nan,inf,0.0,0.0,2.1845776483211967
+"ref: no confirmation, footprint pass on return bar",1,100%,2.2995554192854724,2.1845776483211967,+nan .. +nan,inf,0.0,0.0,2.1845776483211967
+"ref: no confirmation, footprint fail on return bar",0,,,,,,,,

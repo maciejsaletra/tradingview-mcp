@@ -5,3 +5,12 @@ scripts/current.pine
 temp_*
 *.log
 discovery-log.json
+
+# Python (research / relay)
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+research/output/
+research/data/*.csv
+!research/data/news_events.csv
+*.sqlite

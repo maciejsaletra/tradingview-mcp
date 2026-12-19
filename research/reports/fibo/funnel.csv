@@ -1,0 +1,27 @@
+item,value
+5m bars,20612
+first bar (UTC),2026-09-06 22:00:00+00:00
+last bar (UTC),2026-12-18 21:50:00+00:00
+15m bars (built from 5m),6871
+1h bars (built from 5m),1719
+5m bars with footprint,12639
+first footprint bar (UTC),2026-10-15 20:55:00+00:00
+news events inside the data window,10
+fib cluster zones (long / short),20 / 39
+returns to a zone after an impulse,7
+... with matching 1h bias,3
+... with unfilled FVG in zone,4
+... near a profile level,4
+qualified returns (all three),2
+a_mss: triggers,0
+b_engulfing: triggers,2
+b_engulfing: outside session,1
+b_engulfing: TP1 under 1R,1
+b_engulfing: tradable with footprint data,0
+c_no_confirmation: triggers,2
+c_no_confirmation: outside session,1
+c_no_confirmation: tradable,1
+c_no_confirmation: tradable with footprint data,1
+fp_only: triggers,1
+fp_only: tradable,1
+fp_only: tradable with footprint data,1

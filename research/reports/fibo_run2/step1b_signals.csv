@@ -1,0 +1,789 @@
+liq,return_time,direction,sources,n_sources,has_P,zone_lo,zone_hi,fp_window,trigger,trigger_kind,triggered,entry_time,session,skip,tradable
+L1,2026-09-08 11:35:00+01:00,long,G+P,2,True,4439.0,4441.7,False,price,engulf,True,2026-09-08 11:45:00+01:00,11:30-13:20,,True
+L1,2026-09-08 11:35:00+01:00,long,G+P,2,True,4439.0,4441.7,False,footprint,fp,False,,,,False
+L1,2026-09-08 18:35:00+01:00,short,F+G+P,3,True,4439.5,4441.5,False,price,mss,True,2026-09-08 18:45:00+01:00,17:00-20:30,no level at 1R or beyond,False
+L1,2026-09-08 18:35:00+01:00,short,F+G+P,3,True,4439.5,4441.5,False,footprint,fp,False,,,,False
+L1,2026-09-09 07:55:00+01:00,short,G+P,2,True,4445.0,4450.0,False,price,engulf,True,2026-09-09 08:20:00+01:00,08:00-11:30,large HVN before TP1,False
+L1,2026-09-09 07:55:00+01:00,short,G+P,2,True,4445.0,4450.0,False,footprint,fp,False,,,,False
+L1,2026-09-09 11:10:00+01:00,short,G+P,2,True,4435.3,4439.5,False,price,,False,,,,False
+L1,2026-09-09 11:10:00+01:00,short,G+P,2,True,4435.3,4439.5,False,footprint,fp,False,,,,False
+L1,2026-09-09 14:25:00+01:00,short,G+P,2,True,4465.7,4468.2,False,price,,False,,,,False
+L1,2026-09-09 14:25:00+01:00,short,G+P,2,True,4465.7,4468.2,False,footprint,fp,False,,,,False
+L1,2026-09-09 18:35:00+01:00,long,F+G,2,False,4451.93,4457.5,False,price,mss,True,2026-09-09 19:05:00+01:00,17:00-20:30,,True
+L1,2026-09-09 18:35:00+01:00,long,F+G,2,False,4451.93,4457.5,False,footprint,fp,False,,,,False
+L1,2026-09-09 20:00:00+01:00,long,F+P,2,True,4443.5,4447.5,False,price,engulf,True,2026-09-09 20:45:00+01:00,,outside session,False
+L1,2026-09-09 20:00:00+01:00,long,F+P,2,True,4443.5,4447.5,False,footprint,fp,False,,,,False
+L1,2026-09-10 07:15:00+01:00,long,G+P,2,True,4462.5,4465.0,False,price,,False,,,,False
+L1,2026-09-10 07:15:00+01:00,long,G+P,2,True,4462.5,4465.0,False,footprint,fp,False,,,,False
+L1,2026-09-10 07:25:00+01:00,long,F+G+P,3,True,4453.53,4457.6,False,price,engulf,True,2026-09-10 07:40:00+01:00,,outside session,False
+L1,2026-09-10 07:25:00+01:00,long,F+G+P,3,True,4453.53,4457.6,False,footprint,fp,False,,,,False
+L1,2026-09-10 09:35:00+01:00,long,F+P,2,True,4442.0,4445.16,False,price,,False,,,,False
+L1,2026-09-10 09:35:00+01:00,long,F+P,2,True,4442.0,4445.16,False,footprint,fp,False,,,,False
+L1,2026-09-10 09:50:00+01:00,long,G+P,2,True,4432.9,4436.8,False,price,engulf,True,2026-09-10 10:45:00+01:00,08:00-11:30,,True
+L1,2026-09-10 09:50:00+01:00,long,G+P,2,True,4432.9,4436.8,False,footprint,fp,False,,,,False
+L1,2026-09-10 14:15:00+01:00,long,G+S,2,False,4384.1,4388.4,False,price,engulf,True,2026-09-10 14:20:00+01:00,13:20-17:00,,True
+L1,2026-09-10 14:15:00+01:00,long,G+S,2,False,4384.1,4388.4,False,footprint,fp,False,,,,False
+L1,2026-09-11 07:15:00+01:00,short,G+P,2,True,4401.3,4406.5,False,price,,False,,,,False
+L1,2026-09-11 07:15:00+01:00,short,G+P,2,True,4401.3,4406.5,False,footprint,fp,False,,,,False
+L1,2026-09-11 07:35:00+01:00,short,F+G,2,False,4393.2,4397.2,False,price,engulf,True,2026-09-11 08:10:00+01:00,08:00-11:30,,True
+L1,2026-09-11 07:35:00+01:00,short,F+G,2,False,4393.2,4397.2,False,footprint,fp,False,,,,False
+L1,2026-09-14 18:15:00+01:00,short,F+P,2,True,4355.62,4358.0,False,price,,False,,,,False
+L1,2026-09-14 18:15:00+01:00,short,F+P,2,True,4355.62,4358.0,False,footprint,fp,False,,,,False
+L1,2026-09-15 14:05:00+01:00,short,F+P,2,True,4332.5,4336.58,False,price,engulf,True,2026-09-15 14:10:00+01:00,13:20-17:00,,True
+L1,2026-09-15 14:05:00+01:00,short,F+P,2,True,4332.5,4336.58,False,footprint,fp,False,,,,False
+L1,2026-09-16 07:10:00+01:00,long,F+G,2,False,4357.4,4361.9,False,price,mss,True,2026-09-16 08:00:00+01:00,08:00-11:30,stop too wide,False
+L1,2026-09-16 07:10:00+01:00,long,F+G,2,False,4357.4,4361.9,False,footprint,fp,False,,,,False
+L1,2026-09-16 09:35:00+01:00,long,G+P,2,True,4367.5,4371.0,False,price,,False,,,,False
+L1,2026-09-16 09:35:00+01:00,long,G+P,2,True,4367.5,4371.0,False,footprint,fp,False,,,,False
+L1,2026-09-16 14:25:00+01:00,long,F+G+P,3,True,4389.5,4394.4,False,price,,False,,,,False
+L1,2026-09-16 14:25:00+01:00,long,F+G+P,3,True,4389.5,4394.4,False,footprint,fp,False,,,,False
+L1,2026-09-16 19:35:00+01:00,long,G+P,2,True,4334.5,4338.3,False,price,,False,,,,False
+L1,2026-09-16 19:35:00+01:00,long,G+P,2,True,4334.5,4338.3,False,footprint,fp,False,,,,False
+L1,2026-09-17 07:00:00+01:00,short,F+G,2,False,4343.2,4344.5,False,price,,False,,,,False
+L1,2026-09-17 07:00:00+01:00,short,F+G,2,False,4343.2,4344.5,False,footprint,fp,False,,,,False
+L1,2026-09-17 07:50:00+01:00,short,G+P,2,True,4348.3,4350.0,False,price,,False,,,,False
+L1,2026-09-17 07:50:00+01:00,short,G+P,2,True,4348.3,4350.0,False,footprint,fp,False,,,,False
+L1,2026-09-17 08:20:00+01:00,short,G+P,2,True,4363.7,4367.5,False,price,,False,,,,False
+L1,2026-09-17 08:20:00+01:00,short,G+P,2,True,4363.7,4367.5,False,footprint,fp,False,,,,False
+L1,2026-09-17 15:10:00+01:00,long,G+P,2,True,4403.9,4408.5,False,price,,False,,,,False
+L1,2026-09-17 15:10:00+01:00,long,G+P,2,True,4403.9,4408.5,False,footprint,fp,False,,,,False
+L1,2026-09-17 20:15:00+01:00,long,G+P,2,True,4389.5,4393.0,False,price,,False,,,,False
+L1,2026-09-17 20:15:00+01:00,long,G+P,2,True,4389.5,4393.0,False,footprint,fp,False,,,,False
+L1,2026-09-17 20:30:00+01:00,long,F+G,2,False,4381.7,4383.8,False,price,,False,,,,False
+L1,2026-09-17 20:30:00+01:00,long,F+G,2,False,4381.7,4383.8,False,footprint,fp,False,,,,False
+L1,2026-09-18 07:00:00+01:00,long,F+G+P,3,True,4406.0,4411.75,False,price,mss,True,2026-09-18 07:45:00+01:00,,outside session,False
+L1,2026-09-18 07:00:00+01:00,long,F+G+P,3,True,4406.0,4411.75,False,footprint,fp,False,,,,False
+L1,2026-09-21 14:30:00+01:00,short,F+P,2,True,4405.64,4408.0,False,price,mss,True,2026-09-21 14:35:00+01:00,13:20-17:00,stop too wide,False
+L1,2026-09-21 14:30:00+01:00,short,F+P,2,True,4405.64,4408.0,False,footprint,fp,False,,,,False
+L1,2026-09-21 16:10:00+01:00,short,F+G+P,3,True,4384.8,4390.5,False,price,,False,,,,False
+L1,2026-09-21 16:10:00+01:00,short,F+G+P,3,True,4384.8,4390.5,False,footprint,fp,False,,,,False
+L1,2026-09-22 18:15:00+01:00,short,G+P,2,True,4376.1,4382.1,False,price,engulf,True,2026-09-22 18:35:00+01:00,17:00-20:30,,True
+L1,2026-09-22 18:15:00+01:00,short,G+P,2,True,4376.1,4382.1,False,footprint,fp,False,,,,False
+L1,2026-09-23 07:05:00+01:00,short,G+P,2,True,4373.8,4377.3,False,price,engulf,True,2026-09-23 07:10:00+01:00,,outside session,False
+L1,2026-09-23 07:05:00+01:00,short,G+P,2,True,4373.8,4377.3,False,footprint,fp,False,,,,False
+L1,2026-09-23 12:55:00+01:00,short,F+G,2,False,4345.6,4350.9,False,price,,False,,,,False
+L1,2026-09-23 12:55:00+01:00,short,F+G,2,False,4345.6,4350.9,False,footprint,fp,False,,,,False
+L1,2026-09-23 18:00:00+01:00,short,G+P,2,True,4320.5,4322.1,False,price,mss,True,2026-09-23 18:05:00+01:00,17:00-20:30,no level at 1R or beyond,False
+L1,2026-09-23 18:00:00+01:00,short,G+P,2,True,4320.5,4322.1,False,footprint,fp,False,,,,False
+L1,2026-09-23 19:00:00+01:00,short,F+G,2,False,4329.2,4335.2,False,price,engulf,True,2026-09-23 19:05:00+01:00,17:00-20:30,,True
+L1,2026-09-23 19:00:00+01:00,short,F+G,2,False,4329.2,4335.2,False,footprint,fp,False,,,,False
+L1,2026-09-24 07:10:00+01:00,short,F+G+P,3,True,4320.5,4323.9,False,price,engulf,True,2026-09-24 07:30:00+01:00,,outside session,False
+L1,2026-09-24 07:10:00+01:00,short,F+G+P,3,True,4320.5,4323.9,False,footprint,fp,False,,,,False
+L1,2026-09-24 11:40:00+01:00,short,F+G,2,False,4294.9,4295.4,False,price,,False,,,,False
+L1,2026-09-24 11:40:00+01:00,short,F+G,2,False,4294.9,4295.4,False,footprint,fp,False,,,,False
+L1,2026-09-24 13:25:00+01:00,short,F+G,2,False,4305.92,4311.0,False,price,,False,,,,False
+L1,2026-09-24 13:25:00+01:00,short,F+G,2,False,4305.92,4311.0,False,footprint,fp,False,,,,False
+L1,2026-09-24 18:35:00+01:00,short,F+G,2,False,4299.75,4301.5,False,price,mss,True,2026-09-24 18:45:00+01:00,17:00-20:30,no level at 1R or beyond,False
+L1,2026-09-24 18:35:00+01:00,short,F+G,2,False,4299.75,4301.5,False,footprint,fp,False,,,,False
+L1,2026-09-25 07:10:00+01:00,long,F+P,2,True,4303.5,4306.25,False,price,,False,,,,False
+L1,2026-09-25 07:10:00+01:00,long,F+P,2,True,4303.5,4306.25,False,footprint,fp,False,,,,False
+L1,2026-09-28 12:20:00+01:00,short,G+P,2,True,4185.8,4188.5,False,price,engulf,True,2026-09-28 12:35:00+01:00,11:30-13:20,,True
+L1,2026-09-28 12:20:00+01:00,short,G+P,2,True,4185.8,4188.5,False,footprint,fp,False,,,,False
+L1,2026-09-28 17:30:00+01:00,short,F+G,2,False,4170.2,4173.45,False,price,,False,,,,False
+L1,2026-09-28 17:30:00+01:00,short,F+G,2,False,4170.2,4173.45,False,footprint,fp,False,,,,False
+L1,2026-09-29 19:35:00+01:00,long,F+P,2,True,4193.9,4194.5,False,price,mss,True,2026-09-29 19:40:00+01:00,17:00-20:30,,True
+L1,2026-09-29 19:35:00+01:00,long,F+P,2,True,4193.9,4194.5,False,footprint,fp,False,,,,False
+L1,2026-09-30 07:00:00+01:00,long,F+G+P,3,True,4203.5,4207.3,False,price,engulf,True,2026-09-30 07:00:00+01:00,,outside session,False
+L1,2026-09-30 07:00:00+01:00,long,F+G+P,3,True,4203.5,4207.3,False,footprint,fp,False,,,,False
+L1,2026-10-01 07:50:00+01:00,short,F+G+P,3,True,4214.65,4218.5,False,price,mss,True,2026-10-01 07:50:00+01:00,,outside session,False
+L1,2026-10-01 07:50:00+01:00,short,F+G+P,3,True,4214.65,4218.5,False,footprint,fp,False,,,,False
+L1,2026-10-01 13:15:00+01:00,long,F+G,2,False,4201.01,4206.5,False,price,engulf,True,2026-10-01 13:20:00+01:00,11:30-13:20,,True
+L1,2026-10-01 13:15:00+01:00,long,F+G,2,False,4201.01,4206.5,False,footprint,fp,False,,,,False
+L1,2026-10-01 13:55:00+01:00,long,G+P,2,True,4209.7,4211.6,False,price,,False,,,,False
+L1,2026-10-01 13:55:00+01:00,long,G+P,2,True,4209.7,4211.6,False,footprint,fp,False,,,,False
+L1,2026-10-01 14:35:00+01:00,long,F+G,2,False,4193.0,4196.6,False,price,,False,,,,False
+L1,2026-10-01 14:35:00+01:00,long,F+G,2,False,4193.0,4196.6,False,footprint,fp,False,,,,False
+L1,2026-10-01 15:10:00+01:00,long,F+P,2,True,4182.0,4183.59,False,price,mss,True,2026-10-01 15:40:00+01:00,13:20-17:00,stop too wide,False
+L1,2026-10-01 15:10:00+01:00,long,F+P,2,True,4182.0,4183.59,False,footprint,fp,False,,,,False
+L1,2026-10-02 07:00:00+01:00,short,G+P,2,True,4215.4,4220.0,False,price,,False,,,,False
+L1,2026-10-02 07:00:00+01:00,short,G+P,2,True,4215.4,4220.0,False,footprint,fp,False,,,,False
+L1,2026-10-02 15:30:00+01:00,long,F+G+P,3,True,4204.0,4207.05,False,price,,False,,,,False
+L1,2026-10-02 15:30:00+01:00,long,F+G+P,3,True,4204.0,4207.05,False,footprint,fp,False,,,,False
+L1,2026-10-02 15:55:00+01:00,long,G+P,2,True,4191.5,4194.5,False,price,,False,,,,False
+L1,2026-10-02 15:55:00+01:00,long,G+P,2,True,4191.5,4194.5,False,footprint,fp,False,,,,False
+L1,2026-10-06 07:15:00+01:00,short,G+P,2,True,4147.5,4148.5,False,price,,False,,,,False
+L1,2026-10-06 07:15:00+01:00,short,G+P,2,True,4147.5,4148.5,False,footprint,fp,False,,,,False
+L1,2026-10-06 07:20:00+01:00,short,F+G,2,False,4152.44,4156.73,False,price,,False,,,,False
+L1,2026-10-06 07:20:00+01:00,short,F+G,2,False,4152.44,4156.73,False,footprint,fp,False,,,,False
+L1,2026-10-06 08:15:00+01:00,short,F+G+P,3,True,4165.0,4169.5,False,price,engulf,True,2026-10-06 08:25:00+01:00,08:00-11:30,,True
+L1,2026-10-06 08:15:00+01:00,short,F+G+P,3,True,4165.0,4169.5,False,footprint,fp,False,,,,False
+L1,2026-10-06 10:00:00+01:00,short,G+P,2,True,4181.8,4185.0,False,price,,False,,,,False
+L1,2026-10-06 10:00:00+01:00,short,G+P,2,True,4181.8,4185.0,False,footprint,fp,False,,,,False
+L1,2026-10-06 17:30:00+01:00,long,F+G,2,False,4185.0,4188.14,False,price,,False,,,,False
+L1,2026-10-06 17:30:00+01:00,long,F+G,2,False,4185.0,4188.14,False,footprint,fp,False,,,,False
+L1,2026-10-07 07:25:00+01:00,long,G+P,2,True,4154.0,4158.6,False,price,engulf,True,2026-10-07 08:05:00+01:00,08:00-11:30,,True
+L1,2026-10-07 07:25:00+01:00,long,G+P,2,True,4154.0,4158.6,False,footprint,fp,False,,,,False
+L1,2026-10-07 12:05:00+01:00,long,G+P,2,True,4138.0,4142.6,False,price,,False,,,,False
+L1,2026-10-07 12:05:00+01:00,long,G+P,2,True,4138.0,4142.6,False,footprint,fp,False,,,,False
+L1,2026-10-07 14:15:00+01:00,long,G+P,2,True,4109.0,4112.0,False,price,engulf,True,2026-10-07 14:15:00+01:00,13:20-17:00,,True
+L1,2026-10-07 14:15:00+01:00,long,G+P,2,True,4109.0,4112.0,False,footprint,fp,False,,,,False
+L1,2026-10-08 07:30:00+01:00,long,F+P,2,True,4133.85,4138.5,False,price,mss,True,2026-10-08 07:45:00+01:00,,outside session,False
+L1,2026-10-08 07:30:00+01:00,long,F+P,2,True,4133.85,4138.5,False,footprint,fp,False,,,,False
+L1,2026-10-08 07:50:00+01:00,long,F+P,2,True,4144.06,4148.4,False,price,engulf,True,2026-10-08 08:10:00+01:00,08:00-11:30,,True
+L1,2026-10-08 07:50:00+01:00,long,F+P,2,True,4144.06,4148.4,False,footprint,fp,False,,,,False
+L1,2026-10-12 07:00:00+01:00,long,F+G+P,3,True,4210.5,4213.71,False,price,,False,,,,False
+L1,2026-10-12 07:00:00+01:00,long,F+G+P,3,True,4210.5,4213.71,False,footprint,fp,False,,,,False
+L1,2026-10-12 10:15:00+01:00,long,G+P,2,True,4198.0,4200.1,False,price,,False,,,,False
+L1,2026-10-12 10:15:00+01:00,long,G+P,2,True,4198.0,4200.1,False,footprint,fp,False,,,,False
+L1,2026-10-12 12:15:00+01:00,long,G+P,2,True,4188.7,4194.0,False,price,,False,,,,False
+L1,2026-10-12 12:15:00+01:00,long,G+P,2,True,4188.7,4194.0,False,footprint,fp,False,,,,False
+L1,2026-10-13 08:15:00+01:00,short,G+P,2,True,4212.9,4216.5,False,price,mss,True,2026-10-13 08:45:00+01:00,08:00-11:30,,True
+L1,2026-10-13 08:15:00+01:00,short,G+P,2,True,4212.9,4216.5,False,footprint,fp,False,,,,False
+L1,2026-10-14 07:15:00+01:00,short,F+G+P,3,True,4178.25,4183.5,False,price,,False,,,,False
+L1,2026-10-14 07:15:00+01:00,short,F+G+P,3,True,4178.25,4183.5,False,footprint,fp,False,,,,False
+L1,2026-10-14 19:45:00+01:00,short,G+P,2,True,4115.5,4119.0,False,price,engulf,True,2026-10-14 19:50:00+01:00,17:00-20:30,,True
+L1,2026-10-14 19:45:00+01:00,short,G+P,2,True,4115.5,4119.0,False,footprint,fp,False,,,,False
+L1,2026-10-15 11:20:00+01:00,long,F+G+P,3,True,4170.05,4175.3,False,price,engulf,True,2026-10-15 11:50:00+01:00,11:30-13:20,,True
+L1,2026-10-15 11:20:00+01:00,long,F+G+P,3,True,4170.05,4175.3,False,footprint,fp,False,,,,False
+L1,2026-10-15 13:50:00+01:00,long,F+P,2,True,4163.5,4166.92,False,price,,False,,,,False
+L1,2026-10-15 13:50:00+01:00,long,F+P,2,True,4163.5,4166.92,False,footprint,fp,False,,,,False
+L1,2026-10-15 17:05:00+01:00,short,F+P,2,True,4171.5,4171.61,False,price,mss,True,2026-10-15 17:10:00+01:00,17:00-20:30,,True
+L1,2026-10-15 17:05:00+01:00,short,F+P,2,True,4171.5,4171.61,False,footprint,fp,False,,,,False
+L1,2026-10-16 10:45:00+01:00,long,F+G,2,False,4197.91,4200.6,True,price,engulf,True,2026-10-16 10:50:00+01:00,08:00-11:30,,True
+L1,2026-10-16 10:45:00+01:00,long,F+G,2,False,4197.91,4200.6,True,footprint,fp,True,2026-10-16 11:10:00+01:00,08:00-11:30,stop too tight,False
+L1,2026-10-16 14:00:00+01:00,long,F+P,2,True,4187.7,4190.0,True,price,,False,,,,False
+L1,2026-10-16 14:00:00+01:00,long,F+P,2,True,4187.7,4190.0,True,footprint,fp,False,,,,False
+L1,2026-10-16 14:25:00+01:00,long,G+P,2,True,4176.5,4178.5,True,price,,False,,,,False
+L1,2026-10-16 14:25:00+01:00,long,G+P,2,True,4176.5,4178.5,True,footprint,fp,True,2026-10-16 14:40:00+01:00,13:20-17:00,stop too wide,False
+L1,2026-10-19 12:35:00+01:00,long,G+P,2,True,4185.5,4190.0,True,price,,False,,,,False
+L1,2026-10-19 12:35:00+01:00,long,G+P,2,True,4185.5,4190.0,True,footprint,fp,False,,,,False
+L1,2026-10-20 10:05:00+01:00,short,G+P,2,True,4139.8,4141.5,True,price,,False,,,,False
+L1,2026-10-20 10:05:00+01:00,short,G+P,2,True,4139.8,4141.5,True,footprint,fp,True,2026-10-20 10:05:00+01:00,08:00-11:30,no level at 1R or beyond,False
+L1,2026-10-20 13:00:00+01:00,short,F+G,2,False,4145.8,4150.1,True,price,mss,True,2026-10-20 13:10:00+01:00,11:30-13:20,stop too wide,False
+L1,2026-10-20 13:00:00+01:00,short,F+G,2,False,4145.8,4150.1,True,footprint,fp,False,,,,False
+L1,2026-10-20 15:20:00+01:00,short,G+P,2,True,4158.5,4163.5,True,price,,False,,,,False
+L1,2026-10-20 15:20:00+01:00,short,G+P,2,True,4158.5,4163.5,True,footprint,fp,False,,,,False
+L1,2026-10-21 07:35:00+01:00,short,F+P,2,True,4135.5,4141.0,True,price,mss,True,2026-10-21 07:40:00+01:00,,outside session,False
+L1,2026-10-21 07:35:00+01:00,short,F+P,2,True,4135.5,4141.0,True,footprint,fp,True,2026-10-21 07:50:00+01:00,,outside session,False
+L1,2026-10-21 17:40:00+01:00,long,F+P,2,True,4141.38,4147.23,True,price,,False,,,,False
+L1,2026-10-21 17:40:00+01:00,long,F+P,2,True,4141.38,4147.23,True,footprint,fp,True,2026-10-21 18:30:00+01:00,17:00-20:30,,True
+L1,2026-10-23 13:25:00+01:00,short,F+P,2,True,4039.7,4043.0,True,price,,False,,,,False
+L1,2026-10-23 13:25:00+01:00,short,F+P,2,True,4039.7,4043.0,True,footprint,fp,True,2026-10-23 13:40:00+01:00,13:20-17:00,,True
+L1,2026-10-23 16:15:00+01:00,short,F+G,2,False,4011.77,4012.4,True,price,,False,,,,False
+L1,2026-10-23 16:15:00+01:00,short,F+G,2,False,4011.77,4012.4,True,footprint,fp,False,,,,False
+L1,2026-10-26 12:40:00+00:00,long,G+P,2,True,4029.5,4033.3,True,price,,False,,,,False
+L1,2026-10-26 12:40:00+00:00,long,G+P,2,True,4029.5,4033.3,True,footprint,fp,False,,,,False
+L1,2026-10-26 13:35:00+00:00,long,G+P,2,True,4014.0,4019.3,True,price,,False,,,,False
+L1,2026-10-26 13:35:00+00:00,long,G+P,2,True,4014.0,4019.3,True,footprint,fp,False,,,,False
+L1,2026-10-27 07:30:00+00:00,long,G+P,2,True,4013.8,4018.0,True,price,,False,,,,False
+L1,2026-10-27 07:30:00+00:00,long,G+P,2,True,4013.8,4018.0,True,footprint,fp,False,,,,False
+L1,2026-10-27 12:05:00+00:00,short,F+G+P,3,True,4026.5,4032.0,True,price,engulf,True,2026-10-27 12:15:00+00:00,11:30-13:20,,True
+L1,2026-10-27 12:05:00+00:00,short,F+G+P,3,True,4026.5,4032.0,True,footprint,fp,False,,,,False
+L1,2026-10-27 12:35:00+00:00,short,G+P,2,True,4038.4,4040.6,True,price,engulf,True,2026-10-27 12:45:00+00:00,11:30-13:20,large HVN before TP1,False
+L1,2026-10-27 12:35:00+00:00,short,G+P,2,True,4038.4,4040.6,True,footprint,fp,True,2026-10-27 12:50:00+00:00,11:30-13:20,,True
+L1,2026-10-27 19:40:00+00:00,short,G+P,2,True,4076.4,4079.0,True,price,,False,,,,False
+L1,2026-10-27 19:40:00+00:00,short,G+P,2,True,4076.4,4079.0,True,footprint,fp,True,2026-10-27 19:45:00+00:00,17:00-20:30,,True
+L1,2026-10-28 16:05:00+00:00,long,F+P,2,True,4052.34,4053.0,True,price,,False,,,,False
+L1,2026-10-28 16:05:00+00:00,long,F+P,2,True,4052.34,4053.0,True,footprint,fp,False,,,,False
+L1,2026-10-28 18:45:00+00:00,long,F+P,2,True,4060.5,4065.1,True,price,,False,,,,False
+L1,2026-10-28 18:45:00+00:00,long,F+P,2,True,4060.5,4065.1,True,footprint,fp,False,,,,False
+L1,2026-10-28 19:50:00+00:00,long,F+P,2,True,4069.7,4072.5,True,price,mss,True,2026-10-28 20:00:00+00:00,17:00-20:30,stop too wide,False
+L1,2026-10-28 19:50:00+00:00,long,F+P,2,True,4069.7,4072.5,True,footprint,fp,True,2026-10-28 19:50:00+00:00,17:00-20:30,no level at 1R or beyond,False
+L1,2026-10-29 10:20:00+00:00,long,F+G+P,3,True,4037.5,4041.6,True,price,engulf,True,2026-10-29 10:45:00+00:00,08:00-11:30,stop too tight,False
+L1,2026-10-29 10:20:00+00:00,long,F+G+P,3,True,4037.5,4041.6,True,footprint,fp,True,2026-10-29 10:25:00+00:00,08:00-11:30,,True
+L1,2026-10-29 15:05:00+00:00,short,F+P,2,True,4038.25,4042.2,True,price,,False,,,,False
+L1,2026-10-29 15:05:00+00:00,short,F+P,2,True,4038.25,4042.2,True,footprint,fp,True,2026-10-29 15:45:00+00:00,13:20-17:00,no level at 1R or beyond,False
+L1,2026-10-30 08:50:00+00:00,short,F+G,2,False,4002.7,4008.7,True,price,,False,,,,False
+L1,2026-10-30 08:50:00+00:00,short,F+G,2,False,4002.7,4008.7,True,footprint,fp,True,2026-10-30 09:10:00+00:00,08:00-11:30,,True
+L1,2026-10-30 11:30:00+00:00,short,F+G,2,False,3983.4,3987.8,True,price,mss,True,2026-10-30 12:15:00+00:00,11:30-13:20,stop too wide,False
+L1,2026-10-30 11:30:00+00:00,short,F+G,2,False,3983.4,3987.8,True,footprint,fp,True,2026-10-30 11:50:00+00:00,11:30-13:20,no level at 1R or beyond,False
+L1,2026-10-30 13:45:00+00:00,short,F+G,2,False,3945.96,3951.0,True,price,mss,True,2026-10-30 14:05:00+00:00,13:20-17:00,stop too wide,False
+L1,2026-10-30 13:45:00+00:00,short,F+G,2,False,3945.96,3951.0,True,footprint,fp,True,2026-10-30 13:55:00+00:00,13:20-17:00,stop too wide,False
+L1,2026-10-30 20:30:00+00:00,short,G+P,2,True,3889.5,3890.8,True,price,,False,,,,False
+L1,2026-10-30 20:30:00+00:00,short,G+P,2,True,3889.5,3890.8,True,footprint,fp,True,2026-10-30 20:45:00+00:00,,outside session,False
+L1,2026-11-02 08:00:00+00:00,short,F+G+P,3,True,3912.8,3915.5,True,price,mss,True,2026-11-02 08:20:00+00:00,08:00-11:30,stop too wide,False
+L1,2026-11-02 08:00:00+00:00,short,F+G+P,3,True,3912.8,3915.5,True,footprint,fp,False,,,,False
+L1,2026-11-02 13:05:00+00:00,long,F+P,2,True,3905.0,3909.5,True,price,engulf,True,2026-11-02 13:25:00+00:00,13:20-17:00,,True
+L1,2026-11-02 13:05:00+00:00,long,F+P,2,True,3905.0,3909.5,True,footprint,fp,True,2026-11-02 13:35:00+00:00,13:20-17:00,stop too wide,False
+L1,2026-11-03 13:10:00+00:00,short,F+G,2,False,3947.5,3952.6,True,price,,False,,,,False
+L1,2026-11-03 13:10:00+00:00,short,F+G,2,False,3947.5,3952.6,True,footprint,fp,True,2026-11-03 13:25:00+00:00,13:20-17:00,,True
+L1,2026-11-03 14:40:00+00:00,short,G+P,2,True,3959.0,3964.8,True,price,mss,True,2026-11-03 15:05:00+00:00,13:20-17:00,stop too wide,False
+L1,2026-11-03 14:40:00+00:00,short,G+P,2,True,3959.0,3964.8,True,footprint,fp,False,,,,False
+L1,2026-11-04 16:10:00+00:00,long,F+G+P,3,True,4049.84,4055.6,True,price,mss,True,2026-11-04 16:40:00+00:00,13:20-17:00,stop too wide,False
+L1,2026-11-04 16:10:00+00:00,long,F+G+P,3,True,4049.84,4055.6,True,footprint,fp,True,2026-11-04 16:15:00+00:00,13:20-17:00,no level at 1R or beyond,False
+L1,2026-11-05 08:20:00+00:00,long,G+P,2,True,4133.8,4134.5,True,price,,False,,,,False
+L1,2026-11-05 08:20:00+00:00,long,G+P,2,True,4133.8,4134.5,True,footprint,fp,False,,,,False
+L1,2026-11-05 19:15:00+00:00,short,F+G,2,False,4111.6,4116.65,True,price,,False,,,,False
+L1,2026-11-05 19:15:00+00:00,short,F+G,2,False,4111.6,4116.65,True,footprint,fp,True,2026-11-05 19:30:00+00:00,17:00-20:30,,True
+L1,2026-11-05 19:45:00+00:00,short,F+G,2,False,4121.75,4127.6,True,price,engulf,True,2026-11-05 20:00:00+00:00,17:00-20:30,,True
+L1,2026-11-05 19:45:00+00:00,short,F+G,2,False,4121.75,4127.6,True,footprint,fp,True,2026-11-05 20:15:00+00:00,17:00-20:30,,True
+L1,2026-11-06 07:40:00+00:00,short,F+G+P,3,True,4053.0,4057.9,True,price,,False,,,,False
+L1,2026-11-06 07:40:00+00:00,short,F+G+P,3,True,4053.0,4057.9,True,footprint,fp,False,,,,False
+L1,2026-11-06 09:50:00+00:00,short,G+P,2,True,4083.2,4087.0,True,price,,False,,,,False
+L1,2026-11-06 09:50:00+00:00,short,G+P,2,True,4083.2,4087.0,True,footprint,fp,True,2026-11-06 10:05:00+00:00,08:00-11:30,,True
+L1,2026-11-06 12:20:00+00:00,short,G+P,2,True,4075.0,4077.8,True,price,,False,,,,False
+L1,2026-11-06 12:20:00+00:00,short,G+P,2,True,4075.0,4077.8,True,footprint,fp,False,,,,False
+L1,2026-11-06 15:15:00+00:00,short,F+G,2,False,4062.9,4067.2,True,price,engulf,True,2026-11-06 15:30:00+00:00,13:20-17:00,,True
+L1,2026-11-06 15:15:00+00:00,short,F+G,2,False,4062.9,4067.2,True,footprint,fp,True,2026-11-06 15:30:00+00:00,13:20-17:00,,True
+L1,2026-11-09 07:40:00+00:00,long,F+G,2,False,4097.6,4102.9,True,price,,False,,,,False
+L1,2026-11-09 07:40:00+00:00,long,F+G,2,False,4097.6,4102.9,True,footprint,fp,False,,,,False
+L1,2026-11-09 14:05:00+00:00,long,F+G,2,False,4130.18,4133.7,True,price,engulf,True,2026-11-09 14:15:00+00:00,13:20-17:00,,True
+L1,2026-11-09 14:05:00+00:00,long,F+G,2,False,4130.18,4133.7,True,footprint,fp,True,2026-11-09 14:20:00+00:00,13:20-17:00,no level at 1R or beyond,False
+L1,2026-11-09 16:50:00+00:00,long,F+G,2,False,4116.05,4120.3,True,price,,False,,,,False
+L1,2026-11-09 16:50:00+00:00,long,F+G,2,False,4116.05,4120.3,True,footprint,fp,False,,,,False
+L1,2026-11-09 17:45:00+00:00,long,F+P,2,True,4110.45,4112.0,True,price,mss,True,2026-11-09 18:30:00+00:00,17:00-20:30,,True
+L1,2026-11-09 17:45:00+00:00,long,F+P,2,True,4110.45,4112.0,True,footprint,fp,True,2026-11-09 18:10:00+00:00,17:00-20:30,,True
+L1,2026-11-10 07:00:00+00:00,long,G+P,2,True,4122.8,4127.5,True,price,,False,,,,False
+L1,2026-11-10 07:00:00+00:00,long,G+P,2,True,4122.8,4127.5,True,footprint,fp,True,2026-11-10 07:25:00+00:00,,outside session,False
+L1,2026-11-10 09:05:00+00:00,long,G+P,2,True,4114.5,4119.0,True,price,,False,,,,False
+L1,2026-11-10 09:05:00+00:00,long,G+P,2,True,4114.5,4119.0,True,footprint,fp,False,,,,False
+L1,2026-11-11 11:40:00+00:00,long,F+P,2,True,4058.38,4058.5,True,price,,False,,,,False
+L1,2026-11-11 11:40:00+00:00,long,F+P,2,True,4058.38,4058.5,True,footprint,fp,False,,,,False
+L1,2026-11-11 12:05:00+00:00,long,G+P,2,True,4050.5,4052.1,True,price,engulf,True,2026-11-11 12:10:00+00:00,11:30-13:20,,True
+L1,2026-11-11 12:05:00+00:00,long,G+P,2,True,4050.5,4052.1,True,footprint,fp,True,2026-11-11 12:25:00+00:00,11:30-13:20,,True
+L1,2026-11-11 14:35:00+00:00,long,G+P,2,True,4029.5,4032.9,True,price,,False,,,,False
+L1,2026-11-11 14:35:00+00:00,long,G+P,2,True,4029.5,4032.9,True,footprint,fp,False,,,,False
+L1,2026-11-12 08:35:00+00:00,short,F+G,2,False,3956.8,3962.7,True,price,,False,,,,False
+L1,2026-11-12 08:35:00+00:00,short,F+G,2,False,3956.8,3962.7,True,footprint,fp,True,2026-11-12 08:50:00+00:00,08:00-11:30,stop too wide,False
+L1,2026-11-13 07:10:00+00:00,long,F+G,2,False,3901.1,3902.9,True,price,,False,,,,False
+L1,2026-11-13 07:10:00+00:00,long,F+G,2,False,3901.1,3902.9,True,footprint,fp,True,2026-11-13 07:10:00+00:00,,outside session,False
+L1,2026-11-13 08:25:00+00:00,long,F+P,2,True,3896.11,3897.0,True,price,,False,,,,False
+L1,2026-11-13 08:25:00+00:00,long,F+P,2,True,3896.11,3897.0,True,footprint,fp,True,2026-11-13 08:40:00+00:00,08:00-11:30,,True
+L1,2026-11-13 13:55:00+00:00,long,G+P,2,True,3878.5,3880.9,True,price,,False,,,,False
+L1,2026-11-13 13:55:00+00:00,long,G+P,2,True,3878.5,3880.9,True,footprint,fp,True,2026-11-13 14:35:00+00:00,13:20-17:00,stop too wide,False
+L1,2026-11-16 07:00:00+00:00,short,F+G,2,False,3849.94,3853.6,True,price,,False,,,,False
+L1,2026-11-16 07:00:00+00:00,short,F+G,2,False,3849.94,3853.6,True,footprint,fp,False,,,,False
+L1,2026-11-16 10:05:00+00:00,short,F+G,2,False,3862.5,3863.7,True,price,,False,,,,False
+L1,2026-11-16 10:05:00+00:00,short,F+G,2,False,3862.5,3863.7,True,footprint,fp,False,,,,False
+L1,2026-11-16 12:20:00+00:00,short,G+P,2,True,3875.3,3876.7,True,price,,False,,,,False
+L1,2026-11-16 12:20:00+00:00,short,G+P,2,True,3875.3,3876.7,True,footprint,fp,False,,,,False
+L1,2026-11-16 14:40:00+00:00,short,F+P,2,True,3880.0,3883.4,True,price,,False,,,,False
+L1,2026-11-16 14:40:00+00:00,short,F+P,2,True,3880.0,3883.4,True,footprint,fp,False,,,,False
+L1,2026-11-16 14:50:00+00:00,short,F+P,2,True,3887.5,3888.33,True,price,engulf,True,2026-11-16 15:10:00+00:00,13:20-17:00,,True
+L1,2026-11-16 14:50:00+00:00,short,F+P,2,True,3887.5,3888.33,True,footprint,fp,True,2026-11-16 15:05:00+00:00,13:20-17:00,,True
+L1,2026-11-17 17:05:00+00:00,short,F+P,2,True,3869.5,3874.5,True,price,,False,,,,False
+L1,2026-11-17 17:05:00+00:00,short,F+P,2,True,3869.5,3874.5,True,footprint,fp,True,2026-11-17 17:25:00+00:00,17:00-20:30,,True
+L1,2026-11-19 07:00:00+00:00,short,F+G,2,False,3734.3,3736.6,True,price,,False,,,,False
+L1,2026-11-19 07:00:00+00:00,short,F+G,2,False,3734.3,3736.6,True,footprint,fp,False,,,,False
+L1,2026-11-19 07:25:00+00:00,short,G+P,2,True,3741.5,3747.3,True,price,,False,,,,False
+L1,2026-11-19 07:25:00+00:00,short,G+P,2,True,3741.5,3747.3,True,footprint,fp,False,,,,False
+L1,2026-11-19 13:00:00+00:00,short,F+G,2,False,3721.54,3725.1,True,price,engulf,True,2026-11-19 13:05:00+00:00,11:30-13:20,,True
+L1,2026-11-19 13:00:00+00:00,short,F+G,2,False,3721.54,3725.1,True,footprint,fp,True,2026-11-19 13:25:00+00:00,13:20-17:00,,True
+L1,2026-11-19 15:45:00+00:00,short,F+G,2,False,3691.0,3696.2,True,price,,False,,,,False
+L1,2026-11-19 15:45:00+00:00,short,F+G,2,False,3691.0,3696.2,True,footprint,fp,True,2026-11-19 16:00:00+00:00,13:20-17:00,stop too wide,False
+L1,2026-11-20 07:15:00+00:00,short,G+P,2,True,3554.5,3559.0,True,price,mss,True,2026-11-20 07:35:00+00:00,,outside session,False
+L1,2026-11-20 07:15:00+00:00,short,G+P,2,True,3554.5,3559.0,True,footprint,fp,False,,,,False
+L1,2026-11-20 09:40:00+00:00,short,G+P,2,True,3577.0,3580.3,True,price,,False,,,,False
+L1,2026-11-20 09:40:00+00:00,short,G+P,2,True,3577.0,3580.3,True,footprint,fp,False,,,,False
+L1,2026-11-20 19:40:00+00:00,short,F+G,2,False,3526.6,3527.2,True,price,,False,,,,False
+L1,2026-11-20 19:40:00+00:00,short,F+G,2,False,3526.6,3527.2,True,footprint,fp,False,,,,False
+L1,2026-11-23 12:45:00+00:00,long,F+G+P,3,True,3613.6,3619.5,True,price,engulf,True,2026-11-23 13:10:00+00:00,11:30-13:20,,True
+L1,2026-11-23 12:45:00+00:00,long,F+G+P,3,True,3613.6,3619.5,True,footprint,fp,True,2026-11-23 13:05:00+00:00,11:30-13:20,,True
+L1,2026-11-23 18:20:00+00:00,long,F+G,2,False,3651.4,3655.4,True,price,,False,,,,False
+L1,2026-11-23 18:20:00+00:00,long,F+G,2,False,3651.4,3655.4,True,footprint,fp,True,2026-11-23 18:35:00+00:00,17:00-20:30,stop too tight,False
+L1,2026-11-24 12:15:00+00:00,short,F+P,2,True,3623.0,3624.5,True,price,,False,,,,False
+L1,2026-11-24 12:15:00+00:00,short,F+P,2,True,3623.0,3624.5,True,footprint,fp,True,2026-11-24 12:15:00+00:00,11:30-13:20,large HVN before TP1,False
+L1,2026-11-24 13:15:00+00:00,short,G+P,2,True,3635.5,3641.0,True,price,,False,,,,False
+L1,2026-11-24 13:15:00+00:00,short,G+P,2,True,3635.5,3641.0,True,footprint,fp,False,,,,False
+L1,2026-11-24 15:50:00+00:00,short,F+G,2,False,3585.88,3587.7,True,price,mss,True,2026-11-24 15:55:00+00:00,13:20-17:00,stop too wide,False
+L1,2026-11-24 15:50:00+00:00,short,F+G,2,False,3585.88,3587.7,True,footprint,fp,True,2026-11-24 16:05:00+00:00,13:20-17:00,stop too wide,False
+L1,2026-11-25 11:20:00+00:00,short,G+P,2,True,3528.1,3529.5,True,price,mss,True,2026-11-25 12:00:00+00:00,11:30-13:20,stop too wide,False
+L1,2026-11-25 11:20:00+00:00,short,G+P,2,True,3528.1,3529.5,True,footprint,fp,True,2026-11-25 11:35:00+00:00,11:30-13:20,no level at 1R or beyond,False
+L1,2026-11-25 12:30:00+00:00,short,F+G,2,False,3522.3,3523.8,True,price,mss,True,2026-11-25 13:20:00+00:00,11:30-13:20,stop too wide,False
+L1,2026-11-25 12:30:00+00:00,short,F+G,2,False,3522.3,3523.8,True,footprint,fp,False,,,,False
+L1,2026-11-25 13:30:00+00:00,short,F+G,2,False,3507.2,3510.8,True,price,,False,,,,False
+L1,2026-11-25 13:30:00+00:00,short,F+G,2,False,3507.2,3510.8,True,footprint,fp,True,2026-11-25 13:40:00+00:00,13:20-17:00,stop too wide,False
+L1,2026-11-25 15:00:00+00:00,short,F+G,2,False,3471.7,3473.6,True,price,mss,True,2026-11-25 15:20:00+00:00,13:20-17:00,stop too wide,False
+L1,2026-11-25 15:00:00+00:00,short,F+G,2,False,3471.7,3473.6,True,footprint,fp,False,,,,False
+L1,2026-11-25 20:10:00+00:00,short,G+P,2,True,3560.5,3565.5,True,price,,False,,,,False
+L1,2026-11-25 20:10:00+00:00,short,G+P,2,True,3560.5,3565.5,True,footprint,fp,False,,,,False
+L1,2026-11-26 11:25:00+00:00,long,G+P,2,True,3587.5,3592.1,True,price,,False,,,,False
+L1,2026-11-26 11:25:00+00:00,long,G+P,2,True,3587.5,3592.1,True,footprint,fp,True,2026-11-26 11:50:00+00:00,11:30-13:20,,True
+L1,2026-11-27 14:10:00+00:00,long,G+P,2,True,3660.0,3662.5,True,price,engulf,True,2026-11-27 14:20:00+00:00,13:20-17:00,,True
+L1,2026-11-27 14:10:00+00:00,long,G+P,2,True,3660.0,3662.5,True,footprint,fp,False,,,,False
+L1,2026-11-30 08:30:00+00:00,long,F+G+P,3,True,3672.5,3678.0,True,price,engulf,True,2026-11-30 09:20:00+00:00,08:00-11:30,,True
+L1,2026-11-30 08:30:00+00:00,long,F+G+P,3,True,3672.5,3678.0,True,footprint,fp,False,,,,False
+L1,2026-11-30 13:30:00+00:00,long,G+P,2,True,3659.4,3663.6,True,price,,False,,,,False
+L1,2026-11-30 13:30:00+00:00,long,G+P,2,True,3659.4,3663.6,True,footprint,fp,False,,,,False
+L1,2026-11-30 18:20:00+00:00,short,F+G+P,3,True,3663.6,3668.9,True,price,engulf,True,2026-11-30 19:00:00+00:00,17:00-20:30,large HVN before TP1,False
+L1,2026-11-30 18:20:00+00:00,short,F+G+P,3,True,3663.6,3668.9,True,footprint,fp,True,2026-11-30 18:35:00+00:00,17:00-20:30,large HVN before TP1,False
+L1,2026-12-01 07:30:00+00:00,short,G+P,2,True,3665.9,3671.7,True,price,,False,,,,False
+L1,2026-12-01 07:30:00+00:00,short,G+P,2,True,3665.9,3671.7,True,footprint,fp,False,,,,False
+L1,2026-12-01 10:10:00+00:00,short,G+P,2,True,3679.6,3683.0,True,price,engulf,True,2026-12-01 10:40:00+00:00,08:00-11:30,,True
+L1,2026-12-01 10:10:00+00:00,short,G+P,2,True,3679.6,3683.0,True,footprint,fp,True,2026-12-01 10:35:00+00:00,08:00-11:30,stop too tight,False
+L1,2026-12-01 12:55:00+00:00,short,G+P,2,True,3690.5,3695.0,True,price,engulf,True,2026-12-01 13:00:00+00:00,11:30-13:20,,True
+L1,2026-12-01 12:55:00+00:00,short,G+P,2,True,3690.5,3695.0,True,footprint,fp,False,,,,False
+L1,2026-12-01 15:30:00+00:00,short,F+G,2,False,3641.7,3644.72,True,price,mss,True,2026-12-01 15:55:00+00:00,13:20-17:00,,True
+L1,2026-12-01 15:30:00+00:00,short,F+G,2,False,3641.7,3644.72,True,footprint,fp,True,2026-12-01 15:45:00+00:00,13:20-17:00,,True
+L1,2026-12-02 07:10:00+00:00,short,F+G+P,3,True,3630.5,3635.6,True,price,,False,,,,False
+L1,2026-12-02 07:10:00+00:00,short,F+G+P,3,True,3630.5,3635.6,True,footprint,fp,False,,,,False
+L1,2026-12-02 15:45:00+00:00,short,G+P,2,True,3672.0,3677.8,True,price,engulf,True,2026-12-02 16:15:00+00:00,13:20-17:00,,True
+L1,2026-12-02 15:45:00+00:00,short,G+P,2,True,3672.0,3677.8,True,footprint,fp,True,2026-12-02 16:25:00+00:00,13:20-17:00,,True
+L1,2026-12-03 07:25:00+00:00,long,G+P,2,True,3684.5,3690.5,True,price,engulf,True,2026-12-03 07:35:00+00:00,,outside session,False
+L1,2026-12-03 07:25:00+00:00,long,G+P,2,True,3684.5,3690.5,True,footprint,fp,True,2026-12-03 08:00:00+00:00,08:00-11:30,,True
+L1,2026-12-03 08:20:00+00:00,long,F+P,2,True,3678.5,3680.5,True,price,,False,,,,False
+L1,2026-12-03 08:20:00+00:00,long,F+P,2,True,3678.5,3680.5,True,footprint,fp,True,2026-12-03 08:30:00+00:00,08:00-11:30,,True
+L1,2026-12-03 11:40:00+00:00,long,F+G,2,False,3744.63,3748.0,True,price,mss,True,2026-12-03 12:20:00+00:00,11:30-13:20,stop too wide,False
+L1,2026-12-03 11:40:00+00:00,long,F+G,2,False,3744.63,3748.0,True,footprint,fp,True,2026-12-03 11:55:00+00:00,11:30-13:20,stop too wide,False
+L1,2026-12-03 15:05:00+00:00,long,G+P,2,True,3777.3,3782.5,True,price,,False,,,,False
+L1,2026-12-03 15:05:00+00:00,long,G+P,2,True,3777.3,3782.5,True,footprint,fp,True,2026-12-03 15:05:00+00:00,13:20-17:00,,True
+L1,2026-12-04 12:35:00+00:00,short,G+P,2,True,3669.5,3671.4,True,price,,False,,,,False
+L1,2026-12-04 12:35:00+00:00,short,G+P,2,True,3669.5,3671.4,True,footprint,fp,False,,,,False
+L1,2026-12-04 13:45:00+00:00,short,F+G,2,False,3736.7,3739.99,True,price,,False,,,,False
+L1,2026-12-04 13:45:00+00:00,short,F+G,2,False,3736.7,3739.99,True,footprint,fp,False,,,,False
+L1,2026-12-04 16:50:00+00:00,short,G+P,2,True,3786.0,3786.6,True,price,,False,,,,False
+L1,2026-12-04 16:50:00+00:00,short,G+P,2,True,3786.0,3786.6,True,footprint,fp,False,,,,False
+L1,2026-12-07 07:40:00+00:00,long,F+G+P,3,True,3789.57,3793.6,True,price,mss,True,2026-12-07 08:05:00+00:00,08:00-11:30,,True
+L1,2026-12-07 07:40:00+00:00,long,F+G+P,3,True,3789.57,3793.6,True,footprint,fp,True,2026-12-07 07:40:00+00:00,,outside session,False
+L1,2026-12-07 08:25:00+00:00,long,F+G,2,False,3809.7,3813.95,True,price,engulf,True,2026-12-07 09:15:00+00:00,08:00-11:30,,True
+L1,2026-12-07 08:25:00+00:00,long,F+G,2,False,3809.7,3813.95,True,footprint,fp,True,2026-12-07 08:45:00+00:00,08:00-11:30,,True
+L1,2026-12-07 12:40:00+00:00,short,F+G+P,3,True,3790.9,3795.8,True,price,engulf,True,2026-12-07 12:45:00+00:00,11:30-13:20,,True
+L1,2026-12-07 12:40:00+00:00,short,F+G+P,3,True,3790.9,3795.8,True,footprint,fp,True,2026-12-07 12:55:00+00:00,11:30-13:20,,True
+L1,2026-12-07 15:00:00+00:00,short,F+G+P,3,True,3808.0,3813.45,True,price,engulf,True,2026-12-07 15:15:00+00:00,13:20-17:00,,True
+L1,2026-12-07 15:00:00+00:00,short,F+G+P,3,True,3808.0,3813.45,True,footprint,fp,True,2026-12-07 15:15:00+00:00,13:20-17:00,,True
+L1,2026-12-07 18:20:00+00:00,short,G+P,2,True,3781.8,3784.1,True,price,,False,,,,False
+L1,2026-12-07 18:20:00+00:00,short,G+P,2,True,3781.8,3784.1,True,footprint,fp,False,,,,False
+L1,2026-12-08 07:10:00+00:00,long,G+P,2,True,3809.5,3810.5,True,price,,False,,,,False
+L1,2026-12-08 07:10:00+00:00,long,G+P,2,True,3809.5,3810.5,True,footprint,fp,False,,,,False
+L1,2026-12-08 07:40:00+00:00,long,F+P,2,True,3800.0,3805.95,True,price,,False,,,,False
+L1,2026-12-08 07:40:00+00:00,long,F+P,2,True,3800.0,3805.95,True,footprint,fp,True,2026-12-08 08:00:00+00:00,08:00-11:30,,True
+L1,2026-12-08 17:20:00+00:00,short,F+G+P,3,True,3800.6,3806.2,True,price,,False,,,,False
+L1,2026-12-08 17:20:00+00:00,short,F+G+P,3,True,3800.6,3806.2,True,footprint,fp,True,2026-12-08 17:35:00+00:00,17:00-20:30,large HVN before TP1,False
+L1,2026-12-09 08:35:00+00:00,short,F+P,2,True,3781.5,3782.5,True,price,,False,,,,False
+L1,2026-12-09 08:35:00+00:00,short,F+P,2,True,3781.5,3782.5,True,footprint,fp,False,,,,False
+L1,2026-12-09 08:40:00+00:00,short,F+G+P,3,True,3791.35,3796.0,True,price,,False,,,,False
+L1,2026-12-09 08:40:00+00:00,short,F+G+P,3,True,3791.35,3796.0,True,footprint,fp,False,,,,False
+L1,2026-12-09 09:05:00+00:00,short,G+P,2,True,3801.0,3805.9,True,price,,False,,,,False
+L1,2026-12-09 09:05:00+00:00,short,G+P,2,True,3801.0,3805.9,True,footprint,fp,True,2026-12-09 09:30:00+00:00,08:00-11:30,large HVN before TP1,False
+L1,2026-12-09 16:45:00+00:00,long,F+G+P,3,True,3806.5,3811.85,True,price,engulf,True,2026-12-09 17:25:00+00:00,17:00-20:30,,True
+L1,2026-12-09 16:45:00+00:00,long,F+G+P,3,True,3806.5,3811.85,True,footprint,fp,True,2026-12-09 17:25:00+00:00,17:00-20:30,,True
+L1,2026-12-09 19:05:00+00:00,long,F+P,2,True,3793.0,3795.5,True,price,,False,,,,False
+L1,2026-12-09 19:05:00+00:00,long,F+P,2,True,3793.0,3795.5,True,footprint,fp,False,,,,False
+L1,2026-12-10 07:05:00+00:00,long,F+G+P,3,True,3801.0,3801.9,True,price,,False,,,,False
+L1,2026-12-10 07:05:00+00:00,long,F+G+P,3,True,3801.0,3801.9,True,footprint,fp,False,,,,False
+L1,2026-12-10 07:45:00+00:00,long,F+P,2,True,3793.94,3795.53,True,price,,False,,,,False
+L1,2026-12-10 07:45:00+00:00,long,F+P,2,True,3793.94,3795.53,True,footprint,fp,False,,,,False
+L1,2026-12-10 08:45:00+00:00,long,G+P,2,True,3787.5,3790.3,True,price,engulf,True,2026-12-10 09:00:00+00:00,08:00-11:30,large HVN before TP1,False
+L1,2026-12-10 08:45:00+00:00,long,G+P,2,True,3787.5,3790.3,True,footprint,fp,False,,,,False
+L1,2026-12-11 17:00:00+00:00,short,F+G,2,False,3743.9,3746.2,True,price,mss,True,2026-12-11 17:40:00+00:00,17:00-20:30,,True
+L1,2026-12-11 17:00:00+00:00,short,F+G,2,False,3743.9,3746.2,True,footprint,fp,True,2026-12-11 17:15:00+00:00,17:00-20:30,,True
+L1,2026-12-11 17:30:00+00:00,short,F+G,2,False,3736.5,3738.2,True,price,mss,True,2026-12-11 17:40:00+00:00,17:00-20:30,,True
+L1,2026-12-11 17:30:00+00:00,short,F+G,2,False,3736.5,3738.2,True,footprint,fp,False,,,,False
+L1,2026-12-14 07:05:00+00:00,long,F+P,2,True,3726.58,3730.5,True,price,engulf,True,2026-12-14 07:05:00+00:00,,outside session,False
+L1,2026-12-14 07:05:00+00:00,long,F+P,2,True,3726.58,3730.5,True,footprint,fp,False,,,,False
+L1,2026-12-14 08:05:00+00:00,long,G+P,2,True,3719.1,3721.0,True,price,,False,,,,False
+L1,2026-12-14 08:05:00+00:00,long,G+P,2,True,3719.1,3721.0,True,footprint,fp,False,,,,False
+L1,2026-12-14 10:55:00+00:00,long,G+P,2,True,3700.3,3704.8,True,price,,False,,,,False
+L1,2026-12-14 10:55:00+00:00,long,G+P,2,True,3700.3,3704.8,True,footprint,fp,False,,,,False
+L1,2026-12-14 14:10:00+00:00,short,F+P,2,True,3726.46,3726.5,True,price,,False,,,,False
+L1,2026-12-14 14:10:00+00:00,short,F+P,2,True,3726.46,3726.5,True,footprint,fp,True,2026-12-14 14:20:00+00:00,13:20-17:00,,True
+L1,2026-12-14 14:50:00+00:00,short,F+G,2,False,3719.1,3723.05,True,price,,False,,,,False
+L1,2026-12-14 14:50:00+00:00,short,F+G,2,False,3719.1,3723.05,True,footprint,fp,False,,,,False
+L1,2026-12-15 11:05:00+00:00,short,F+P,2,True,3723.04,3729.0,True,price,mss,True,2026-12-15 11:25:00+00:00,08:00-11:30,,True
+L1,2026-12-15 11:05:00+00:00,short,F+P,2,True,3723.04,3729.0,True,footprint,fp,True,2026-12-15 11:25:00+00:00,08:00-11:30,,True
+L1,2026-12-15 13:55:00+00:00,short,F+G+P,3,True,3710.08,3714.5,True,price,mss,True,2026-12-15 14:00:00+00:00,13:20-17:00,stop too wide,False
+L1,2026-12-15 13:55:00+00:00,short,F+G+P,3,True,3710.08,3714.5,True,footprint,fp,False,,,,False
+L1,2026-12-15 14:10:00+00:00,short,G+P,2,True,3698.5,3702.9,True,price,,False,,,,False
+L1,2026-12-15 14:10:00+00:00,short,G+P,2,True,3698.5,3702.9,True,footprint,fp,False,,,,False
+L1,2026-12-15 16:40:00+00:00,short,F+P,2,True,3718.5,3718.65,True,price,,False,,,,False
+L1,2026-12-15 16:40:00+00:00,short,F+P,2,True,3718.5,3718.65,True,footprint,fp,False,,,,False
+L1,2026-12-15 18:25:00+00:00,long,F+G,2,False,3737.7,3740.5,True,price,,False,,,,False
+L1,2026-12-15 18:25:00+00:00,long,F+G,2,False,3737.7,3740.5,True,footprint,fp,True,2026-12-15 18:50:00+00:00,17:00-20:30,stop too tight,False
+L1,2026-12-17 12:00:00+00:00,long,F+G,2,False,3694.6,3698.8,True,price,,False,,,,False
+L1,2026-12-17 12:00:00+00:00,long,F+G,2,False,3694.6,3698.8,True,footprint,fp,True,2026-12-17 12:00:00+00:00,11:30-13:20,,True
+L1,2026-12-17 15:25:00+00:00,long,G+P,2,True,3687.0,3691.3,True,price,,False,,,,False
+L1,2026-12-17 15:25:00+00:00,long,G+P,2,True,3687.0,3691.3,True,footprint,fp,True,2026-12-17 15:55:00+00:00,13:20-17:00,,True
+L1,2026-12-17 18:35:00+00:00,long,F+G,2,False,3723.9,3726.4,True,price,,False,,,,False
+L1,2026-12-17 18:35:00+00:00,long,F+G,2,False,3723.9,3726.4,True,footprint,fp,False,,,,False
+L1,2026-12-18 15:45:00+00:00,short,F+P,2,True,3650.8,3652.5,True,price,,False,,,,False
+L1,2026-12-18 15:45:00+00:00,short,F+P,2,True,3650.8,3652.5,True,footprint,fp,True,2026-12-18 15:45:00+00:00,13:20-17:00,,True
+L1,2026-12-18 17:30:00+00:00,short,F+G+P,3,True,3664.5,3666.5,True,price,,False,,,,False
+L1,2026-12-18 17:30:00+00:00,short,F+G+P,3,True,3664.5,3666.5,True,footprint,fp,False,,,,False
+L2,2026-09-08 11:35:00+01:00,long,G+P,2,True,4439.0,4441.7,False,price,engulf,True,2026-09-08 11:45:00+01:00,11:30-13:20,,True
+L2,2026-09-08 11:35:00+01:00,long,G+P,2,True,4439.0,4441.7,False,footprint,fp,False,,,,False
+L2,2026-09-08 18:35:00+01:00,short,F+G+P,3,True,4439.5,4441.5,False,price,mss,True,2026-09-08 18:45:00+01:00,17:00-20:30,no level at 1R or beyond,False
+L2,2026-09-08 18:35:00+01:00,short,F+G+P,3,True,4439.5,4441.5,False,footprint,fp,False,,,,False
+L2,2026-09-09 07:55:00+01:00,short,G+P,2,True,4445.0,4450.0,False,price,engulf,True,2026-09-09 08:20:00+01:00,08:00-11:30,large HVN before TP1,False
+L2,2026-09-09 07:55:00+01:00,short,G+P,2,True,4445.0,4450.0,False,footprint,fp,False,,,,False
+L2,2026-09-09 11:10:00+01:00,short,G+P,2,True,4435.3,4439.5,False,price,,False,,,,False
+L2,2026-09-09 11:10:00+01:00,short,G+P,2,True,4435.3,4439.5,False,footprint,fp,False,,,,False
+L2,2026-09-09 14:25:00+01:00,short,G+P,2,True,4465.7,4468.2,False,price,,False,,,,False
+L2,2026-09-09 14:25:00+01:00,short,G+P,2,True,4465.7,4468.2,False,footprint,fp,False,,,,False
+L2,2026-09-09 18:35:00+01:00,long,F+G,2,False,4451.93,4457.5,False,price,mss,True,2026-09-09 19:05:00+01:00,17:00-20:30,,True
+L2,2026-09-09 18:35:00+01:00,long,F+G,2,False,4451.93,4457.5,False,footprint,fp,False,,,,False
+L2,2026-09-09 20:00:00+01:00,long,F+P,2,True,4443.5,4447.5,False,price,engulf,True,2026-09-09 20:45:00+01:00,,outside session,False
+L2,2026-09-09 20:00:00+01:00,long,F+P,2,True,4443.5,4447.5,False,footprint,fp,False,,,,False
+L2,2026-09-10 07:15:00+01:00,long,G+P,2,True,4462.5,4465.0,False,price,,False,,,,False
+L2,2026-09-10 07:15:00+01:00,long,G+P,2,True,4462.5,4465.0,False,footprint,fp,False,,,,False
+L2,2026-09-10 07:25:00+01:00,long,F+G+P,3,True,4453.53,4457.6,False,price,engulf,True,2026-09-10 07:40:00+01:00,,outside session,False
+L2,2026-09-10 07:25:00+01:00,long,F+G+P,3,True,4453.53,4457.6,False,footprint,fp,False,,,,False
+L2,2026-09-10 09:35:00+01:00,long,F+P,2,True,4442.0,4445.16,False,price,,False,,,,False
+L2,2026-09-10 09:35:00+01:00,long,F+P,2,True,4442.0,4445.16,False,footprint,fp,False,,,,False
+L2,2026-09-10 09:50:00+01:00,long,G+P,2,True,4432.9,4436.8,False,price,engulf,True,2026-09-10 10:45:00+01:00,08:00-11:30,,True
+L2,2026-09-10 09:50:00+01:00,long,G+P,2,True,4432.9,4436.8,False,footprint,fp,False,,,,False
+L2,2026-09-11 07:15:00+01:00,short,G+P,2,True,4401.3,4406.5,False,price,,False,,,,False
+L2,2026-09-11 07:15:00+01:00,short,G+P,2,True,4401.3,4406.5,False,footprint,fp,False,,,,False
+L2,2026-09-11 07:35:00+01:00,short,F+G,2,False,4393.2,4397.2,False,price,engulf,True,2026-09-11 08:10:00+01:00,08:00-11:30,,True
+L2,2026-09-11 07:35:00+01:00,short,F+G,2,False,4393.2,4397.2,False,footprint,fp,False,,,,False
+L2,2026-09-14 18:15:00+01:00,short,F+P,2,True,4355.62,4358.0,False,price,,False,,,,False
+L2,2026-09-14 18:15:00+01:00,short,F+P,2,True,4355.62,4358.0,False,footprint,fp,False,,,,False
+L2,2026-09-15 14:05:00+01:00,short,F+P,2,True,4332.5,4336.58,False,price,engulf,True,2026-09-15 14:10:00+01:00,13:20-17:00,,True
+L2,2026-09-15 14:05:00+01:00,short,F+P,2,True,4332.5,4336.58,False,footprint,fp,False,,,,False
+L2,2026-09-16 07:10:00+01:00,long,F+G,2,False,4357.4,4361.9,False,price,mss,True,2026-09-16 08:00:00+01:00,08:00-11:30,stop too wide,False
+L2,2026-09-16 07:10:00+01:00,long,F+G,2,False,4357.4,4361.9,False,footprint,fp,False,,,,False
+L2,2026-09-16 09:35:00+01:00,long,G+P,2,True,4367.5,4371.0,False,price,,False,,,,False
+L2,2026-09-16 09:35:00+01:00,long,G+P,2,True,4367.5,4371.0,False,footprint,fp,False,,,,False
+L2,2026-09-16 14:25:00+01:00,long,F+G+P,3,True,4389.5,4394.4,False,price,,False,,,,False
+L2,2026-09-16 14:25:00+01:00,long,F+G+P,3,True,4389.5,4394.4,False,footprint,fp,False,,,,False
+L2,2026-09-16 19:35:00+01:00,long,G+P,2,True,4334.5,4338.3,False,price,,False,,,,False
+L2,2026-09-16 19:35:00+01:00,long,G+P,2,True,4334.5,4338.3,False,footprint,fp,False,,,,False
+L2,2026-09-17 07:00:00+01:00,short,F+G,2,False,4343.2,4344.5,False,price,,False,,,,False
+L2,2026-09-17 07:00:00+01:00,short,F+G,2,False,4343.2,4344.5,False,footprint,fp,False,,,,False
+L2,2026-09-17 07:50:00+01:00,short,G+P,2,True,4348.3,4350.0,False,price,,False,,,,False
+L2,2026-09-17 07:50:00+01:00,short,G+P,2,True,4348.3,4350.0,False,footprint,fp,False,,,,False
+L2,2026-09-17 08:20:00+01:00,short,G+P,2,True,4363.7,4367.5,False,price,,False,,,,False
+L2,2026-09-17 08:20:00+01:00,short,G+P,2,True,4363.7,4367.5,False,footprint,fp,False,,,,False
+L2,2026-09-17 15:10:00+01:00,long,G+P,2,True,4403.9,4408.5,False,price,,False,,,,False
+L2,2026-09-17 15:10:00+01:00,long,G+P,2,True,4403.9,4408.5,False,footprint,fp,False,,,,False
+L2,2026-09-17 20:15:00+01:00,long,G+P+S,3,True,4389.5,4393.0,False,price,,False,,,,False
+L2,2026-09-17 20:15:00+01:00,long,G+P+S,3,True,4389.5,4393.0,False,footprint,fp,False,,,,False
+L2,2026-09-17 20:30:00+01:00,long,F+G,2,False,4381.7,4383.8,False,price,,False,,,,False
+L2,2026-09-17 20:30:00+01:00,long,F+G,2,False,4381.7,4383.8,False,footprint,fp,False,,,,False
+L2,2026-09-18 07:00:00+01:00,long,F+G+P,3,True,4406.0,4411.75,False,price,mss,True,2026-09-18 07:45:00+01:00,,outside session,False
+L2,2026-09-18 07:00:00+01:00,long,F+G+P,3,True,4406.0,4411.75,False,footprint,fp,False,,,,False
+L2,2026-09-21 14:30:00+01:00,short,F+P,2,True,4405.64,4408.0,False,price,mss,True,2026-09-21 14:35:00+01:00,13:20-17:00,stop too wide,False
+L2,2026-09-21 14:30:00+01:00,short,F+P,2,True,4405.64,4408.0,False,footprint,fp,False,,,,False
+L2,2026-09-21 16:10:00+01:00,short,F+G+P,3,True,4384.8,4390.5,False,price,,False,,,,False
+L2,2026-09-21 16:10:00+01:00,short,F+G+P,3,True,4384.8,4390.5,False,footprint,fp,False,,,,False
+L2,2026-09-22 18:15:00+01:00,short,G+P,2,True,4376.1,4382.1,False,price,engulf,True,2026-09-22 18:35:00+01:00,17:00-20:30,,True
+L2,2026-09-22 18:15:00+01:00,short,G+P,2,True,4376.1,4382.1,False,footprint,fp,False,,,,False
+L2,2026-09-23 07:05:00+01:00,short,G+P,2,True,4373.8,4377.3,False,price,engulf,True,2026-09-23 07:10:00+01:00,,outside session,False
+L2,2026-09-23 07:05:00+01:00,short,G+P,2,True,4373.8,4377.3,False,footprint,fp,False,,,,False
+L2,2026-09-23 12:55:00+01:00,short,F+G,2,False,4345.6,4350.9,False,price,,False,,,,False
+L2,2026-09-23 12:55:00+01:00,short,F+G,2,False,4345.6,4350.9,False,footprint,fp,False,,,,False
+L2,2026-09-23 18:00:00+01:00,short,G+P,2,True,4320.5,4322.1,False,price,mss,True,2026-09-23 18:05:00+01:00,17:00-20:30,no level at 1R or beyond,False
+L2,2026-09-23 18:00:00+01:00,short,G+P,2,True,4320.5,4322.1,False,footprint,fp,False,,,,False
+L2,2026-09-23 19:00:00+01:00,short,F+G,2,False,4329.2,4335.2,False,price,engulf,True,2026-09-23 19:05:00+01:00,17:00-20:30,,True
+L2,2026-09-23 19:00:00+01:00,short,F+G,2,False,4329.2,4335.2,False,footprint,fp,False,,,,False
+L2,2026-09-24 07:10:00+01:00,short,F+G+P,3,True,4320.5,4323.9,False,price,engulf,True,2026-09-24 07:30:00+01:00,,outside session,False
+L2,2026-09-24 07:10:00+01:00,short,F+G+P,3,True,4320.5,4323.9,False,footprint,fp,False,,,,False
+L2,2026-09-24 11:40:00+01:00,short,F+G,2,False,4294.9,4295.4,False,price,,False,,,,False
+L2,2026-09-24 11:40:00+01:00,short,F+G,2,False,4294.9,4295.4,False,footprint,fp,False,,,,False
+L2,2026-09-24 13:25:00+01:00,short,F+G,2,False,4305.92,4311.0,False,price,,False,,,,False
+L2,2026-09-24 13:25:00+01:00,short,F+G,2,False,4305.92,4311.0,False,footprint,fp,False,,,,False
+L2,2026-09-24 18:35:00+01:00,short,F+G,2,False,4299.75,4301.5,False,price,mss,True,2026-09-24 18:45:00+01:00,17:00-20:30,no level at 1R or beyond,False
+L2,2026-09-24 18:35:00+01:00,short,F+G,2,False,4299.75,4301.5,False,footprint,fp,False,,,,False
+L2,2026-09-25 07:10:00+01:00,long,F+P,2,True,4303.5,4306.25,False,price,,False,,,,False
+L2,2026-09-25 07:10:00+01:00,long,F+P,2,True,4303.5,4306.25,False,footprint,fp,False,,,,False
+L2,2026-09-28 12:20:00+01:00,short,G+P,2,True,4185.8,4188.5,False,price,engulf,True,2026-09-28 12:35:00+01:00,11:30-13:20,,True
+L2,2026-09-28 12:20:00+01:00,short,G+P,2,True,4185.8,4188.5,False,footprint,fp,False,,,,False
+L2,2026-09-28 17:30:00+01:00,short,F+G,2,False,4170.2,4173.45,False,price,,False,,,,False
+L2,2026-09-28 17:30:00+01:00,short,F+G,2,False,4170.2,4173.45,False,footprint,fp,False,,,,False
+L2,2026-09-29 19:35:00+01:00,long,F+P,2,True,4193.9,4194.5,False,price,mss,True,2026-09-29 19:40:00+01:00,17:00-20:30,,True
+L2,2026-09-29 19:35:00+01:00,long,F+P,2,True,4193.9,4194.5,False,footprint,fp,False,,,,False
+L2,2026-09-30 07:00:00+01:00,long,F+G+P,3,True,4203.5,4207.3,False,price,engulf,True,2026-09-30 07:00:00+01:00,,outside session,False
+L2,2026-09-30 07:00:00+01:00,long,F+G+P,3,True,4203.5,4207.3,False,footprint,fp,False,,,,False
+L2,2026-10-01 07:50:00+01:00,short,F+G+P,3,True,4214.65,4218.5,False,price,mss,True,2026-10-01 07:50:00+01:00,,outside session,False
+L2,2026-10-01 07:50:00+01:00,short,F+G+P,3,True,4214.65,4218.5,False,footprint,fp,False,,,,False
+L2,2026-10-01 13:15:00+01:00,long,F+G,2,False,4201.01,4206.5,False,price,engulf,True,2026-10-01 13:20:00+01:00,11:30-13:20,,True
+L2,2026-10-01 13:15:00+01:00,long,F+G,2,False,4201.01,4206.5,False,footprint,fp,False,,,,False
+L2,2026-10-01 13:55:00+01:00,long,G+P,2,True,4209.7,4211.6,False,price,,False,,,,False
+L2,2026-10-01 13:55:00+01:00,long,G+P,2,True,4209.7,4211.6,False,footprint,fp,False,,,,False
+L2,2026-10-01 14:35:00+01:00,long,F+G,2,False,4193.0,4196.6,False,price,,False,,,,False
+L2,2026-10-01 14:35:00+01:00,long,F+G,2,False,4193.0,4196.6,False,footprint,fp,False,,,,False
+L2,2026-10-01 15:10:00+01:00,long,F+P,2,True,4182.0,4183.59,False,price,mss,True,2026-10-01 15:40:00+01:00,13:20-17:00,stop too wide,False
+L2,2026-10-01 15:10:00+01:00,long,F+P,2,True,4182.0,4183.59,False,footprint,fp,False,,,,False
+L2,2026-10-02 07:00:00+01:00,short,G+P,2,True,4215.4,4220.0,False,price,,False,,,,False
+L2,2026-10-02 07:00:00+01:00,short,G+P,2,True,4215.4,4220.0,False,footprint,fp,False,,,,False
+L2,2026-10-02 15:30:00+01:00,long,F+G+P,3,True,4204.0,4207.05,False,price,,False,,,,False
+L2,2026-10-02 15:30:00+01:00,long,F+G+P,3,True,4204.0,4207.05,False,footprint,fp,False,,,,False
+L2,2026-10-02 15:55:00+01:00,long,G+P,2,True,4191.5,4194.5,False,price,,False,,,,False
+L2,2026-10-02 15:55:00+01:00,long,G+P,2,True,4191.5,4194.5,False,footprint,fp,False,,,,False
+L2,2026-10-06 07:15:00+01:00,short,G+P,2,True,4147.5,4148.5,False,price,,False,,,,False
+L2,2026-10-06 07:15:00+01:00,short,G+P,2,True,4147.5,4148.5,False,footprint,fp,False,,,,False
+L2,2026-10-06 07:20:00+01:00,short,F+G,2,False,4152.44,4156.73,False,price,,False,,,,False
+L2,2026-10-06 07:20:00+01:00,short,F+G,2,False,4152.44,4156.73,False,footprint,fp,False,,,,False
+L2,2026-10-06 08:15:00+01:00,short,F+G+P,3,True,4165.0,4169.5,False,price,engulf,True,2026-10-06 08:25:00+01:00,08:00-11:30,,True
+L2,2026-10-06 08:15:00+01:00,short,F+G+P,3,True,4165.0,4169.5,False,footprint,fp,False,,,,False
+L2,2026-10-06 09:55:00+01:00,short,G+P+S,3,True,4179.6,4185.0,False,price,,False,,,,False
+L2,2026-10-06 09:55:00+01:00,short,G+P+S,3,True,4179.6,4185.0,False,footprint,fp,False,,,,False
+L2,2026-10-06 17:30:00+01:00,long,F+G,2,False,4185.0,4188.14,False,price,,False,,,,False
+L2,2026-10-06 17:30:00+01:00,long,F+G,2,False,4185.0,4188.14,False,footprint,fp,False,,,,False
+L2,2026-10-07 07:25:00+01:00,long,G+P,2,True,4154.0,4158.6,False,price,engulf,True,2026-10-07 08:05:00+01:00,08:00-11:30,,True
+L2,2026-10-07 07:25:00+01:00,long,G+P,2,True,4154.0,4158.6,False,footprint,fp,False,,,,False
+L2,2026-10-07 12:05:00+01:00,long,G+P,2,True,4138.0,4142.6,False,price,,False,,,,False
+L2,2026-10-07 12:05:00+01:00,long,G+P,2,True,4138.0,4142.6,False,footprint,fp,False,,,,False
+L2,2026-10-07 14:15:00+01:00,long,G+P,2,True,4109.0,4112.0,False,price,engulf,True,2026-10-07 14:15:00+01:00,13:20-17:00,,True
+L2,2026-10-07 14:15:00+01:00,long,G+P,2,True,4109.0,4112.0,False,footprint,fp,False,,,,False
+L2,2026-10-08 07:30:00+01:00,long,F+P,2,True,4133.85,4138.5,False,price,mss,True,2026-10-08 07:45:00+01:00,,outside session,False
+L2,2026-10-08 07:30:00+01:00,long,F+P,2,True,4133.85,4138.5,False,footprint,fp,False,,,,False
+L2,2026-10-08 07:50:00+01:00,long,F+P,2,True,4144.06,4148.4,False,price,engulf,True,2026-10-08 08:10:00+01:00,08:00-11:30,,True
+L2,2026-10-08 07:50:00+01:00,long,F+P,2,True,4144.06,4148.4,False,footprint,fp,False,,,,False
+L2,2026-10-12 07:00:00+01:00,long,F+G+P,3,True,4210.5,4213.71,False,price,,False,,,,False
+L2,2026-10-12 07:00:00+01:00,long,F+G+P,3,True,4210.5,4213.71,False,footprint,fp,False,,,,False
+L2,2026-10-12 10:15:00+01:00,long,G+P,2,True,4198.0,4200.1,False,price,,False,,,,False
+L2,2026-10-12 10:15:00+01:00,long,G+P,2,True,4198.0,4200.1,False,footprint,fp,False,,,,False
+L2,2026-10-12 12:15:00+01:00,long,G+P,2,True,4188.7,4194.0,False,price,,False,,,,False
+L2,2026-10-12 12:15:00+01:00,long,G+P,2,True,4188.7,4194.0,False,footprint,fp,False,,,,False
+L2,2026-10-13 08:15:00+01:00,short,G+P,2,True,4212.9,4216.5,False,price,mss,True,2026-10-13 08:45:00+01:00,08:00-11:30,,True
+L2,2026-10-13 08:15:00+01:00,short,G+P,2,True,4212.9,4216.5,False,footprint,fp,False,,,,False
+L2,2026-10-14 07:15:00+01:00,short,F+G+P,3,True,4178.25,4183.5,False,price,,False,,,,False
+L2,2026-10-14 07:15:00+01:00,short,F+G+P,3,True,4178.25,4183.5,False,footprint,fp,False,,,,False
+L2,2026-10-14 19:45:00+01:00,short,G+P,2,True,4115.5,4119.0,False,price,engulf,True,2026-10-14 19:50:00+01:00,17:00-20:30,,True
+L2,2026-10-14 19:45:00+01:00,short,G+P,2,True,4115.5,4119.0,False,footprint,fp,False,,,,False
+L2,2026-10-15 11:20:00+01:00,long,F+G+P,3,True,4170.05,4175.3,False,price,engulf,True,2026-10-15 11:50:00+01:00,11:30-13:20,,True
+L2,2026-10-15 11:20:00+01:00,long,F+G+P,3,True,4170.05,4175.3,False,footprint,fp,False,,,,False
+L2,2026-10-15 13:50:00+01:00,long,F+P,2,True,4163.5,4166.92,False,price,,False,,,,False
+L2,2026-10-15 13:50:00+01:00,long,F+P,2,True,4163.5,4166.92,False,footprint,fp,False,,,,False
+L2,2026-10-15 17:05:00+01:00,short,F+P,2,True,4171.5,4171.61,False,price,mss,True,2026-10-15 17:10:00+01:00,17:00-20:30,,True
+L2,2026-10-15 17:05:00+01:00,short,F+P,2,True,4171.5,4171.61,False,footprint,fp,False,,,,False
+L2,2026-10-16 10:45:00+01:00,long,F+G,2,False,4197.91,4200.6,True,price,engulf,True,2026-10-16 10:50:00+01:00,08:00-11:30,,True
+L2,2026-10-16 10:45:00+01:00,long,F+G,2,False,4197.91,4200.6,True,footprint,fp,True,2026-10-16 11:10:00+01:00,08:00-11:30,stop too tight,False
+L2,2026-10-16 14:00:00+01:00,long,F+P,2,True,4187.7,4190.0,True,price,,False,,,,False
+L2,2026-10-16 14:00:00+01:00,long,F+P,2,True,4187.7,4190.0,True,footprint,fp,False,,,,False
+L2,2026-10-16 14:25:00+01:00,long,G+P,2,True,4176.5,4178.5,True,price,,False,,,,False
+L2,2026-10-16 14:25:00+01:00,long,G+P,2,True,4176.5,4178.5,True,footprint,fp,True,2026-10-16 14:40:00+01:00,13:20-17:00,stop too wide,False
+L2,2026-10-19 12:35:00+01:00,long,G+P+S,3,True,4185.5,4190.0,True,price,,False,,,,False
+L2,2026-10-19 12:35:00+01:00,long,G+P+S,3,True,4185.5,4190.0,True,footprint,fp,False,,,,False
+L2,2026-10-20 10:05:00+01:00,short,G+P,2,True,4139.8,4141.5,True,price,,False,,,,False
+L2,2026-10-20 10:05:00+01:00,short,G+P,2,True,4139.8,4141.5,True,footprint,fp,True,2026-10-20 10:05:00+01:00,08:00-11:30,no level at 1R or beyond,False
+L2,2026-10-20 13:00:00+01:00,short,F+G,2,False,4145.8,4150.1,True,price,mss,True,2026-10-20 13:10:00+01:00,11:30-13:20,stop too wide,False
+L2,2026-10-20 13:00:00+01:00,short,F+G,2,False,4145.8,4150.1,True,footprint,fp,False,,,,False
+L2,2026-10-20 15:20:00+01:00,short,G+P,2,True,4158.5,4163.5,True,price,,False,,,,False
+L2,2026-10-20 15:20:00+01:00,short,G+P,2,True,4158.5,4163.5,True,footprint,fp,False,,,,False
+L2,2026-10-21 07:35:00+01:00,short,F+P,2,True,4135.5,4141.0,True,price,mss,True,2026-10-21 07:40:00+01:00,,outside session,False
+L2,2026-10-21 07:35:00+01:00,short,F+P,2,True,4135.5,4141.0,True,footprint,fp,True,2026-10-21 07:50:00+01:00,,outside session,False
+L2,2026-10-21 17:40:00+01:00,long,F+P,2,True,4141.38,4147.23,True,price,,False,,,,False
+L2,2026-10-21 17:40:00+01:00,long,F+P,2,True,4141.38,4147.23,True,footprint,fp,True,2026-10-21 18:30:00+01:00,17:00-20:30,,True
+L2,2026-10-23 13:25:00+01:00,short,F+P,2,True,4039.7,4043.0,True,price,,False,,,,False
+L2,2026-10-23 13:25:00+01:00,short,F+P,2,True,4039.7,4043.0,True,footprint,fp,True,2026-10-23 13:40:00+01:00,13:20-17:00,,True
+L2,2026-10-23 16:15:00+01:00,short,F+G,2,False,4011.77,4012.4,True,price,,False,,,,False
+L2,2026-10-23 16:15:00+01:00,short,F+G,2,False,4011.77,4012.4,True,footprint,fp,False,,,,False
+L2,2026-10-26 12:40:00+00:00,long,G+P,2,True,4029.5,4033.3,True,price,,False,,,,False
+L2,2026-10-26 12:40:00+00:00,long,G+P,2,True,4029.5,4033.3,True,footprint,fp,False,,,,False
+L2,2026-10-26 13:35:00+00:00,long,G+P,2,True,4014.0,4019.3,True,price,,False,,,,False
+L2,2026-10-26 13:35:00+00:00,long,G+P,2,True,4014.0,4019.3,True,footprint,fp,False,,,,False
+L2,2026-10-27 07:30:00+00:00,long,G+P,2,True,4013.8,4018.0,True,price,,False,,,,False
+L2,2026-10-27 07:30:00+00:00,long,G+P,2,True,4013.8,4018.0,True,footprint,fp,False,,,,False
+L2,2026-10-27 12:05:00+00:00,short,F+G+P,3,True,4026.5,4032.0,True,price,engulf,True,2026-10-27 12:15:00+00:00,11:30-13:20,,True
+L2,2026-10-27 12:05:00+00:00,short,F+G+P,3,True,4026.5,4032.0,True,footprint,fp,False,,,,False
+L2,2026-10-27 12:35:00+00:00,short,G+P,2,True,4038.4,4040.6,True,price,engulf,True,2026-10-27 12:45:00+00:00,11:30-13:20,large HVN before TP1,False
+L2,2026-10-27 12:35:00+00:00,short,G+P,2,True,4038.4,4040.6,True,footprint,fp,True,2026-10-27 12:50:00+00:00,11:30-13:20,,True
+L2,2026-10-27 19:40:00+00:00,short,G+P,2,True,4076.4,4079.0,True,price,,False,,,,False
+L2,2026-10-27 19:40:00+00:00,short,G+P,2,True,4076.4,4079.0,True,footprint,fp,True,2026-10-27 19:45:00+00:00,17:00-20:30,,True
+L2,2026-10-28 16:05:00+00:00,long,F+P,2,True,4052.34,4053.0,True,price,,False,,,,False
+L2,2026-10-28 16:05:00+00:00,long,F+P,2,True,4052.34,4053.0,True,footprint,fp,False,,,,False
+L2,2026-10-28 18:45:00+00:00,long,F+P,2,True,4060.5,4065.1,True,price,,False,,,,False
+L2,2026-10-28 18:45:00+00:00,long,F+P,2,True,4060.5,4065.1,True,footprint,fp,False,,,,False
+L2,2026-10-28 19:50:00+00:00,long,F+P,2,True,4069.7,4072.5,True,price,mss,True,2026-10-28 20:00:00+00:00,17:00-20:30,stop too wide,False
+L2,2026-10-28 19:50:00+00:00,long,F+P,2,True,4069.7,4072.5,True,footprint,fp,True,2026-10-28 19:50:00+00:00,17:00-20:30,no level at 1R or beyond,False
+L2,2026-10-29 10:20:00+00:00,long,F+G+P,3,True,4037.5,4041.6,True,price,engulf,True,2026-10-29 10:45:00+00:00,08:00-11:30,stop too tight,False
+L2,2026-10-29 10:20:00+00:00,long,F+G+P,3,True,4037.5,4041.6,True,footprint,fp,True,2026-10-29 10:25:00+00:00,08:00-11:30,,True
+L2,2026-10-29 15:05:00+00:00,short,F+P,2,True,4038.25,4042.2,True,price,,False,,,,False
+L2,2026-10-29 15:05:00+00:00,short,F+P,2,True,4038.25,4042.2,True,footprint,fp,True,2026-10-29 15:45:00+00:00,13:20-17:00,no level at 1R or beyond,False
+L2,2026-10-30 08:50:00+00:00,short,F+G,2,False,4002.7,4008.7,True,price,,False,,,,False
+L2,2026-10-30 08:50:00+00:00,short,F+G,2,False,4002.7,4008.7,True,footprint,fp,True,2026-10-30 09:10:00+00:00,08:00-11:30,,True
+L2,2026-10-30 11:30:00+00:00,short,F+G,2,False,3983.4,3987.8,True,price,mss,True,2026-10-30 12:15:00+00:00,11:30-13:20,stop too wide,False
+L2,2026-10-30 11:30:00+00:00,short,F+G,2,False,3983.4,3987.8,True,footprint,fp,True,2026-10-30 11:50:00+00:00,11:30-13:20,no level at 1R or beyond,False
+L2,2026-10-30 13:45:00+00:00,short,F+G,2,False,3945.96,3951.0,True,price,mss,True,2026-10-30 14:05:00+00:00,13:20-17:00,stop too wide,False
+L2,2026-10-30 13:45:00+00:00,short,F+G,2,False,3945.96,3951.0,True,footprint,fp,True,2026-10-30 13:55:00+00:00,13:20-17:00,stop too wide,False
+L2,2026-10-30 20:30:00+00:00,short,G+P,2,True,3889.5,3890.8,True,price,,False,,,,False
+L2,2026-10-30 20:30:00+00:00,short,G+P,2,True,3889.5,3890.8,True,footprint,fp,True,2026-10-30 20:45:00+00:00,,outside session,False
+L2,2026-11-02 08:00:00+00:00,short,F+G+P,3,True,3912.8,3915.5,True,price,mss,True,2026-11-02 08:20:00+00:00,08:00-11:30,stop too wide,False
+L2,2026-11-02 08:00:00+00:00,short,F+G+P,3,True,3912.8,3915.5,True,footprint,fp,False,,,,False
+L2,2026-11-02 13:05:00+00:00,long,F+P,2,True,3905.0,3909.5,True,price,engulf,True,2026-11-02 13:25:00+00:00,13:20-17:00,,True
+L2,2026-11-02 13:05:00+00:00,long,F+P,2,True,3905.0,3909.5,True,footprint,fp,True,2026-11-02 13:35:00+00:00,13:20-17:00,stop too wide,False
+L2,2026-11-03 13:10:00+00:00,short,F+G,2,False,3947.5,3952.6,True,price,,False,,,,False
+L2,2026-11-03 13:10:00+00:00,short,F+G,2,False,3947.5,3952.6,True,footprint,fp,True,2026-11-03 13:25:00+00:00,13:20-17:00,,True
+L2,2026-11-03 14:40:00+00:00,short,G+P,2,True,3959.0,3964.8,True,price,mss,True,2026-11-03 15:05:00+00:00,13:20-17:00,stop too wide,False
+L2,2026-11-03 14:40:00+00:00,short,G+P,2,True,3959.0,3964.8,True,footprint,fp,False,,,,False
+L2,2026-11-04 16:10:00+00:00,long,F+G+P,3,True,4049.84,4055.6,True,price,mss,True,2026-11-04 16:40:00+00:00,13:20-17:00,stop too wide,False
+L2,2026-11-04 16:10:00+00:00,long,F+G+P,3,True,4049.84,4055.6,True,footprint,fp,True,2026-11-04 16:15:00+00:00,13:20-17:00,no level at 1R or beyond,False
+L2,2026-11-05 08:20:00+00:00,long,G+P,2,True,4133.8,4134.5,True,price,,False,,,,False
+L2,2026-11-05 08:20:00+00:00,long,G+P,2,True,4133.8,4134.5,True,footprint,fp,False,,,,False
+L2,2026-11-05 14:45:00+00:00,long,P+S,2,True,4123.6,4124.0,True,price,,False,,,,False
+L2,2026-11-05 14:45:00+00:00,long,P+S,2,True,4123.6,4124.0,True,footprint,fp,False,,,,False
+L2,2026-11-05 19:15:00+00:00,short,F+G,2,False,4111.6,4116.65,True,price,,False,,,,False
+L2,2026-11-05 19:15:00+00:00,short,F+G,2,False,4111.6,4116.65,True,footprint,fp,True,2026-11-05 19:30:00+00:00,17:00-20:30,,True
+L2,2026-11-05 19:45:00+00:00,short,F+G,2,False,4121.75,4127.6,True,price,engulf,True,2026-11-05 20:00:00+00:00,17:00-20:30,,True
+L2,2026-11-05 19:45:00+00:00,short,F+G,2,False,4121.75,4127.6,True,footprint,fp,True,2026-11-05 20:15:00+00:00,17:00-20:30,,True
+L2,2026-11-06 07:40:00+00:00,short,F+G+P,3,True,4053.0,4057.9,True,price,,False,,,,False
+L2,2026-11-06 07:40:00+00:00,short,F+G+P,3,True,4053.0,4057.9,True,footprint,fp,False,,,,False
+L2,2026-11-06 09:50:00+00:00,short,G+P,2,True,4083.2,4087.0,True,price,,False,,,,False
+L2,2026-11-06 09:50:00+00:00,short,G+P,2,True,4083.2,4087.0,True,footprint,fp,True,2026-11-06 10:05:00+00:00,08:00-11:30,,True
+L2,2026-11-06 12:20:00+00:00,short,G+P,2,True,4075.0,4077.8,True,price,,False,,,,False
+L2,2026-11-06 12:20:00+00:00,short,G+P,2,True,4075.0,4077.8,True,footprint,fp,False,,,,False
+L2,2026-11-06 15:15:00+00:00,short,F+G,2,False,4062.9,4067.2,True,price,engulf,True,2026-11-06 15:30:00+00:00,13:20-17:00,,True
+L2,2026-11-06 15:15:00+00:00,short,F+G,2,False,4062.9,4067.2,True,footprint,fp,True,2026-11-06 15:30:00+00:00,13:20-17:00,,True
+L2,2026-11-09 07:40:00+00:00,long,F+G,2,False,4097.6,4102.9,True,price,,False,,,,False
+L2,2026-11-09 07:40:00+00:00,long,F+G,2,False,4097.6,4102.9,True,footprint,fp,False,,,,False
+L2,2026-11-09 14:05:00+00:00,long,F+G,2,False,4130.18,4133.7,True,price,engulf,True,2026-11-09 14:15:00+00:00,13:20-17:00,,True
+L2,2026-11-09 14:05:00+00:00,long,F+G,2,False,4130.18,4133.7,True,footprint,fp,True,2026-11-09 14:20:00+00:00,13:20-17:00,no level at 1R or beyond,False
+L2,2026-11-09 16:50:00+00:00,long,F+G,2,False,4116.05,4120.3,True,price,,False,,,,False
+L2,2026-11-09 16:50:00+00:00,long,F+G,2,False,4116.05,4120.3,True,footprint,fp,False,,,,False
+L2,2026-11-09 17:45:00+00:00,long,F+P,2,True,4110.45,4112.0,True,price,mss,True,2026-11-09 18:30:00+00:00,17:00-20:30,,True
+L2,2026-11-09 17:45:00+00:00,long,F+P,2,True,4110.45,4112.0,True,footprint,fp,True,2026-11-09 18:10:00+00:00,17:00-20:30,,True
+L2,2026-11-10 07:00:00+00:00,long,G+P,2,True,4122.8,4127.5,True,price,,False,,,,False
+L2,2026-11-10 07:00:00+00:00,long,G+P,2,True,4122.8,4127.5,True,footprint,fp,True,2026-11-10 07:25:00+00:00,,outside session,False
+L2,2026-11-10 09:05:00+00:00,long,G+P,2,True,4114.5,4119.0,True,price,,False,,,,False
+L2,2026-11-10 09:05:00+00:00,long,G+P,2,True,4114.5,4119.0,True,footprint,fp,False,,,,False
+L2,2026-11-11 11:40:00+00:00,long,F+P,2,True,4058.38,4058.5,True,price,,False,,,,False
+L2,2026-11-11 11:40:00+00:00,long,F+P,2,True,4058.38,4058.5,True,footprint,fp,False,,,,False
+L2,2026-11-11 12:05:00+00:00,long,G+P,2,True,4050.5,4052.1,True,price,engulf,True,2026-11-11 12:10:00+00:00,11:30-13:20,,True
+L2,2026-11-11 12:05:00+00:00,long,G+P,2,True,4050.5,4052.1,True,footprint,fp,True,2026-11-11 12:25:00+00:00,11:30-13:20,,True
+L2,2026-11-11 14:35:00+00:00,long,G+P,2,True,4029.5,4032.9,True,price,,False,,,,False
+L2,2026-11-11 14:35:00+00:00,long,G+P,2,True,4029.5,4032.9,True,footprint,fp,False,,,,False
+L2,2026-11-12 08:35:00+00:00,short,F+G,2,False,3956.8,3962.7,True,price,,False,,,,False
+L2,2026-11-12 08:35:00+00:00,short,F+G,2,False,3956.8,3962.7,True,footprint,fp,True,2026-11-12 08:50:00+00:00,08:00-11:30,stop too wide,False
+L2,2026-11-13 07:10:00+00:00,long,F+G,2,False,3901.1,3902.9,True,price,,False,,,,False
+L2,2026-11-13 07:10:00+00:00,long,F+G,2,False,3901.1,3902.9,True,footprint,fp,True,2026-11-13 07:10:00+00:00,,outside session,False
+L2,2026-11-13 08:25:00+00:00,long,F+P,2,True,3896.11,3897.0,True,price,,False,,,,False
+L2,2026-11-13 08:25:00+00:00,long,F+P,2,True,3896.11,3897.0,True,footprint,fp,True,2026-11-13 08:40:00+00:00,08:00-11:30,,True
+L2,2026-11-13 13:30:00+00:00,long,P+S,2,True,3884.7,3885.5,True,price,mss,True,2026-11-13 13:35:00+00:00,13:20-17:00,stop too wide,False
+L2,2026-11-13 13:30:00+00:00,long,P+S,2,True,3884.7,3885.5,True,footprint,fp,False,,,,False
+L2,2026-11-13 15:35:00+00:00,long,G+P,2,True,3872.5,3878.5,True,price,engulf,True,2026-11-13 16:10:00+00:00,13:20-17:00,large HVN before TP1,False
+L2,2026-11-13 15:35:00+00:00,long,G+P,2,True,3872.5,3878.5,True,footprint,fp,True,2026-11-13 15:45:00+00:00,13:20-17:00,large HVN before TP1,False
+L2,2026-11-16 07:00:00+00:00,short,F+G,2,False,3849.94,3853.6,True,price,,False,,,,False
+L2,2026-11-16 07:00:00+00:00,short,F+G,2,False,3849.94,3853.6,True,footprint,fp,False,,,,False
+L2,2026-11-16 10:05:00+00:00,short,F+G,2,False,3862.5,3863.7,True,price,,False,,,,False
+L2,2026-11-16 10:05:00+00:00,short,F+G,2,False,3862.5,3863.7,True,footprint,fp,False,,,,False
+L2,2026-11-16 12:20:00+00:00,short,G+P,2,True,3875.3,3876.7,True,price,,False,,,,False
+L2,2026-11-16 12:20:00+00:00,short,G+P,2,True,3875.3,3876.7,True,footprint,fp,False,,,,False
+L2,2026-11-16 14:40:00+00:00,short,F+P,2,True,3880.0,3883.4,True,price,,False,,,,False
+L2,2026-11-16 14:40:00+00:00,short,F+P,2,True,3880.0,3883.4,True,footprint,fp,False,,,,False
+L2,2026-11-16 14:50:00+00:00,short,F+P,2,True,3887.5,3888.33,True,price,engulf,True,2026-11-16 15:10:00+00:00,13:20-17:00,,True
+L2,2026-11-16 14:50:00+00:00,short,F+P,2,True,3887.5,3888.33,True,footprint,fp,True,2026-11-16 15:05:00+00:00,13:20-17:00,,True
+L2,2026-11-17 17:05:00+00:00,short,F+P,2,True,3869.5,3874.5,True,price,,False,,,,False
+L2,2026-11-17 17:05:00+00:00,short,F+P,2,True,3869.5,3874.5,True,footprint,fp,True,2026-11-17 17:25:00+00:00,17:00-20:30,,True
+L2,2026-11-19 07:00:00+00:00,short,F+G,2,False,3734.3,3736.6,True,price,,False,,,,False
+L2,2026-11-19 07:00:00+00:00,short,F+G,2,False,3734.3,3736.6,True,footprint,fp,False,,,,False
+L2,2026-11-19 07:25:00+00:00,short,G+P,2,True,3741.5,3747.3,True,price,,False,,,,False
+L2,2026-11-19 07:25:00+00:00,short,G+P,2,True,3741.5,3747.3,True,footprint,fp,False,,,,False
+L2,2026-11-19 13:00:00+00:00,short,F+G,2,False,3721.54,3725.1,True,price,engulf,True,2026-11-19 13:05:00+00:00,11:30-13:20,,True
+L2,2026-11-19 13:00:00+00:00,short,F+G,2,False,3721.54,3725.1,True,footprint,fp,True,2026-11-19 13:25:00+00:00,13:20-17:00,,True
+L2,2026-11-19 15:45:00+00:00,short,F+G,2,False,3691.0,3696.2,True,price,,False,,,,False
+L2,2026-11-19 15:45:00+00:00,short,F+G,2,False,3691.0,3696.2,True,footprint,fp,True,2026-11-19 16:00:00+00:00,13:20-17:00,stop too wide,False
+L2,2026-11-20 07:15:00+00:00,short,G+P,2,True,3554.5,3559.0,True,price,mss,True,2026-11-20 07:35:00+00:00,,outside session,False
+L2,2026-11-20 07:15:00+00:00,short,G+P,2,True,3554.5,3559.0,True,footprint,fp,False,,,,False
+L2,2026-11-20 09:40:00+00:00,short,G+P,2,True,3577.0,3580.3,True,price,,False,,,,False
+L2,2026-11-20 09:40:00+00:00,short,G+P,2,True,3577.0,3580.3,True,footprint,fp,False,,,,False
+L2,2026-11-20 19:40:00+00:00,short,F+G,2,False,3526.6,3527.2,True,price,,False,,,,False
+L2,2026-11-20 19:40:00+00:00,short,F+G,2,False,3526.6,3527.2,True,footprint,fp,False,,,,False
+L2,2026-11-23 12:45:00+00:00,long,F+G+P,3,True,3613.6,3619.5,True,price,engulf,True,2026-11-23 13:10:00+00:00,11:30-13:20,,True
+L2,2026-11-23 12:45:00+00:00,long,F+G+P,3,True,3613.6,3619.5,True,footprint,fp,True,2026-11-23 13:05:00+00:00,11:30-13:20,,True
+L2,2026-11-23 18:20:00+00:00,long,F+G,2,False,3651.4,3655.4,True,price,,False,,,,False
+L2,2026-11-23 18:20:00+00:00,long,F+G,2,False,3651.4,3655.4,True,footprint,fp,True,2026-11-23 18:35:00+00:00,17:00-20:30,stop too tight,False
+L2,2026-11-24 12:15:00+00:00,short,F+P,2,True,3623.0,3624.5,True,price,,False,,,,False
+L2,2026-11-24 12:15:00+00:00,short,F+P,2,True,3623.0,3624.5,True,footprint,fp,True,2026-11-24 12:15:00+00:00,11:30-13:20,large HVN before TP1,False
+L2,2026-11-24 13:15:00+00:00,short,G+P,2,True,3635.5,3641.0,True,price,,False,,,,False
+L2,2026-11-24 13:15:00+00:00,short,G+P,2,True,3635.5,3641.0,True,footprint,fp,False,,,,False
+L2,2026-11-24 15:50:00+00:00,short,F+G,2,False,3585.88,3587.7,True,price,mss,True,2026-11-24 15:55:00+00:00,13:20-17:00,stop too wide,False
+L2,2026-11-24 15:50:00+00:00,short,F+G,2,False,3585.88,3587.7,True,footprint,fp,True,2026-11-24 16:05:00+00:00,13:20-17:00,stop too wide,False
+L2,2026-11-25 11:20:00+00:00,short,G+P,2,True,3528.1,3529.5,True,price,mss,True,2026-11-25 12:00:00+00:00,11:30-13:20,stop too wide,False
+L2,2026-11-25 11:20:00+00:00,short,G+P,2,True,3528.1,3529.5,True,footprint,fp,True,2026-11-25 11:35:00+00:00,11:30-13:20,no level at 1R or beyond,False
+L2,2026-11-25 12:30:00+00:00,short,F+G,2,False,3522.3,3523.8,True,price,mss,True,2026-11-25 13:20:00+00:00,11:30-13:20,stop too wide,False
+L2,2026-11-25 12:30:00+00:00,short,F+G,2,False,3522.3,3523.8,True,footprint,fp,False,,,,False
+L2,2026-11-25 13:30:00+00:00,short,F+G,2,False,3507.2,3510.8,True,price,,False,,,,False
+L2,2026-11-25 13:30:00+00:00,short,F+G,2,False,3507.2,3510.8,True,footprint,fp,True,2026-11-25 13:40:00+00:00,13:20-17:00,stop too wide,False
+L2,2026-11-25 15:00:00+00:00,short,F+G,2,False,3471.7,3473.6,True,price,mss,True,2026-11-25 15:20:00+00:00,13:20-17:00,stop too wide,False
+L2,2026-11-25 15:00:00+00:00,short,F+G,2,False,3471.7,3473.6,True,footprint,fp,False,,,,False
+L2,2026-11-25 20:10:00+00:00,short,G+P,2,True,3560.5,3565.5,True,price,,False,,,,False
+L2,2026-11-25 20:10:00+00:00,short,G+P,2,True,3560.5,3565.5,True,footprint,fp,False,,,,False
+L2,2026-11-26 11:25:00+00:00,long,G+P,2,True,3587.5,3592.1,True,price,,False,,,,False
+L2,2026-11-26 11:25:00+00:00,long,G+P,2,True,3587.5,3592.1,True,footprint,fp,True,2026-11-26 11:50:00+00:00,11:30-13:20,,True
+L2,2026-11-27 14:10:00+00:00,long,G+P,2,True,3660.0,3662.5,True,price,engulf,True,2026-11-27 14:20:00+00:00,13:20-17:00,,True
+L2,2026-11-27 14:10:00+00:00,long,G+P,2,True,3660.0,3662.5,True,footprint,fp,False,,,,False
+L2,2026-11-30 08:30:00+00:00,long,F+G+P,3,True,3672.5,3678.0,True,price,engulf,True,2026-11-30 09:20:00+00:00,08:00-11:30,,True
+L2,2026-11-30 08:30:00+00:00,long,F+G+P,3,True,3672.5,3678.0,True,footprint,fp,False,,,,False
+L2,2026-11-30 13:30:00+00:00,long,G+P,2,True,3659.4,3663.6,True,price,,False,,,,False
+L2,2026-11-30 13:30:00+00:00,long,G+P,2,True,3659.4,3663.6,True,footprint,fp,False,,,,False
+L2,2026-11-30 18:20:00+00:00,short,F+G+P,3,True,3663.6,3668.9,True,price,engulf,True,2026-11-30 19:00:00+00:00,17:00-20:30,large HVN before TP1,False
+L2,2026-11-30 18:20:00+00:00,short,F+G+P,3,True,3663.6,3668.9,True,footprint,fp,True,2026-11-30 18:35:00+00:00,17:00-20:30,large HVN before TP1,False
+L2,2026-12-01 07:30:00+00:00,short,G+P,2,True,3665.9,3671.7,True,price,,False,,,,False
+L2,2026-12-01 07:30:00+00:00,short,G+P,2,True,3665.9,3671.7,True,footprint,fp,False,,,,False
+L2,2026-12-01 08:40:00+00:00,short,P+S,2,True,3676.0,3677.2,True,price,,False,,,,False
+L2,2026-12-01 08:40:00+00:00,short,P+S,2,True,3676.0,3677.2,True,footprint,fp,False,,,,False
+L2,2026-12-01 10:35:00+00:00,short,G+P,2,True,3682.1,3683.0,True,price,engulf,True,2026-12-01 10:40:00+00:00,08:00-11:30,,True
+L2,2026-12-01 10:35:00+00:00,short,G+P,2,True,3682.1,3683.0,True,footprint,fp,True,2026-12-01 10:35:00+00:00,08:00-11:30,stop too tight,False
+L2,2026-12-01 12:55:00+00:00,short,G+P,2,True,3690.5,3695.0,True,price,engulf,True,2026-12-01 13:00:00+00:00,11:30-13:20,,True
+L2,2026-12-01 12:55:00+00:00,short,G+P,2,True,3690.5,3695.0,True,footprint,fp,False,,,,False
+L2,2026-12-01 15:30:00+00:00,short,F+G,2,False,3641.7,3644.72,True,price,mss,True,2026-12-01 15:55:00+00:00,13:20-17:00,,True
+L2,2026-12-01 15:30:00+00:00,short,F+G,2,False,3641.7,3644.72,True,footprint,fp,True,2026-12-01 15:45:00+00:00,13:20-17:00,,True
+L2,2026-12-02 07:10:00+00:00,short,F+G+P,3,True,3630.5,3635.6,True,price,,False,,,,False
+L2,2026-12-02 07:10:00+00:00,short,F+G+P,3,True,3630.5,3635.6,True,footprint,fp,False,,,,False
+L2,2026-12-02 13:30:00+00:00,short,P+S,2,True,3672.5,3673.5,True,price,,False,,,,False
+L2,2026-12-02 13:30:00+00:00,short,P+S,2,True,3672.5,3673.5,True,footprint,fp,False,,,,False
+L2,2026-12-03 07:25:00+00:00,long,G+P,2,True,3684.5,3690.5,True,price,engulf,True,2026-12-03 07:35:00+00:00,,outside session,False
+L2,2026-12-03 07:25:00+00:00,long,G+P,2,True,3684.5,3690.5,True,footprint,fp,True,2026-12-03 08:00:00+00:00,08:00-11:30,,True
+L2,2026-12-03 08:20:00+00:00,long,F+P,2,True,3678.5,3680.5,True,price,,False,,,,False
+L2,2026-12-03 08:20:00+00:00,long,F+P,2,True,3678.5,3680.5,True,footprint,fp,True,2026-12-03 08:30:00+00:00,08:00-11:30,,True
+L2,2026-12-03 11:40:00+00:00,long,F+G,2,False,3744.63,3748.0,True,price,mss,True,2026-12-03 12:20:00+00:00,11:30-13:20,stop too wide,False
+L2,2026-12-03 11:40:00+00:00,long,F+G,2,False,3744.63,3748.0,True,footprint,fp,True,2026-12-03 11:55:00+00:00,11:30-13:20,stop too wide,False
+L2,2026-12-03 15:05:00+00:00,long,G+P,2,True,3777.3,3782.5,True,price,,False,,,,False
+L2,2026-12-03 15:05:00+00:00,long,G+P,2,True,3777.3,3782.5,True,footprint,fp,True,2026-12-03 15:05:00+00:00,13:20-17:00,,True
+L2,2026-12-04 12:35:00+00:00,short,G+P,2,True,3669.5,3671.4,True,price,,False,,,,False
+L2,2026-12-04 12:35:00+00:00,short,G+P,2,True,3669.5,3671.4,True,footprint,fp,False,,,,False
+L2,2026-12-04 13:45:00+00:00,short,F+G,2,False,3736.7,3739.99,True,price,,False,,,,False
+L2,2026-12-04 13:45:00+00:00,short,F+G,2,False,3736.7,3739.99,True,footprint,fp,False,,,,False
+L2,2026-12-04 16:50:00+00:00,short,G+P,2,True,3786.0,3786.6,True,price,,False,,,,False
+L2,2026-12-04 16:50:00+00:00,short,G+P,2,True,3786.0,3786.6,True,footprint,fp,False,,,,False
+L2,2026-12-07 07:40:00+00:00,long,F+G+P,3,True,3789.57,3793.6,True,price,mss,True,2026-12-07 08:05:00+00:00,08:00-11:30,,True
+L2,2026-12-07 07:40:00+00:00,long,F+G+P,3,True,3789.57,3793.6,True,footprint,fp,True,2026-12-07 07:40:00+00:00,,outside session,False
+L2,2026-12-07 08:25:00+00:00,long,F+G,2,False,3809.7,3813.95,True,price,engulf,True,2026-12-07 09:15:00+00:00,08:00-11:30,,True
+L2,2026-12-07 08:25:00+00:00,long,F+G,2,False,3809.7,3813.95,True,footprint,fp,True,2026-12-07 08:45:00+00:00,08:00-11:30,,True
+L2,2026-12-07 12:40:00+00:00,short,F+G+P,3,True,3790.9,3795.8,True,price,engulf,True,2026-12-07 12:45:00+00:00,11:30-13:20,,True
+L2,2026-12-07 12:40:00+00:00,short,F+G+P,3,True,3790.9,3795.8,True,footprint,fp,True,2026-12-07 12:55:00+00:00,11:30-13:20,,True
+L2,2026-12-07 15:00:00+00:00,short,F+G+P,3,True,3808.0,3813.45,True,price,engulf,True,2026-12-07 15:15:00+00:00,13:20-17:00,,True
+L2,2026-12-07 15:00:00+00:00,short,F+G+P,3,True,3808.0,3813.45,True,footprint,fp,True,2026-12-07 15:15:00+00:00,13:20-17:00,,True
+L2,2026-12-07 18:20:00+00:00,short,G+P,2,True,3781.8,3784.1,True,price,,False,,,,False
+L2,2026-12-07 18:20:00+00:00,short,G+P,2,True,3781.8,3784.1,True,footprint,fp,False,,,,False
+L2,2026-12-08 07:10:00+00:00,long,G+P,2,True,3809.5,3810.5,True,price,,False,,,,False
+L2,2026-12-08 07:10:00+00:00,long,G+P,2,True,3809.5,3810.5,True,footprint,fp,False,,,,False
+L2,2026-12-08 07:40:00+00:00,long,F+P,2,True,3800.0,3805.95,True,price,,False,,,,False
+L2,2026-12-08 07:40:00+00:00,long,F+P,2,True,3800.0,3805.95,True,footprint,fp,True,2026-12-08 08:00:00+00:00,08:00-11:30,,True
+L2,2026-12-08 17:20:00+00:00,short,F+G+P,3,True,3800.6,3806.2,True,price,,False,,,,False
+L2,2026-12-08 17:20:00+00:00,short,F+G+P,3,True,3800.6,3806.2,True,footprint,fp,True,2026-12-08 17:35:00+00:00,17:00-20:30,large HVN before TP1,False
+L2,2026-12-09 08:35:00+00:00,short,F+P,2,True,3781.5,3782.5,True,price,,False,,,,False
+L2,2026-12-09 08:35:00+00:00,short,F+P,2,True,3781.5,3782.5,True,footprint,fp,False,,,,False
+L2,2026-12-09 08:40:00+00:00,short,F+G+P,3,True,3791.35,3796.0,True,price,,False,,,,False
+L2,2026-12-09 08:40:00+00:00,short,F+G+P,3,True,3791.35,3796.0,True,footprint,fp,False,,,,False
+L2,2026-12-09 09:05:00+00:00,short,G+P,2,True,3801.0,3805.9,True,price,,False,,,,False
+L2,2026-12-09 09:05:00+00:00,short,G+P,2,True,3801.0,3805.9,True,footprint,fp,True,2026-12-09 09:30:00+00:00,08:00-11:30,large HVN before TP1,False
+L2,2026-12-09 16:45:00+00:00,long,F+G+P,3,True,3806.5,3811.85,True,price,engulf,True,2026-12-09 17:25:00+00:00,17:00-20:30,,True
+L2,2026-12-09 16:45:00+00:00,long,F+G+P,3,True,3806.5,3811.85,True,footprint,fp,True,2026-12-09 17:25:00+00:00,17:00-20:30,,True
+L2,2026-12-09 19:05:00+00:00,long,F+P,2,True,3793.0,3795.5,True,price,,False,,,,False
+L2,2026-12-09 19:05:00+00:00,long,F+P,2,True,3793.0,3795.5,True,footprint,fp,False,,,,False
+L2,2026-12-10 07:05:00+00:00,long,F+G+P,3,True,3801.0,3801.9,True,price,,False,,,,False
+L2,2026-12-10 07:05:00+00:00,long,F+G+P,3,True,3801.0,3801.9,True,footprint,fp,False,,,,False
+L2,2026-12-10 07:45:00+00:00,long,F+P,2,True,3793.94,3795.53,True,price,,False,,,,False
+L2,2026-12-10 07:45:00+00:00,long,F+P,2,True,3793.94,3795.53,True,footprint,fp,False,,,,False
+L2,2026-12-10 08:45:00+00:00,long,G+P,2,True,3787.5,3790.3,True,price,engulf,True,2026-12-10 09:00:00+00:00,08:00-11:30,large HVN before TP1,False
+L2,2026-12-10 08:45:00+00:00,long,G+P,2,True,3787.5,3790.3,True,footprint,fp,False,,,,False
+L2,2026-12-10 17:50:00+00:00,long,G+S,2,False,3746.1,3748.1,True,price,,False,,,,False
+L2,2026-12-10 17:50:00+00:00,long,G+S,2,False,3746.1,3748.1,True,footprint,fp,False,,,,False
+L2,2026-12-11 17:00:00+00:00,short,F+G,2,False,3743.9,3746.2,True,price,mss,True,2026-12-11 17:40:00+00:00,17:00-20:30,,True
+L2,2026-12-11 17:00:00+00:00,short,F+G,2,False,3743.9,3746.2,True,footprint,fp,True,2026-12-11 17:15:00+00:00,17:00-20:30,,True
+L2,2026-12-11 17:30:00+00:00,short,F+G,2,False,3736.5,3738.2,True,price,mss,True,2026-12-11 17:40:00+00:00,17:00-20:30,,True
+L2,2026-12-11 17:30:00+00:00,short,F+G,2,False,3736.5,3738.2,True,footprint,fp,False,,,,False
+L2,2026-12-14 07:05:00+00:00,long,F+P,2,True,3726.58,3730.5,True,price,engulf,True,2026-12-14 07:05:00+00:00,,outside session,False
+L2,2026-12-14 07:05:00+00:00,long,F+P,2,True,3726.58,3730.5,True,footprint,fp,False,,,,False
+L2,2026-12-14 08:05:00+00:00,long,G+P,2,True,3719.1,3721.0,True,price,,False,,,,False
+L2,2026-12-14 08:05:00+00:00,long,G+P,2,True,3719.1,3721.0,True,footprint,fp,False,,,,False
+L2,2026-12-14 10:55:00+00:00,long,G+P,2,True,3700.3,3704.8,True,price,,False,,,,False
+L2,2026-12-14 10:55:00+00:00,long,G+P,2,True,3700.3,3704.8,True,footprint,fp,False,,,,False
+L2,2026-12-14 14:10:00+00:00,short,F+P,2,True,3726.46,3726.5,True,price,,False,,,,False
+L2,2026-12-14 14:10:00+00:00,short,F+P,2,True,3726.46,3726.5,True,footprint,fp,True,2026-12-14 14:20:00+00:00,13:20-17:00,,True
+L2,2026-12-14 14:50:00+00:00,short,F+G,2,False,3719.1,3723.05,True,price,,False,,,,False
+L2,2026-12-14 14:50:00+00:00,short,F+G,2,False,3719.1,3723.05,True,footprint,fp,False,,,,False
+L2,2026-12-15 11:05:00+00:00,short,F+P,2,True,3723.04,3729.0,True,price,mss,True,2026-12-15 11:25:00+00:00,08:00-11:30,,True
+L2,2026-12-15 11:05:00+00:00,short,F+P,2,True,3723.04,3729.0,True,footprint,fp,True,2026-12-15 11:25:00+00:00,08:00-11:30,,True
+L2,2026-12-15 13:25:00+00:00,short,P+S,2,True,3733.0,3733.4,True,price,engulf,True,2026-12-15 13:25:00+00:00,13:20-17:00,large HVN before TP1,False
+L2,2026-12-15 13:25:00+00:00,short,P+S,2,True,3733.0,3733.4,True,footprint,fp,True,2026-12-15 13:35:00+00:00,13:20-17:00,,True
+L2,2026-12-15 13:55:00+00:00,short,F+G+P,3,True,3710.08,3714.5,True,price,mss,True,2026-12-15 14:00:00+00:00,13:20-17:00,stop too wide,False
+L2,2026-12-15 13:55:00+00:00,short,F+G+P,3,True,3710.08,3714.5,True,footprint,fp,False,,,,False
+L2,2026-12-15 14:10:00+00:00,short,G+P,2,True,3698.5,3702.9,True,price,,False,,,,False
+L2,2026-12-15 14:10:00+00:00,short,G+P,2,True,3698.5,3702.9,True,footprint,fp,False,,,,False
+L2,2026-12-15 16:40:00+00:00,short,F+P,2,True,3718.5,3718.65,True,price,,False,,,,False
+L2,2026-12-15 16:40:00+00:00,short,F+P,2,True,3718.5,3718.65,True,footprint,fp,False,,,,False
+L2,2026-12-15 18:25:00+00:00,long,F+G,2,False,3737.7,3740.5,True,price,,False,,,,False
+L2,2026-12-15 18:25:00+00:00,long,F+G,2,False,3737.7,3740.5,True,footprint,fp,True,2026-12-15 18:50:00+00:00,17:00-20:30,stop too tight,False
+L2,2026-12-17 12:00:00+00:00,long,F+G,2,False,3694.6,3698.8,True,price,,False,,,,False
+L2,2026-12-17 12:00:00+00:00,long,F+G,2,False,3694.6,3698.8,True,footprint,fp,True,2026-12-17 12:00:00+00:00,11:30-13:20,,True
+L2,2026-12-17 14:25:00+00:00,long,P+S,2,True,3689.0,3689.4,True,price,,False,,,,False
+L2,2026-12-17 14:25:00+00:00,long,P+S,2,True,3689.0,3689.4,True,footprint,fp,False,,,,False
+L2,2026-12-17 18:35:00+00:00,long,F+G,2,False,3723.9,3726.4,True,price,,False,,,,False
+L2,2026-12-17 18:35:00+00:00,long,F+G,2,False,3723.9,3726.4,True,footprint,fp,False,,,,False
+L2,2026-12-18 15:45:00+00:00,short,F+P,2,True,3650.8,3652.5,True,price,,False,,,,False
+L2,2026-12-18 15:45:00+00:00,short,F+P,2,True,3650.8,3652.5,True,footprint,fp,True,2026-12-18 15:45:00+00:00,13:20-17:00,,True
+L2,2026-12-18 17:30:00+00:00,short,F+G+P,3,True,3664.5,3666.5,True,price,,False,,,,False
+L2,2026-12-18 17:30:00+00:00,short,F+G+P,3,True,3664.5,3666.5,True,footprint,fp,False,,,,False

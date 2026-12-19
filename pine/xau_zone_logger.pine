@@ -1,0 +1,722 @@
+//@version=6
+// XAU zone logger [PAPER] - forward logging of every first return into a confluence zone.
+//
+// Research logging only. It places no orders and is not a trade signal. Definitions follow
+// research/fibo2/SPEC.md (run 2b). Apply to COMEX:GC1! (or MGC1!) on the 5-minute chart.
+//
+// - Everything is evaluated on closed 5m candles. 15m / 1h pivots are read from the last
+//   CLOSED higher-timeframe bar, so they reach the script one 5m bar later than in the
+//   Python study (never earlier). Nothing repaints.
+// - Each event is logged at the close of the return candle: source combination, level
+//   types, zone bounds, footprint readings, hypothetical entry / stop / TP1 / TP2. The
+//   hypothetical entry is the close of the return candle (no trigger is required; the
+//   price trigger and the footprint rule are logged as flags). The simulated outcome in
+//   R after costs follows as a second message.
+// - Footprint needs a Premium / Ultimate plan. Buy/sell classification is TradingView's
+//   ESTIMATE. Without footprint data the event is logged with "no data".
+// - Not implemented here: the news filter (CPI / NFP / FOMC) and the daily trade limits.
+//   Filter those offline from the log.
+// - Alert: create ONE alert on this indicator with "Any alert() function call" and the
+//   relay's /tv-webhook URL. Type the webhook secret into the input below; do not publish
+//   or share the script or a chart layout with the secret filled in.
+indicator("XAU zone logger [PAPER]", overlay = true, max_labels_count = 500, max_boxes_count = 200)
+
+// ---------------------------------------------------------------- inputs
+string  i_secret  = input.string("", "Webhook secret (keep private)")
+string  i_liq     = input.string("L1", "Swept-liquidity source", options = ["L1", "L2"])
+int     i_ticks   = input.int(10, "Footprint ticks per row", minval = 1)
+bool    i_other   = input.bool(false, "Also log zones without a profile level")
+bool    i_draw    = input.bool(true, "Draw zones and results on the chart")
+int     i_start   = input.time(timestamp("2026-12-21T00:00:00"), "Count events and results from (forward test start)")
+float   i_maxDd   = input.float(20.0, "Shutdown rule: stop when sum R after costs falls to minus this", minval = 1)
+
+// ---------------------------------------------------------------- fixed parameters (SPEC.md)
+float W          = 3.0     // max gap between sources
+float MAXW       = 6.0     // max zone width
+float REACH      = 30.0
+float IMPULSE    = 5.0
+int   IMP_BARS   = 24
+float FVG_MIN    = 0.5
+float SWEEP_OVER = 1.0
+int   SWEEP_BARS = 6
+int   SWEEP_LIFE = 12
+float STOP_BUF   = 1.0
+float STOP_MAX   = 15.0
+float STOP_MIN   = 3.0
+float TP_GAP     = 0.5
+float COST       = 1.2
+float VA         = 0.70
+float HVN_MULT   = 1.5
+float BIG_MULT   = 2.0
+float FP_DELTA   = 0.10
+float FP_PAD     = 1.0
+float ABS_DELTA  = 0.25
+float ABS_VOL    = 1.5
+int   BINS       = 6000
+int   T_START    = 480     // 08:00 UK
+int   T_END      = 1230    // 20:30 UK
+int   T_FLAT     = 1310    // 21:50 UK
+string TZ        = "Europe/London"
+
+// ---------------------------------------------------------------- clock
+int  ukMin  = hour(time_close, TZ) * 60 + minute(time_close, TZ)
+int  ukDay  = dayofmonth(time_close, TZ)
+bool newUk  = ukDay != ukDay[1]
+bool newCme = timeframe.change("D")
+bool done   = barstate.isconfirmed
+
+// ---------------------------------------------------------------- higher-timeframe pivots (closed bars only)
+[ph60, pl60, t60] = request.security(syminfo.tickerid, "60", [ta.pivothigh(high, 3, 3)[1], ta.pivotlow(low, 3, 3)[1], time[1]], lookahead = barmerge.lookahead_on)
+[ph15, pl15, t15] = request.security(syminfo.tickerid, "15", [ta.pivothigh(high, 5, 5)[1], ta.pivotlow(low, 5, 5)[1], time[1]], lookahead = barmerge.lookahead_on)
+bool new60 = t60 != t60[1]
+bool new15 = t15 != t15[1]
+
+var float bH1 = na
+var float bH2 = na
+var float bL1 = na
+var float bL2 = na
+if new60 and not na(ph60)
+    bH1 := bH2
+    bH2 := ph60
+if new60 and not na(pl60)
+    bL1 := bL2
+    bL2 := pl60
+int bias = 0
+if not na(bH1) and not na(bL1)
+    bias := bH2 > bH1 and bL2 > bL1 ? 1 : bH2 < bH1 and bL2 < bL1 ? -1 : 0
+
+// alternating 15m pivot sequence: type 1 = high, -1 = low
+var array<int>   sqT = array.new<int>()
+var array<float> sqP = array.new<float>()
+f_seq(int typ, float price) =>
+    int n = sqT.size()
+    if n > 0 and sqT.get(n - 1) == typ
+        float last = sqP.get(n - 1)
+        if (typ == 1 and price > last) or (typ == -1 and price < last)
+            sqP.set(n - 1, price)
+    else
+        sqT.push(typ)
+        sqP.push(price)
+        if sqT.size() > 12
+            sqT.shift()
+            sqP.shift()
+    n
+if new15 and not na(ph15)
+    f_seq(1, ph15)
+if new15 and not na(pl15)
+    f_seq(-1, pl15)
+
+// ---------------------------------------------------------------- 5m swing for the MSS flag
+float p5h = ta.pivothigh(high, 2, 2)
+float p5l = ta.pivotlow(low, 2, 2)
+var float sw5h = na
+var int   sw5hBar = na
+var float sw5l = na
+var int   sw5lBar = na
+// use swings confirmed before the current candle opened
+float mssHi = sw5h
+int   mssHiBar = sw5hBar
+float mssLo = sw5l
+int   mssLoBar = sw5lBar
+if not na(p5h)
+    sw5h := p5h
+    sw5hBar := bar_index - 2
+if not na(p5l)
+    sw5l := p5l
+    sw5lBar := bar_index - 2
+
+// ---------------------------------------------------------------- footprint (per bar)
+footprint fp = request.footprint(i_ticks, 70, 300)
+float fpBuy = na
+float fpSell = na
+float fpPoc = na
+int   buyStack = 0
+int   sellStack = 0
+if not na(fp)
+    fpBuy := fp.buy_volume()
+    fpSell := fp.sell_volume()
+    volume_row pr = fp.poc()
+    fpPoc := (pr.up_price() + pr.down_price()) / 2
+    array<volume_row> rws = fp.rows()
+    int rb = 0
+    int rs = 0
+    for row in rws
+        rb := row.has_buy_imbalance() ? rb + 1 : 0
+        rs := row.has_sell_imbalance() ? rs + 1 : 0
+        buyStack := math.max(buyStack, rb)
+        sellStack := math.max(sellStack, rs)
+int buyStack3  = math.max(buyStack, nz(buyStack[1]), nz(buyStack[2]))
+int sellStack3 = math.max(sellStack, nz(sellStack[1]), nz(sellStack[2]))
+float volPrev10 = ta.sma(volume, 10)[1]
+float impHi = ta.highest(high, IMP_BARS)[1]
+float impLo = ta.lowest(low, IMP_BARS)[1]
+
+// ---------------------------------------------------------------- volume profile (CME day, 1-point bins)
+var array<float> hist = array.new<float>(BINS, 0.0)
+var int   binBase = na
+var int   bMin = na
+var int   bMax = na
+var float dayHi = na
+var float dayLo = na
+var float pPoc = na
+var float pVah = na
+var float pVal = na
+var float pHi = na
+var float pLo = na
+var array<float> pHvn = array.new<float>()
+var array<float> pBig = array.new<float>()
+var float cPoc = na
+var float cVah = na
+var float cVal = na
+
+f_va() =>
+    int pk = bMin
+    float best = -1.0
+    float tot = 0.0
+    for k = bMin to bMax
+        float v = hist.get(k)
+        tot += v
+        if v > best
+            best := v
+            pk := k
+    int lo = pk
+    int hi = pk
+    float acc = best
+    while acc < VA * tot and (lo > bMin or hi < bMax)
+        float up = hi < bMax ? hist.get(hi + 1) : -1.0
+        float dn = lo > bMin ? hist.get(lo - 1) : -1.0
+        if up >= dn
+            hi += 1
+            acc += up
+        else
+            lo -= 1
+            acc += dn
+    [binBase + pk + 0.5, float(binBase + hi + 1), float(binBase + lo)]
+
+if done
+    if newCme or na(binBase)
+        if not na(binBase) and not na(bMin)
+            [a, b, c] = f_va()
+            pPoc := a
+            pVah := b
+            pVal := c
+            pHi := dayHi
+            pLo := dayLo
+            pHvn.clear()
+            pBig.clear()
+            float sum = 0.0
+            int cnt = 0
+            for k = bMin to bMax
+                if hist.get(k) > 0
+                    sum += hist.get(k)
+                    cnt += 1
+            float mean = cnt > 0 ? sum / cnt : 0.0
+            if bMax - bMin >= 2
+                for k = bMin + 1 to bMax - 1
+                    float v = hist.get(k)
+                    if v > hist.get(k - 1) and v > hist.get(k + 1) and mean > 0
+                        if v >= HVN_MULT * mean
+                            pHvn.push(binBase + k + 0.5)
+                        if v >= BIG_MULT * mean
+                            pBig.push(binBase + k + 0.5)
+            for k = bMin to bMax
+                hist.set(k, 0.0)
+        binBase := int(math.floor(open)) - BINS / 2
+        bMin := na
+        bMax := na
+        dayHi := high
+        dayLo := low
+    dayHi := math.max(dayHi, high)
+    dayLo := math.min(dayLo, low)
+    int ia = math.max(0, math.min(BINS - 1, int(math.floor(low)) - binBase))
+    int iz = math.max(0, math.min(BINS - 1, int(math.floor(high)) - binBase))
+    if volume > 0
+        if high <= low or ia == iz
+            hist.set(ia, hist.get(ia) + volume)
+        else
+            for k = ia to iz
+                float ov = math.min(high, binBase + k + 1) - math.max(low, binBase + k)
+                if ov > 0
+                    hist.set(k, hist.get(k) + volume * ov / (high - low))
+        bMin := na(bMin) ? ia : math.min(bMin, ia)
+        bMax := na(bMax) ? iz : math.max(bMax, iz)
+    if not na(bMin)
+        [a2, b2, c2] = f_va()
+        cPoc := a2
+        cVah := b2
+        cVal := c2
+
+// ---------------------------------------------------------------- UK-session extremes
+var float asiaHi = na      // 00:00-07:00, targets
+var float asiaLo = na
+var float postHi = na      // extremes after 07:00 ("unbroken" test)
+var float postLo = na
+var float as8Hi = na       // 00:00-08:00, L2
+var float as8Lo = na
+var float lonHi = na       // 08:00-13:20, L2
+var float lonLo = na
+var float aftHi = na       // 13:20-17:00, L2
+var float aftLo = na
+if done
+    if newUk
+        asiaHi := na
+        asiaLo := na
+        postHi := na
+        postLo := na
+        as8Hi := na
+        as8Lo := na
+        lonHi := na
+        lonLo := na
+        aftHi := na
+        aftLo := na
+    if ukMin > 0 and ukMin <= 420
+        asiaHi := na(asiaHi) ? high : math.max(asiaHi, high)
+        asiaLo := na(asiaLo) ? low : math.min(asiaLo, low)
+    if ukMin > 420
+        postHi := na(postHi) ? high : math.max(postHi, high)
+        postLo := na(postLo) ? low : math.min(postLo, low)
+    if ukMin > 0 and ukMin <= 480
+        as8Hi := na(as8Hi) ? high : math.max(as8Hi, high)
+        as8Lo := na(as8Lo) ? low : math.min(as8Lo, low)
+    if ukMin > 480 and ukMin <= 800
+        lonHi := na(lonHi) ? high : math.max(lonHi, high)
+        lonLo := na(lonLo) ? low : math.min(lonLo, low)
+    if ukMin > 800 and ukMin <= 1020
+        aftHi := na(aftHi) ? high : math.max(aftHi, high)
+        aftLo := na(aftLo) ? low : math.min(aftLo, low)
+
+// ---------------------------------------------------------------- FVGs (index 0 = bullish, 1 = bearish)
+var array<float> gLoB = array.new<float>()
+var array<float> gHiB = array.new<float>()
+var array<int>   gDyB = array.new<int>()
+var array<float> gLoS = array.new<float>()
+var array<float> gHiS = array.new<float>()
+var array<int>   gDyS = array.new<int>()
+var int cmeDay = 0
+if done
+    if newCme
+        cmeDay += 1
+    if gLoB.size() > 0
+        for k = gLoB.size() - 1 to 0
+            if low <= gLoB.get(k) or gDyB.get(k) < cmeDay - 1
+                gLoB.remove(k)
+                gHiB.remove(k)
+                gDyB.remove(k)
+    if gLoS.size() > 0
+        for k = gLoS.size() - 1 to 0
+            if high >= gHiS.get(k) or gDyS.get(k) < cmeDay - 1
+                gLoS.remove(k)
+                gHiS.remove(k)
+                gDyS.remove(k)
+    if low - high[2] >= FVG_MIN
+        gLoB.push(high[2])
+        gHiB.push(low)
+        gDyB.push(cmeDay)
+    if low[2] - high >= FVG_MIN
+        gLoS.push(high)
+        gHiS.push(low[2])
+        gDyS.push(cmeDay)
+
+// ---------------------------------------------------------------- swept liquidity (one tracker per direction)
+var float swLvL = na
+var int   swBrL = na
+var int   swActL = na
+var bool  swDeadL = false
+var float swLvS = na
+var int   swBrS = na
+var int   swActS = na
+var bool  swDeadS = false
+if done
+    float lvL = na
+    float lvS = na
+    if i_liq == "L1"
+        lvL := pLo
+        lvS := pHi
+    else
+        if ukMin > 480 and ukMin <= 800
+            lvL := as8Lo
+            lvS := as8Hi
+        else if ukMin > 800 and ukMin <= 1020
+            lvL := lonLo
+            lvS := lonHi
+        else if ukMin > 1020 and ukMin <= T_END
+            lvL := aftLo
+            lvS := aftHi
+    if nz(lvL, -1) != nz(swLvL, -1)
+        swLvL := lvL
+        swBrL := na
+        swActL := na
+        swDeadL := false
+    if nz(lvS, -1) != nz(swLvS, -1)
+        swLvS := lvS
+        swBrS := na
+        swActS := na
+        swDeadS := false
+    if not na(swLvL) and not swDeadL and na(swActL)
+        if na(swBrL) and swLvL - low >= SWEEP_OVER
+            swBrL := bar_index
+        if not na(swBrL)
+            if bar_index - swBrL > SWEEP_BARS
+                swDeadL := true
+            else if close > swLvL
+                swActL := bar_index + SWEEP_LIFE
+    if not na(swLvS) and not swDeadS and na(swActS)
+        if na(swBrS) and high - swLvS >= SWEEP_OVER
+            swBrS := bar_index
+        if not na(swBrS)
+            if bar_index - swBrS > SWEEP_BARS
+                swDeadS := true
+            else if close < swLvS
+                swActS := bar_index + SWEEP_LIFE
+
+// ---------------------------------------------------------------- helpers
+f_num(float x) =>
+    na(x) ? "null" : str.tostring(x, "#.##")
+f_win(int m) =>
+    m < T_START ? "pre-0800" : m <= 690 ? "08:00-11:30" : m <= 800 ? "11:30-13:20" : m <= 1020 ? "13:20-17:00" : m <= T_END ? "17:00-20:30" : "late"
+
+// ---------------------------------------------------------------- pending zone, dedupe, simulations
+var float zLo = na
+var float zHi = na
+var int   zDir = 0
+var string zSrc = ""
+var int   zN = 0
+var string zLv = ""
+var array<float> seenLo = array.new<float>()
+var array<float> seenHi = array.new<float>()
+var array<int>   seenDir = array.new<int>()
+
+var array<string> sId = array.new<string>()
+var array<int>    sDir = array.new<int>()
+var array<float>  sEntry = array.new<float>()
+var array<float>  sStop = array.new<float>()
+var array<float>  sTp1 = array.new<float>()
+var array<float>  sTp2 = array.new<float>()
+var array<bool>   sGot = array.new<bool>()
+var array<int>    sDay = array.new<int>()
+var array<string> outbox = array.new<string>()
+var int nEvents = 0
+var int nResults = 0
+var float sumR = 0.0
+
+f_result(int k, float px, string why) =>
+    int d = sDir.get(k)
+    float e = sEntry.get(k)
+    float dist = (e - sStop.get(k)) * d
+    float r2 = (px - e) * d / dist
+    float r1 = sGot.get(k) ? (sTp1.get(k) - e) * d / dist : 0.0
+    float gross = sGot.get(k) ? 0.5 * r1 + 0.5 * r2 : r2
+    float net = gross - COST / dist
+    string js = '{"secret":"' + i_secret + '","kind":"zone","symbol":"' + syminfo.tickerid + '","tf":"' + timeframe.period + '","id":"' + sId.get(k) + '","event":"result","side":"' + (d == 1 ? "long" : "short") + '","exit":' + f_num(px) + ',"reason":"' + why + '","r_net":' + str.tostring(net, "#.##") + '}'
+    outbox.push(js)
+    log.info("ZONE RESULT {0} {1} exit {2} R {3}", sId.get(k), why, str.tostring(px, "#.##"), str.tostring(net, "#.##"))
+    if i_draw
+        label.new(bar_index, d == 1 ? high : low, str.tostring(net, "+#.##;-#.##") + "R", style = d == 1 ? label.style_label_down : label.style_label_up, color = net > 0 ? color.new(color.teal, 20) : color.new(color.red, 20), textcolor = color.white, size = size.small)
+    net
+
+if done
+    // ---- 1) update open simulations with this closed candle
+    if sId.size() > 0
+        for k = sId.size() - 1 to 0
+            int d = sDir.get(k)
+            float e = sEntry.get(k)
+            bool got = sGot.get(k)
+            float st = got ? e : sStop.get(k)
+            bool closed = false
+            float px = na
+            string why = ""
+            if sDay.get(k) != ukDay
+                px := close[1]
+                why := "flat_2150"
+                closed := true
+            else if (open - st) * d <= 0
+                px := open
+                why := got ? "be_stop" : "stop"
+                closed := true
+            else if (d == 1 and low <= st) or (d == -1 and high >= st)
+                px := st
+                why := got ? "be_stop" : "stop"
+                closed := true
+            else
+                if not got
+                    if (d == 1 and high >= sTp1.get(k)) or (d == -1 and low <= sTp1.get(k))
+                        sGot.set(k, true)
+                else if not na(sTp2.get(k)) and ((d == 1 and high >= sTp2.get(k)) or (d == -1 and low <= sTp2.get(k)))
+                    px := sTp2.get(k)
+                    why := "tp2"
+                    closed := true
+                if not closed and ukMin >= T_FLAT
+                    px := close
+                    why := "flat_2150"
+                    closed := true
+            if closed
+                float r = f_result(k, px, why)
+                if time >= i_start
+                    nResults += 1
+                    sumR += r
+                sId.remove(k)
+                sDir.remove(k)
+                sEntry.remove(k)
+                sStop.remove(k)
+                sTp1.remove(k)
+                sTp2.remove(k)
+                sGot.remove(k)
+                sDay.remove(k)
+
+    // ---- 2) a return into the zone known at the previous close
+    if newUk
+        seenLo.clear()
+        seenHi.clear()
+        seenDir.clear()
+    if zDir != 0 and ukMin >= 420 and ukMin <= T_END
+        int d = zDir
+        bool touch = d == 1 ? low <= zHi : high >= zLo
+        float away = d == 1 ? impHi - zHi : zLo - impLo
+        bool dup = false
+        if seenLo.size() > 0
+            for k = 0 to seenLo.size() - 1
+                if seenDir.get(k) == d and seenLo.get(k) - W <= zHi and zLo <= seenHi.get(k) + W
+                    dup := true
+        bool hasP = str.contains(zSrc, "P")
+        if touch and away >= IMPULSE and not dup
+            seenLo.push(zLo)
+            seenHi.push(zHi)
+            seenDir.push(d)
+            if hasP or i_other
+                if time >= i_start
+                    nEvents += 1
+                float entry = close
+                float stop = d == 1 ? zLo - STOP_BUF : zHi + STOP_BUF
+                float dist = (entry - stop) * d
+                string status = "ok"
+                if ukMin < T_START
+                    status := "outside session"
+                else if dist > STOP_MAX
+                    status := "stop too wide"
+                else if dist < STOP_MIN
+                    status := "stop too tight"
+                // target levels: all, and the liquidity subset allowed for TP2
+                array<float> lv = array.new<float>()
+                array<float> lq = array.new<float>()
+                float uPdh = not na(pHi) and dayHi <= pHi ? pHi : na
+                float uPdl = not na(pLo) and dayLo >= pLo ? pLo : na
+                float uAsH = ukMin >= 420 and not na(asiaHi) and (na(postHi) or postHi <= asiaHi) ? asiaHi : na
+                float uAsL = ukMin >= 420 and not na(asiaLo) and (na(postLo) or postLo >= asiaLo) ? asiaLo : na
+                array<float> liqSet = array.from(uPdh, uPdl, pVah, pVal, cVah, cVal, uAsH, uAsL)
+                for x in liqSet
+                    if not na(x)
+                        lv.push(x)
+                        lq.push(x)
+                if not na(pPoc)
+                    lv.push(pPoc)
+                if not na(cPoc)
+                    lv.push(cPoc)
+                for x in pHvn
+                    lv.push(x)
+                float g1 = na
+                float gNear = na
+                for x in lv
+                    float g = (x - entry) * d
+                    if g >= TP_GAP
+                        if g >= dist
+                            g1 := na(g1) ? g : math.min(g1, g)
+                        else
+                            gNear := na(gNear) ? g : math.min(gNear, g)
+                float tp1 = na
+                float tp2 = na
+                if status == "ok"
+                    if na(g1)
+                        status := "no level at 1R or beyond"
+                    else
+                        bool blocked = false
+                        for x in pBig
+                            float g = (x - entry) * d
+                            if g >= TP_GAP and g < g1 - 1e-9
+                                blocked := true
+                        if blocked
+                            status := "large HVN before TP1"
+                        else
+                            tp1 := entry + d * g1
+                            float g2 = na
+                            for x in lq
+                                float g = (x - entry) * d
+                                if g > g1 + 1e-9
+                                    g2 := na(g2) ? g : math.min(g2, g)
+                            if not na(g2)
+                                tp2 := entry + d * g2
+                // price-trigger flags on the return candle
+                float rng = high - low
+                bool disp = rng > 0 and (close - open) * d >= 0.6 * rng and rng > high[1] - low[1] and rng > high[2] - low[2] and rng > high[3] - low[3]
+                bool mss = false
+                if d == 1
+                    mss := disp and not na(mssHi) and mssHiBar >= bar_index - 12 and close > mssHi
+                else
+                    mss := disp and not na(mssLo) and mssLoBar >= bar_index - 12 and close < mssLo
+                bool eng = false
+                if d == 1
+                    eng := close > open and close[1] < open[1] and open <= close[1] and close >= open[1]
+                else
+                    eng := close < open and close[1] > open[1] and open >= close[1] and close <= open[1]
+                string trig = mss ? "mss" : eng ? "engulf" : "none"
+                // footprint readings on the return candle
+                string fpJs = ""
+                bool fpPass = false
+                if not na(fp)
+                    float vol = fpBuy + fpSell
+                    float ratio = vol > 0 ? (fpBuy - fpSell) / vol : 0.0
+                    int withR = 0
+                    int agstR = 0
+                    for row in fp.rows()
+                        if row.down_price() < zHi + FP_PAD and row.up_price() > zLo - FP_PAD
+                            bool b = row.has_buy_imbalance()
+                            bool s = row.has_sell_imbalance()
+                            withR += (d == 1 and b) or (d == -1 and s) ? 1 : 0
+                            agstR += (d == 1 and s) or (d == -1 and b) ? 1 : 0
+                    int opp = d == 1 ? sellStack3 : buyStack3
+                    float vr = volPrev10 > 0 ? vol / volPrev10 : na
+                    string pocPos = fpPoc < zLo ? "below" : fpPoc > zHi ? "above" : "inside"
+                    string absb = "none"
+                    if not na(vr) and vr >= ABS_VOL
+                        if ratio >= ABS_DELTA and close <= open
+                            absb := "buying absorbed"
+                        else if ratio <= -ABS_DELTA and close >= open
+                            absb := "selling absorbed"
+                    fpPass := ratio * d >= FP_DELTA and withR >= 1 and opp < 2
+                    fpJs := ',"fp_delta":' + f_num(fpBuy - fpSell) + ',"fp_ratio":' + f_num(ratio) + ',"fp_with":' + str.tostring(withR) + ',"fp_against":' + str.tostring(agstR) + ',"fp_opp_stack":' + str.tostring(opp) + ',"fp_vol":' + f_num(vr) + ',"fp_poc":"' + pocPos + '","fp_abs":"' + absb + '","fp_pass":' + (fpPass ? "true" : "false")
+                string variant = not hasP ? "other" : zN >= 3 ? "Z3" : "Z2"
+                string id = "zl-" + str.tostring(int(time_close / 1000)) + (d == 1 ? "-L" : "-S")
+                string js = '{"secret":"' + i_secret + '","kind":"zone","symbol":"' + syminfo.tickerid + '","tf":"' + timeframe.period + '","id":"' + id + '","event":"open","side":"' + (d == 1 ? "long" : "short") + '","variant":"' + variant + '","sources":"' + zSrc + '","levels":"' + zLv + '","window":"' + f_win(ukMin) + '","zone_lo":' + f_num(zLo) + ',"zone_hi":' + f_num(zHi) + ',"entry":' + f_num(entry) + ',"sl":' + f_num(stop) + ',"tp1":' + f_num(tp1) + ',"tp2":' + f_num(tp2) + ',"status":"' + status + '","trigger":"' + trig + '"' + fpJs + '}'
+                alert(js, alert.freq_once_per_bar_close)
+                log.info("ZONE OPEN {0} {1} [{2}] zone {3}-{4} entry {5} sl {6} tp1 {7} tp2 {8} status {9} trig {10} fp {11} near {12}", id, variant, zSrc, f_num(zLo), f_num(zHi), f_num(entry), f_num(stop), f_num(tp1), f_num(tp2), status, trig, na(fp) ? "na" : (fpPass ? "pass" : "fail"), f_num(na(gNear) ? na : entry + d * gNear))
+                if i_draw
+                    box.new(bar_index - 6, zHi, bar_index + 6, zLo, border_color = d == 1 ? color.teal : color.red, bgcolor = color.new(d == 1 ? color.teal : color.red, 85), text = variant + " " + zSrc, text_size = size.tiny, text_color = color.gray)
+                if status == "ok"
+                    sId.push(id)
+                    sDir.push(d)
+                    sEntry.push(entry)
+                    sStop.push(stop)
+                    sTp1.push(tp1)
+                    sTp2.push(tp2)
+                    sGot.push(false)
+                    sDay.push(ukDay)
+
+    // ---- 3) send one queued result per candle
+    if outbox.size() > 0
+        alert(outbox.shift(), alert.freq_once_per_bar_close)
+
+    // ---- 4) zone for the next candle
+    zDir := 0
+    if bias != 0 and ukMin >= 415 and ukMin < T_END
+        int d = bias
+        array<float> eLo = array.new<float>()
+        array<float> eHi = array.new<float>()
+        array<string> eTy = array.new<string>()
+        // F: fib levels from legs in the bias direction among the last 4 legs
+        int n = sqT.size()
+        if n >= 2
+            for k = math.max(0, n - 5) to n - 2
+                if sqT.get(k) == -d and sqT.get(k + 1) == d
+                    float a = sqP.get(k)
+                    float b = sqP.get(k + 1)
+                    float leg = b - a
+                    array<float> fl = array.from(b - 0.5 * leg, b - 0.618 * leg, a + 1.272 * leg, a + 1.618 * leg)
+                    for x in fl
+                        eLo.push(x)
+                        eHi.push(x)
+                        eTy.push("F")
+        // G: unfilled FVGs in the bias direction
+        array<float> gl = d == 1 ? gLoB : gLoS
+        array<float> gh = d == 1 ? gHiB : gHiS
+        if gl.size() > 0
+            for k = 0 to gl.size() - 1
+                eLo.push(gl.get(k))
+                eHi.push(gh.get(k))
+                eTy.push("G")
+        // P: profile levels
+        array<float> pl = array.from(pPoc, d == 1 ? pVal : pVah, cPoc, d == 1 ? cVal : cVah)
+        for x in pl
+            if not na(x)
+                eLo.push(x)
+                eHi.push(x)
+                eTy.push("P")
+        for x in pHvn
+            eLo.push(x)
+            eHi.push(x)
+            eTy.push("P")
+        // S: swept liquidity
+        if d == 1 and not na(swActL) and swActL >= bar_index and not swDeadL
+            eLo.push(swLvL)
+            eHi.push(swLvL)
+            eTy.push("S")
+        if d == -1 and not na(swActS) and swActS >= bar_index and not swDeadS
+            eLo.push(swLvS)
+            eHi.push(swLvS)
+            eTy.push("S")
+        // mirrored frame: mHi is the side nearest to price, larger = nearer
+        array<float> mLo = array.new<float>()
+        array<float> mHi = array.new<float>()
+        array<string> mTy = array.new<string>()
+        float c = close * d
+        if eLo.size() > 0
+            for k = 0 to eLo.size() - 1
+                float lo = d == 1 ? eLo.get(k) : -eHi.get(k)
+                float hi = d == 1 ? eHi.get(k) : -eLo.get(k)
+                if hi < c and c - hi <= REACH
+                    mLo.push(lo)
+                    mHi.push(hi)
+                    mTy.push(eTy.get(k))
+        if mHi.size() >= 2
+            array<int> ord = mHi.sort_indices(order.descending)
+            float gLo = na
+            float gHi = na
+            string gTy = ""
+            string gLv = ""
+            bool found = false
+            for k = 0 to ord.size() - 1
+                if not found
+                    int j = ord.get(k)
+                    float lo = mLo.get(j)
+                    float hi = mHi.get(j)
+                    string ty = mTy.get(j)
+                    bool join = not na(gLo) and gLo - hi <= W and gHi - math.min(gLo, lo) <= MAXW
+                    if not join
+                        // close the previous group
+                        if not na(gLo) and (str.contains(gTy, "F") ? 1 : 0) + (str.contains(gTy, "G") ? 1 : 0) + (str.contains(gTy, "P") ? 1 : 0) + (str.contains(gTy, "S") ? 1 : 0) >= 2
+                            found := true
+                        else
+                            gLo := lo
+                            gHi := hi
+                            gTy := ty
+                            gLv := ""
+                    else
+                        gLo := math.min(gLo, lo)
+                        gHi := math.max(gHi, hi)
+                        if not str.contains(gTy, ty)
+                            gTy += ty
+                    if not found and str.length(gLv) < 200
+                        float rl = d == 1 ? lo : -hi
+                        float rh = d == 1 ? hi : -lo
+                        gLv += (gLv == "" ? "" : "; ") + ty + " " + str.tostring(rl, "#.#") + (rh > rl ? "-" + str.tostring(rh, "#.#") : "")
+            int nTy = (str.contains(gTy, "F") ? 1 : 0) + (str.contains(gTy, "G") ? 1 : 0) + (str.contains(gTy, "P") ? 1 : 0) + (str.contains(gTy, "S") ? 1 : 0)
+            if not na(gLo) and nTy >= 2
+                zDir := d
+                zLo := d == 1 ? gLo : -gHi
+                zHi := d == 1 ? gHi : -gLo
+                zN := nTy
+                zLv := gLv
+                zSrc := ""
+                for t in array.from("F", "G", "P", "S")
+                    if str.contains(gTy, t)
+                        zSrc += (zSrc == "" ? "" : "+") + t
+
+// ---------------------------------------------------------------- status table and data-window values
+plot(bias, "1h bias", display = display.data_window)
+plot(zDir != 0 ? zHi : na, "live zone top", color = color.new(color.gray, 40), style = plot.style_linebr)
+plot(zDir != 0 ? zLo : na, "live zone bottom", color = color.new(color.gray, 40), style = plot.style_linebr)
+plot(nEvents, "events logged", display = display.data_window)
+plot(nResults, "results", display = display.data_window)
+plot(sumR, "sum R after costs", display = display.data_window)
+var table tb = table.new(position.top_right, 1, 1)
+if barstate.islast
+    string warn = sumR <= -i_maxDd ? "  SHUTDOWN RULE HIT: stop and review" : ""
+    table.cell(tb, 0, 0, "Zone logger [PAPER]  events " + str.tostring(nEvents) + "  results " + str.tostring(nResults) + "  sum " + str.tostring(sumR, "#.#") + "R" + warn, text_color = color.white, bgcolor = sumR <= -i_maxDd ? color.red : color.new(color.gray, 30), text_size = size.small)

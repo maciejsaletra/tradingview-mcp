@@ -1,0 +1,10 @@
+set,n,win_rate,avg_r_gross,exp_net,ci95,profit_factor,max_dd_r,lose_streak,total_r
+a_mss | all,0,,,,,,,,
+b_engulfing | all,0,,,,,,,,
+c_no_confirmation | all,1,100%,2.2995554192854724,2.1845776483211967,+nan .. +nan,inf,0.0,0.0,2.1845776483211967
+c_no_confirmation | long,1,100%,2.2995554192854724,2.1845776483211967,+nan .. +nan,inf,0.0,0.0,2.1845776483211967
+c_no_confirmation | short,0,,,,,,,,
+c_no_confirmation | morning,1,100%,2.2995554192854724,2.1845776483211967,+nan .. +nan,inf,0.0,0.0,2.1845776483211967
+c_no_confirmation | afternoon,0,,,,,,,,
+c_no_confirmation | NO footprint data,0,,,,,,,,
+c_no_confirmation | footprint window,1,100%,2.2995554192854724,2.1845776483211967,+nan .. +nan,inf,0.0,0.0,2.1845776483211967
