@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from html import escape
 
-from .schema import Alert
+from .schema import Alert, ZoneEvent
 
 FOOTER = "<i>Not financial advice. Trading involves risk of loss.</i>"
 
@@ -104,7 +104,49 @@ def format_update(alert: Alert, display_symbol: str, paper: bool, received_at: d
     return "\n".join(lines)
 
 
-def format_alert(alert: Alert, display_symbol: str, paper: bool, received_at: datetime) -> str:
+def _opt(value: float | None, decimals: int = 2) -> str:
+    return "-" if value is None else fmt_num(value, decimals)
+
+
+def format_zone_event(ev: ZoneEvent, display_symbol: str, paper: bool, received_at: datetime) -> str:
+    """Paper-log message for a confluence-zone return or its simulated outcome."""
+    prefix = "[PAPER] " if paper else ""
+    head = f"{escape(display_symbol)} | {escape(fmt_tf(ev.tf))} | {ev.side.upper()}"
+    tail = f"Time (UTC): {fmt_time(received_at)} | ID: <code>{escape(ev.id)}</code>"
+    if ev.event == "result":
+        r = ev.r_net if ev.r_net is not None else 0.0
+        lines = [
+            f"<b>{prefix}{head} | zone log RESULT {r:+.2f}R after costs</b>",
+            f"Exit {_opt(ev.exit)} | {escape(ev.reason or '-')}",
+            tail,
+            "<i>Simulated outcome for research logging. Not a trade signal.</i>",
+        ]
+        return "\n".join(lines)
+    lines = [
+        f"<b>{prefix}{head} | zone return {escape(ev.variant or '-')} [{escape(ev.sources or '-')}]</b>",
+        f"Zone {_opt(ev.zone_lo)} - {_opt(ev.zone_hi)} | window {escape(ev.window or '-')}",
+        f"Levels: {escape(ev.levels or '-')}",
+        f"Hyp. entry {_opt(ev.entry)} | SL {_opt(ev.sl)} | TP1 {_opt(ev.tp1)} | TP2 {_opt(ev.tp2)}",
+        f"Status: {escape(ev.status or '-')} | price trigger: {escape(ev.trigger or '-')}",
+    ]
+    if ev.fp_delta is None:
+        lines.append("Footprint: no data")
+    else:
+        verdict = "-" if ev.fp_pass is None else ("pass" if ev.fp_pass else "fail")
+        lines.append(
+            f"Footprint: delta {_opt(ev.fp_delta, 0)} ({_opt(ev.fp_ratio)}) | imb with/against "
+            f"{_opt(ev.fp_with, 0)}/{_opt(ev.fp_against, 0)} | opp stack {_opt(ev.fp_opp_stack, 0)} | "
+            f"vol x{_opt(ev.fp_vol)} | POC {escape(ev.fp_poc or '-')} | abs {escape(ev.fp_abs or '-')} | rule {verdict}"
+        )
+    lines += [tail, "<i>Research logging only. Not a trade signal. Not financial advice.</i>"]
+    return "\n".join(lines)
+
+
+def format_alert(
+    alert: Alert | ZoneEvent, display_symbol: str, paper: bool, received_at: datetime
+) -> str:
+    if isinstance(alert, ZoneEvent):
+        return format_zone_event(alert, display_symbol, paper, received_at)
     if alert.event == "open":
         return format_open(alert, display_symbol, paper, received_at)
     return format_update(alert, display_symbol, paper, received_at)

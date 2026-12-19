@@ -71,3 +71,27 @@ quoted strings. Unknown fields are rejected. `id`: 1-128 chars of
   Telegram's own description, and all log output is redacted.
 - Docker: `docker build -t tv-relay -f relay/Dockerfile relay`
 - Tests (Telegram fully mocked): `pip install -r relay/requirements-dev.txt && python -m pytest tests/python -q`
+
+## Zone logger events (paper logging)
+
+`pine/xau_zone_logger.pine` sends a second payload type to the same `/tv-webhook`
+endpoint, marked with `"kind": "zone"`. It is research logging, not a trade signal.
+
+- `event: "open"`: one message per first return into a confluence zone, with source
+  combination, level types, zone bounds, hypothetical entry / stop / TP1 / TP2, the
+  price-trigger flag and the footprint readings (or "no data").
+- `event: "result"`: the simulated outcome in R after costs, sent as a reply to the
+  "open" message with the same `id`.
+
+Setup:
+1. Use a separate relay instance (or separate environment) whose `TELEGRAM_THREAD_ID`
+   is the private paper topic, with `PAPER_TRADE=true` so every message starts with
+   `[PAPER]`.
+2. Add the indicator to a COMEX:GC1! 5-minute chart and type the webhook secret into its
+   "Webhook secret" input. Do not publish the script or share the layout with the secret
+   filled in.
+3. Create one alert on the indicator: condition "Any alert() function call", webhook URL
+   `https://<relay-host>/tv-webhook`. The message box is ignored.
+
+Fields are validated strictly (`relay/app/schema.py`, `ZoneEvent`); unknown fields and
+quoted numbers are rejected with 422.

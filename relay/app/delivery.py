@@ -11,7 +11,7 @@ from .config import Settings
 from .dedupe import DedupeStore
 from .formatting import format_admin_notice, format_alert
 from .logging_setup import get_logger
-from .schema import Alert
+from .schema import Alert, ZoneEvent
 from .telegram import SendResult, TelegramClient
 
 log = get_logger()
@@ -36,12 +36,22 @@ class Stats:
 
 @dataclass(frozen=True)
 class Job:
-    alert: Alert
+    alert: Alert | ZoneEvent
     received_at: datetime
 
 
-def alert_fields(alert: Alert) -> dict[str, object]:
+def alert_fields(alert: Alert | ZoneEvent) -> dict[str, object]:
     """Log-safe summary of an alert (never the secret or raw body)."""
+    if isinstance(alert, ZoneEvent):
+        return {
+            "id": alert.id,
+            "event": alert.event,
+            "pattern": "zone",
+            "side": alert.side,
+            "tf": alert.tf,
+            "symbol": alert.symbol,
+            "of_flag": alert.fp_pass,
+        }
     return {
         "id": alert.id,
         "event": alert.event,
@@ -147,7 +157,7 @@ class DeliveryService:
         while len(self._open_message_ids) > self._settings.telegram.open_message_cache:
             self._open_message_ids.popitem(last=False)
 
-    async def _notify_admin(self, alert: Alert, result: SendResult) -> None:
+    async def _notify_admin(self, alert: Alert | ZoneEvent, result: SendResult) -> None:
         admin_chat = self._settings.telegram_admin_chat_id
         if admin_chat is None:
             return

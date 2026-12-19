@@ -26,7 +26,7 @@ from .delivery import DeliveryService, Job, Stats, alert_fields
 from .formatting import format_test_message
 from .logging_setup import configure_logging
 from .ratelimit import RequestRateLimiter
-from .schema import UPDATE_EVENTS, Alert, error_summary, public_errors
+from .schema import UPDATE_EVENTS, Alert, ZoneEvent, error_summary, public_errors
 from .telegram import TelegramClient
 
 _UNAUTHORIZED = {"detail": "unauthorized"}
@@ -176,7 +176,11 @@ def create_app(
 
         # 5. Schema (errors are returned without echoing input values).
         try:
-            alert = Alert.model_validate(data)
+            alert: Alert | ZoneEvent
+            if data.get("kind") == "zone":
+                alert = ZoneEvent.model_validate(data)
+            else:
+                alert = Alert.model_validate(data)
         except ValidationError as exc:
             errors = public_errors(exc)
             stats.rejected += 1
@@ -201,7 +205,7 @@ def create_app(
             return JSONResponse({"status": "duplicate", "id": alert.id})
 
         # Soft check only: the relay may have restarted since the open.
-        if alert.event in UPDATE_EVENTS and not dedupe.contains(alert.id, "open"):
+        if alert.event in UPDATE_EVENTS | {"result"} and not dedupe.contains(alert.id, "open"):
             log.warning("update_without_known_open", extra={"fields": fields})
 
         # 7. Hand over to the background worker and answer immediately.
